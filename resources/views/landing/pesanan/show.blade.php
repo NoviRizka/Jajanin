@@ -1,4 +1,4 @@
-@extends('layouts.landing-inner')
+@extends('landing.layouts.landing-inner')
 
 @section('title', 'Jajanin')
 
@@ -17,13 +17,13 @@
                 </p>
                 <div
                     class="search-adjust1 bg-white rounded-pill d-flex align-items-center justify-content-between gap-2 max-w-750 mx-auto p-2 mb-md-5 mb-4">
-                    <form action="#" class="gap-2 d-flex align-items-center bg-white rounded-pill ps-4">
-                        <input class="fs-14 w-100 py-2 px-2 border-0" type="text"
+                    <form method="GET" action="{{ route('menu.index') }}" id="formCariAlamat" class="gap-2 d-flex align-items-center bg-white rounded-pill ps-4">
+                        <input class="fs-14 w-100 py-2 px-2 border-0" type="text" name="alamat" id="inputAlamat"
                             placeholder="Masukkan nomor pesanan atau nomor telepon">
                     </form>
                     <div class="d-flex align-items-center gap-xl-4 gap-3">
 
-                        <button type="submit"
+                        <button type="submit" form="formCariAlamat"
                             class="theme-btn py-2 px-3 fw-500 text-capitalize d-center gap-2 rounded-pill">
                             <i class="fa-solid fa-magnifying-glass fs-14"></i> <span
                                 class="d-sm-block text-capitalize d-none fs-16 fw-semibold text-white">Cari</span>

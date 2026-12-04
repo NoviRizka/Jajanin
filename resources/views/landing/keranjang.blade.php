@@ -1,4 +1,4 @@
-@extends('layouts.landing-inner')
+@extends('landing.layouts.landing-inner')
 
 @section('title', 'Jajanin')
 
@@ -72,13 +72,13 @@
                                     <tr class="border overflow-hidden rounded">
                                         <td class="p-3">
                                             <a href="{{ route('checkout.index') }}" class="d-flex align-items-center gap-3">
-                                                <img src="{{ asset('landing/assets/img/inner/shop-cart.jpg') }}" alt="Gambar Pasta Jamur Pedas"
+                                                <img src="{{ asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar Nasi Goreng Spesial"
                                                     class="border rounded-2">
-                                                <h5 class="text-black max-w-180 fw-500">Pasta Jamur Pedas</h5>
+                                                <h5 class="text-black max-w-180 fw-500">Nasi Goreng Spesial</h5>
                                             </a>
                                         </td>
                                         <td class="p-3">
-                                            <h5 class="theme-clr fw-500">Rp 12.000</h5>
+                                            <h5 class="theme-clr fw-500">Rp 25.000</h5>
                                         </td>
                                         <td class="p-3">
                                             <div class="wow fadeInUp" data-wow-delay="0.7s">
@@ -90,7 +90,7 @@
                                             </div>
                                         </td>
                                         <td class="p-3">
-                                            <h5 class="p-3 theme-clr fw-500">Rp 24.000 </h5>
+                                            <h5 class="p-3 theme-clr fw-500">Rp 25.000</h5>
                                         </td>
                                         <td class="text-center">
                                             <button type="button" class="text-center btn p-0 border-0"><i
@@ -100,25 +100,25 @@
                                     <tr class="border overflow-hidden rounded">
                                         <td class="p-3">
                                             <a href="{{ route('checkout.index') }}" class="d-flex align-items-center gap-3">
-                                                <img src="{{ asset('landing/assets/img/inner/shop-cart.jpg') }}" alt="Gambar Pasta Jamur Pedas"
+                                                <img src="{{ asset('landing/assets/img/home-1/popular-items3.jpg') }}" alt="Gambar Ayam Geprek"
                                                     class="border rounded-2">
-                                                <h5 class="text-black max-w-180 fw-500">Pasta Jamur Pedas</h5>
+                                                <h5 class="text-black max-w-180 fw-500">Ayam Geprek</h5>
                                             </a>
                                         </td>
                                         <td class="p-3">
-                                            <h5 class="theme-clr fw-500">Rp 44.000</h5>
+                                            <h5 class="theme-clr fw-500">Rp 18.000</h5>
                                         </td>
                                         <td class="p-3">
                                             <div class="wow fadeInUp" data-wow-delay="0.7s">
                                                 <div class="quantity-wrapper d-inline-flex align-items-center">
                                                     <button type="button" class="quantityDecrement">-</button>
-                                                    <input type="text" value="1" readonly>
+                                                    <input type="text" value="2" readonly>
                                                     <button type="button" class="quantityIncrement">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                         <td class="p-3">
-                                            <h5 class="p-3 theme-clr fw-500">Rp 24.000 </h5>
+                                            <h5 class="p-3 theme-clr fw-500">Rp 36.000</h5>
                                         </td>
                                         <td class="text-center">
                                             <button type="button" class="text-center btn p-0 border-0"><i
@@ -128,13 +128,13 @@
                                     <tr class="border overflow-hidden rounded">
                                         <td class="p-3">
                                             <a href="{{ route('checkout.index') }}" class="d-flex align-items-center gap-3">
-                                                <img src="{{ asset('landing/assets/img/inner/shop-cart.jpg') }}" alt="Gambar Pasta Jamur Pedas"
+                                                <img src="{{ asset('landing/assets/img/home-1/popular-items4.jpg') }}" alt="Gambar Mie Ayam Bakso"
                                                     class="border rounded-2">
-                                                <h5 class="text-black max-w-180 fw-500">Pasta Jamur Pedas</h5>
+                                                <h5 class="text-black max-w-180 fw-500">Mie Ayam Bakso</h5>
                                             </a>
                                         </td>
                                         <td class="p-3">
-                                            <h5 class="theme-clr fw-500">Rp 9.000</h5>
+                                            <h5 class="theme-clr fw-500">Rp 20.000</h5>
                                         </td>
                                         <td class="p-3">
                                             <div class="wow fadeInUp" data-wow-delay="0.7s">
@@ -146,7 +146,7 @@
                                             </div>
                                         </td>
                                         <td class="p-3">
-                                            <h5 class="p-3 theme-clr fw-500">Rp 9.000</h5>
+                                            <h5 class="p-3 theme-clr fw-500">Rp 20.000</h5>
                                         </td>
                                         <td class="text-center">
                                             <button type="button" class="text-center btn p-0 border-0"><i
@@ -156,25 +156,25 @@
                                     <tr class="border overflow-hidden rounded">
                                         <td class="p-3">
                                             <a href="{{ route('checkout.index') }}" class="d-flex align-items-center gap-3">
-                                                <img src="{{ asset('landing/assets/img/inner/shop-cart.jpg') }}" alt="Gambar Pasta Jamur Pedas"
+                                                <img src="{{ asset('landing/assets/img/home-1/popular-items5.jpg') }}" alt="Gambar Es Teh Jumbo"
                                                     class="border rounded-2">
-                                                <h5 class="text-black max-w-180 fw-500">Pasta Jamur Pedas</h5>
+                                                <h5 class="text-black max-w-180 fw-500">Es Teh Jumbo</h5>
                                             </a>
                                         </td>
                                         <td class="p-3">
-                                            <h5 class="theme-clr fw-500">Rp 22.000</h5>
+                                            <h5 class="theme-clr fw-500">Rp 8.000</h5>
                                         </td>
                                         <td class="p-3">
                                             <div class="wow fadeInUp" data-wow-delay="0.7s">
                                                 <div class="quantity-wrapper d-inline-flex align-items-center">
                                                     <button type="button" class="quantityDecrement">-</button>
-                                                    <input type="text" value="1" readonly>
+                                                    <input type="text" value="3" readonly>
                                                     <button type="button" class="quantityIncrement">+</button>
                                                 </div>
                                             </div>
                                         </td>
                                         <td class="p-3">
-                                            <h5 class="p-3 theme-clr fw-500">Rp 44.000</h5>
+                                            <h5 class="p-3 theme-clr fw-500">Rp 24.000</h5>
                                         </td>
                                         <td class="text-center">
                                             <button type="button" class="text-center btn p-0 border-0"><i
@@ -184,13 +184,13 @@
                                     <tr class="border overflow-hidden rounded">
                                         <td class="p-3">
                                             <a href="{{ route('checkout.index') }}" class="d-flex align-items-center gap-3">
-                                                <img src="{{ asset('landing/assets/img/inner/shop-cart.jpg') }}" alt="Gambar Pasta Jamur Pedas"
+                                                <img src="{{ asset('landing/assets/img/home-1/popular-items6.jpg') }}" alt="Gambar Martabak Manis"
                                                     class="border rounded-2">
-                                                <h5 class="text-black max-w-180 fw-500">Pasta Jamur Pedas</h5>
+                                                <h5 class="text-black max-w-180 fw-500">Martabak Manis</h5>
                                             </a>
                                         </td>
                                         <td class="p-3">
-                                            <h5 class="theme-clr fw-500">Rp 44.000</h5>
+                                            <h5 class="theme-clr fw-500">Rp 30.000</h5>
                                         </td>
                                         <td class="p-3">
                                             <div class="wow fadeInUp" data-wow-delay="0.7s">
@@ -202,7 +202,7 @@
                                             </div>
                                         </td>
                                         <td class="p-3">
-                                            <h5 class="p-3 theme-clr fw-500">Rp 44.000</h5>
+                                            <h5 class="p-3 theme-clr fw-500">Rp 30.000</h5>
                                         </td>
                                         <td class="text-center">
                                             <button type="button" class="text-center btn p-0 border-0"><i
@@ -213,7 +213,9 @@
                             </table>
                         </div>
                         <div class="d-flex align-items-center gap-4 mt-4">
-                            <h6 class="text-black">Kembali</h6>
+                            <a href="{{ route('menu.index') }}">
+                                <h6 class="text-black">Kembali</h6>
+                            </a>
                             <button type="button" class="theme-btn rounded-2">
                                 Batalkan Pesanan
                             </button>
@@ -248,7 +250,7 @@
                                 </div>
                                 <div class="d-flex align-items-center justify-content-between">
                                     <span class="fs-16 text-color">Total</span>
-                                    <span class="fs-16 text-black fw-medium">Rp 349.000</span>
+                                    <span class="fs-16 text-black fw-medium">Rp 119.980</span>
                                 </div>
                             </div>
                         </div>
@@ -272,9 +274,9 @@
                                     <img width="30" height="30" src="{{ asset('landing/assets/img/icons/payment.png') }}" alt="Metode pembayaran">
                                 </button>
                             </div>
-                            <button type="button" class="theme-btn text-center justify-content-center w-100">
-                                Terapkan Kupon
-                            </button>
+                            <a href="{{ route('checkout.index') }}" class="theme-btn text-center justify-content-center w-100">
+                                Lanjut ke Pembayaran
+                            </a>
                         </div>
                     </div>
                 </div>
