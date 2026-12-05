@@ -124,21 +124,22 @@
                 <div class="section-title-style1 wow fadeInRight" data-wow-delay="0.7s">
                     <div class="d-flex flex-column gap-2">
                         <h3 class="white-clr text-black fs-30 lh-1 fw-semibold">
-                            Restoran Paling Populer
+                            Menu Paling Populer
                         </h3>
                         <span class="w-32px section-badge1"></span>
                     </div>
                 </div>
                 <a href="{{ route('menu.index') }}" class="theme-btn btn-outline-blak heading-font">
-                    Lihat Semua Restoran <i class="fa-solid fa-arrow-right"></i>
+                    Lihat Semua Menu <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>
             <div class="row g-4">
+                @foreach ($menus->take(4) as $menu)
                 <div class="col-sm-6 col-lg-4 col-xl-3">
                     <div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp"
                         data-wow-delay="0.3s">
                         <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/restaurant-thumb1.jpg') }}" alt="Gambar makanan" class="w-100">
+                            <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/restaurant-thumb1.jpg') }}" alt="Gambar makanan" class="w-100">
                             <div
                                 class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
                                 <img src="{{ asset('landing/assets/img/icons/top-badge.svg') }}" alt="Gambar makanan"> Rating Tertinggi
@@ -161,142 +162,22 @@
                                     <i class="fa-regular fa-clock"></i> Estimasi 25 menit
                                 </div>
                             </div>
-                            <h6 class="mb-2"><a href="{{ route('menu.show', 1) }}" class="text-black link-effect"
-                                    data-bs-toggle="modal" data-bs-target="#exampleModal">Burger
-                                    Ekspres</a>
+                            <h6 class="mb-2"><a href="{{ route('menu.show', $menu) }}" class="text-black link-effect"
+                                    data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                    data-id="{{ $menu->id }}"
+                                    data-nama="{{ $menu->nama }}"
+                                    data-deskripsi="{{ $menu->deskripsi }}"
+                                    data-harga="{{ (int) $menu->harga }}"
+                                    data-gambar="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/restaurant-thumb1.jpg') }}">{{ $menu->nama }}</a>
                             </h6>
-                            <p class="d-block text-clr fs-15 mb-2 lh-1">Nasi, Ayam</p>
+                            <p class="d-block text-clr fs-15 mb-2 lh-1">{{ $menu->kategori->nama ?? 'Menu' }}</p>
                             <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Mawar No. 21, Bandung
+                                <i class="fa-solid fa-location-dot"></i> Jl. Pandanaran No. 45, Semarang
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-6 col-lg-4 col-xl-3">
-                    <div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp"
-                        data-wow-delay="0.5s">
-                        <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/restaurant-thumb2.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div
-                                class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
-                                <img src="{{ asset('landing/assets/img/icons/top-badge.svg') }}" alt="Gambar makanan"> Rating Tertinggi
-                            </div>
-                        </div>
-                        <div
-                            class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                            <img src="{{ asset('landing/assets/img/icons/badge-off.svg') }}" alt="Gambar makanan"> Diskon 15%
-                        </div>
-                        <div class="cont py-3 px-xxl-4 px-3">
-                            <div class="d-flex gap-2 align-items-center mb-1">
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px">
-                                        <i class="fa-solid fa-star"></i>
-                                    </div>
-                                    <span>
-                                        <span class="text-black">4.8</span>
-                                        (32)
-                                    </span>
-                                </div>
-                                <span class=""
-                                    style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <i class="fa-regular fa-clock"></i> Estimasi 25 menit
-                                </div>
-                            </div>
-                            <h6 class="mb-2"><a href="{{ route('menu.show', 1) }}" class="text-black link-effect"
-                                    data-bs-toggle="modal" data-bs-target="#exampleModal">Warung Makan
-                                    Bu Sari</a></h6>
-                            <p class="d-block text-clr fs-15 mb-2 lh-1">Nasi, Ayam</p>
-                            <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Mawar No. 21, Bandung
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-4 col-xl-3">
-                    <div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp"
-                        data-wow-delay="0.6s">
-                        <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/restaurant-thumb3.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div
-                                class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
-                                <img src="{{ asset('landing/assets/img/icons/top-badge.svg') }}" alt="Gambar makanan"> Rating Tertinggi
-                            </div>
-                        </div>
-                        <div
-                            class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                            <img src="{{ asset('landing/assets/img/icons/badge-off.svg') }}" alt="Gambar makanan"> Diskon 15%
-                        </div>
-                        <div class="cont py-3 px-xxl-4 px-3">
-                            <div class="d-flex gap-2 align-items-center mb-1">
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px">
-                                        <i class="fa-solid fa-star"></i>
-                                    </div>
-                                    <span>
-                                        <span class="text-black">4.8</span>
-                                        (32)
-                                    </span>
-                                </div>
-                                <span class=""
-                                    style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <i class="fa-regular fa-clock"></i> Estimasi 25 menit
-                                </div>
-                            </div>
-                            <h6 class="mb-2"><a href="{{ route('menu.show', 1) }}" class="text-black link-effect"
-                                    data-bs-toggle="modal" data-bs-target="#exampleModal">Kedai Kopi
-                                    KFG</a>
-                            </h6>
-                            <p class="d-block text-clr fs-15 mb-2 lh-1">Nasi, Ayam</p>
-                            <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Mawar No. 21, Bandung
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-4 col-xl-3">
-                    <div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp"
-                        data-wow-delay="0.7s">
-                        <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/restaurant-thumb4.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div
-                                class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
-                                <img src="{{ asset('landing/assets/img/icons/top-badge.svg') }}" alt="Gambar makanan"> Rating Tertinggi
-                            </div>
-                        </div>
-                        <div
-                            class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                            <img src="{{ asset('landing/assets/img/icons/badge-off.svg') }}" alt="Gambar makanan"> Diskon 15%
-                        </div>
-                        <div class="cont py-3 px-xxl-4 px-3">
-                            <div class="d-flex gap-2 align-items-center mb-1">
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px">
-                                        <i class="fa-solid fa-star"></i>
-                                    </div>
-                                    <span>
-                                        <span class="text-black">4.8</span>
-                                        (32)
-                                    </span>
-                                </div>
-                                <span class=""
-                                    style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <i class="fa-regular fa-clock"></i> Estimasi 25 menit
-                                </div>
-                            </div>
-                            <h6 class="mb-2"><a href="{{ route('menu.show', 1) }}" class="text-black link-effect"
-                                    data-bs-toggle="modal" data-bs-target="#exampleModal">Stasiun Makan
-                                    99</a>
-                            </h6>
-                            <p class="d-block text-clr fs-15 mb-2 lh-1">Nasi, Ayam</p>
-                            <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Mawar No. 21, Bandung
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endforeach
             </div>
         </div>
     </section>
@@ -324,11 +205,12 @@
             </div>
             <div class="swiper superDeals-slider">
                 <div class="swiper-wrapper">
+                    @foreach ($menus->skip(4)->take(4) as $menu)
                     <div class="swiper-slide">
                         <div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp"
                             data-wow-delay="0.3s">
                             <div class="thumb rounded-top-3 d-block position-relative">
-                                <img src="{{ asset('landing/assets/img/home-1/super-deals1.jpg') }}" alt="Gambar makanan" class="w-100">
+                                <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/super-deals1.jpg') }}" alt="Gambar makanan" class="w-100">
                             </div>
                             <div
                                 class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
@@ -351,359 +233,22 @@
                                         <i class="fa-regular fa-clock"></i> Estimasi 25 menit
                                     </div>
                                 </div>
-                                <h6 class="mb-2"><a href="{{ route('menu.show', 1) }}" class="text-black link-effect"
-                                        data-bs-toggle="modal" data-bs-target="#exampleModal">Pasta
-                                        Panggang
-                                        Oven</a>
+                                <h6 class="mb-2"><a href="{{ route('menu.show', $menu) }}" class="text-black link-effect"
+                                        data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                        data-id="{{ $menu->id }}"
+                                        data-nama="{{ $menu->nama }}"
+                                        data-deskripsi="{{ $menu->deskripsi }}"
+                                        data-harga="{{ (int) $menu->harga }}"
+                                        data-gambar="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/super-deals1.jpg') }}">{{ $menu->nama }}</a>
                                 </h6>
-                                <p class="d-block text-clr fs-15 mb-2 lh-1">Nasi, Ayam</p>
+                                <p class="d-block text-clr fs-15 mb-2 lh-1">{{ $menu->kategori->nama ?? 'Menu' }}</p>
                                 <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                    <i class="fa-solid fa-location-dot"></i> Jl. Mawar No. 21, Bandung
+                                    <i class="fa-solid fa-location-dot"></i> Jl. Pandanaran No. 45, Semarang
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="swiper-slide">
-                        <div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp"
-                            data-wow-delay="0.3s">
-                            <div class="thumb rounded-top-3 d-block position-relative">
-                                <img src="{{ asset('landing/assets/img/home-1/super-deals2.jpg') }}" alt="Gambar makanan" class="w-100">
-                                <div
-                                    class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
-                                    <img src="{{ asset('landing/assets/img/icons/top-badge.svg') }}" alt="Gambar makanan"> Rating Tertinggi
-                                </div>
-                            </div>
-                            <div
-                                class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                                <img src="{{ asset('landing/assets/img/icons/badge-off.svg') }}" alt="Gambar makanan"> Beli 1 Gratis 2
-                            </div>
-                            <div class="position-absolute z-1 top-0 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1"
-                                style="margin-top: 54px;">
-                                <img src="{{ asset('landing/assets/img/icons/badge-off.svg') }}" alt="Gambar makanan"> Diskon 15%
-                            </div>
-                            <div class="cont py-3 px-xxl-4 px-3">
-                                <div class="d-flex gap-2 align-items-center mb-1">
-                                    <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                        <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px"><i
-                                                class="fa-solid fa-star"></i></div> <span><span
-                                                class="text-black">4.8</span>
-                                            (32)</span>
-                                    </div>
-                                    <span class=""
-                                        style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-                                    <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                        <i class="fa-regular fa-clock"></i> Estimasi 25 menit
-                                    </div>
-                                </div>
-                                <h6 class="mb-2"><a href="{{ route('menu.show', 1) }}" class="text-black link-effect"
-                                        data-bs-toggle="modal" data-bs-target="#exampleModal">
-                                        Salad Segar</a>
-                                </h6>
-                                <p class="d-block text-clr fs-15 mb-2 lh-1">Nasi, Ayam</p>
-                                <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                    <i class="fa-solid fa-location-dot"></i> Jl. Mawar No. 21, Bandung
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp"
-                            data-wow-delay="0.3s">
-                            <div class="thumb rounded-top-3 d-block position-relative">
-                                <img src="{{ asset('landing/assets/img/home-1/super-deals3.jpg') }}" alt="Gambar makanan" class="w-100">
-                                <div
-                                    class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
-                                    <img src="{{ asset('landing/assets/img/icons/top-badge.svg') }}" alt="Gambar makanan"> Rating Tertinggi
-                                </div>
-                            </div>
-                            <div
-                                class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                                <img src="{{ asset('landing/assets/img/icons/badge-off.svg') }}" alt="Gambar makanan"> Beli 1 Gratis 1
-                            </div>
-                            <div class="position-absolute z-1 top-0 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1"
-                                style="margin-top: 54px;">
-                                <img src="{{ asset('landing/assets/img/icons/badge-off.svg') }}" alt="Gambar makanan"> Diskon 15%
-                            </div>
-                            <div class="cont py-3 px-xxl-4 px-3">
-                                <div class="d-flex gap-2 align-items-center mb-1">
-                                    <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                        <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px"><i
-                                                class="fa-solid fa-star"></i></div> <span><span
-                                                class="text-black">4.8</span>
-                                            (32)</span>
-                                    </div>
-                                    <span class=""
-                                        style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-                                    <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                        <i class="fa-regular fa-clock"></i> Estimasi 25 menit
-                                    </div>
-                                </div>
-                                <h6 class="mb-2"><a href="{{ route('menu.show', 1) }}" class="text-black link-effect"
-                                        data-bs-toggle="modal" data-bs-target="#exampleModal">
-                                        Roti Isi Asap</a>
-                                </h6>
-                                <p class="d-block text-clr fs-15 mb-2 lh-1">Nasi, Ayam</p>
-                                <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                    <i class="fa-solid fa-location-dot"></i> Jl. Mawar No. 21, Bandung
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="swiper-slide">
-                        <div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp"
-                            data-wow-delay="0.3s">
-                            <div class="thumb rounded-top-3 d-block position-relative">
-                                <img src="{{ asset('landing/assets/img/home-1/super-deals4.jpg') }}" alt="Gambar makanan" class="w-100">
-                                <div
-                                    class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
-                                    <img src="{{ asset('landing/assets/img/icons/top-badge.svg') }}" alt="Gambar makanan"> Rating Tertinggi
-                                </div>
-                            </div>
-                            <div
-                                class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                                <img src="{{ asset('landing/assets/img/icons/badge-off.svg') }}" alt="Gambar makanan"> Beli 1 Gratis 2
-                            </div>
-                            <div class="position-absolute z-1 top-0 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1"
-                                style="margin-top: 54px;">
-                                <img src="{{ asset('landing/assets/img/icons/badge-off.svg') }}" alt="Gambar makanan"> Diskon 10%
-                            </div>
-                            <div class="cont py-3 px-xxl-4 px-3">
-                                <div class="d-flex gap-2 align-items-center mb-1">
-                                    <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                        <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px"><i
-                                                class="fa-solid fa-star"></i></div> <span><span
-                                                class="text-black">4.8</span>
-                                            (32)</span>
-                                    </div>
-                                    <span class=""
-                                        style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-                                    <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                        <i class="fa-regular fa-clock"></i> Estimasi 25 menit
-                                    </div>
-                                </div>
-                                <h6 class="mb-2"><a href="{{ route('menu.show', 1) }}" class="text-black link-effect"
-                                        data-bs-toggle="modal" data-bs-target="#exampleModal">
-                                        Burger Ayam BBQ</a>
-                                </h6>
-                                <p class="d-block text-clr fs-15 mb-2 lh-1">Nasi, Ayam</p>
-                                <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                    <i class="fa-solid fa-location-dot"></i> Jl. Mawar No. 21, Bandung
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="how-order-section z-1 section-bg2 position-relative pb-80 pt-80 fix">
-        <div class="container">
-            <div class="section-title-style1 mx-auto mb-40 max-w-450 text-center">
-                <h3 class="wow fadeInUp mb-sm-3 fw-bold mb-2 white-clr text-black fs-30 lh-1 fw-semibold text-capitalize text-capitalize"
-                    data-wow-delay=".3s">
-                    Cara Memesan?
-                </h3>
-                <p class="fs-16">Pilih makanan favoritmu, pesan lewat aplikasi,
-                    lalu tunggu sampai di antar.</p>
-            </div>
-            <div class="row g-4">
-                <div class="col-sm-6 col-lg-4">
-                    <div class="order-card_box icon-effect bg-white rounded-20 position-relative">
-                        <div class="icons smooth rounded-circle w-80px h-80px d-center theme-bg mb-sm-4 mb-3">
-                            <img src="{{ asset('landing/assets/img/icons/order-icon1.png') }}" alt="Gambar makanan" class="icon">
-                        </div>
-                        <h4 class="mb-xl-2 mb-2"><a href="{{ route('menu.index') }}" class="link-effect">Pilih
-                                Produk</a></h4>
-                        <p class="fs-16">Pilih menu favoritmu, tentukan jumlahnya,
-                            lalu lanjut ke pembayaran.
-                            Makanan segera diantar.</p>
-                        <div
-                            class="py-2 px-3 step-badge smooth fs-16 fw-semibold theme-clr rounded-start-pill position-absolute end-0 top-0 mt-lg-5 mt-md-4 mt-3">
-                            Langkah-01
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-4">
-                    <div class="order-card_box icon-effect bg-white rounded-20 position-relative">
-                        <div class="icons smooth rounded-circle w-80px h-80px d-center theme-bg mb-sm-4 mb-3">
-                            <img src="{{ asset('landing/assets/img/icons/order-icon2.png') }}" alt="Gambar makanan" class="icon">
-                        </div>
-                        <h4 class="mb-xl-2 mb-2"><a href="{{ route('menu.index') }}" class="link-effect">Buat Pesanan</a>
-                        </h4>
-                        <p class="fs-16">Pilih menu favoritmu, tentukan jumlahnya,
-                            lalu lanjut ke pembayaran.
-                            Makanan segera diantar.</p>
-                        <div
-                            class="py-2 px-3 step-badge smooth fs-16 fw-semibold theme-clr rounded-start-pill position-absolute end-0 top-0 mt-lg-5 mt-md-4 mt-3">
-                            Langkah-02
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-4">
-                    <div class="order-card_box icon-effect bg-white rounded-20 position-relative">
-                        <div class="icons smooth rounded-circle w-80px h-80px d-center theme-bg mb-sm-4 mb-3">
-                            <img src="{{ asset('landing/assets/img/icons/order-icon3.png') }}" alt="Gambar makanan" class="icon">
-                        </div>
-                        <h4 class="mb-xl-2 mb-2"><a href="{{ route('menu.index') }}" class="link-effect">Makanan Sedang
-                                Diantar</a></h4>
-                        <p class="fs-16">Pilih menu favoritmu, tentukan jumlahnya,
-                            lalu lanjut ke pembayaran.
-                            Makanan segera diantar.</p>
-                        <div
-                            class="py-2 px-3 step-badge smooth fs-16 fw-semibold theme-clr rounded-start-pill position-absolute end-0 top-0 mt-lg-5 mt-md-4 mt-3">
-                            Langkah-03
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <img src="{{ asset('landing/assets/img/home-1/order-ele1.png') }}" alt="Gambar makanan" class="position-absolute z-n1 d-sm-block d-none"
-            style="bottom: -20px; right: -50px;">
-    </div>
-
-    <!-- restaurant Near Section start -->
-    <section class="restaurant-near-section position-relative pt-80 pb-80 fix">
-        <div class="container">
-            <div class="d-flex align-items-end justify-content-between gap-3 flex-wrap mb-30 pb-xl-0 pb-2">
-                <div class="section-title-style1">
-                    <div class="d-flex flex-column gap-2">
-                        <h3 class="wow fadeInUp white-clr text-black fs-30 lh-1 fw-semibold" data-wow-delay=".3s">
-                            Restoran di Sekitarmu
-                        </h3>
-                        <span class="w-32px section-badge1"></span>
-                    </div>
-                </div>
-                <a href="{{ route('menu.index') }}" class="theme-btn btn-outline-blak heading-font">
-                    Lihat Semua Menu <i class="fa-solid fa-arrow-right"></i>
-                </a>
-            </div>
-            <div class="row g-4">
-                <div class="col-sm-6 col-lg-3 col-xl-3">
-                    <div class="restaurant-card fix position-relative card-scale rounded-12 wow fadeInUp"
-                        data-wow-delay="0.3s">
-                        <div class="thumb thumb-overlay d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/near1.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div class="con z-2 position-absolute bottom-0 start-0 mb-30 ms-30">
-                                <h5 class="mb-3">
-                                    <a href="{{ route('menu.show', 1) }}" class="text-white link-effect">Bandung</a>
-                                </h5>
-                                <div class="theme-bg rounded py-1 px-3 fs-14 text-white">
-                                    25 Restoran
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-3 col-xl-3">
-                    <div class="restaurant-card fix position-relative card-scale rounded-12 wow fadeInUp"
-                        data-wow-delay="0.5s">
-                        <div class="thumb thumb-overlay d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/near2.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div class="con z-2 position-absolute bottom-0 start-0 mb-30 ms-30">
-                                <h5 class="mb-3">
-                                    <a href="{{ route('menu.show', 1) }}" class="text-white link-effect">Jakarta</a>
-                                </h5>
-                                <div class="theme-bg rounded py-1 px-3 fs-14 text-white">
-                                    25 Restoran
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-3 col-xl-3">
-                    <div class="restaurant-card fix position-relative card-scale rounded-12 wow fadeInUp"
-                        data-wow-delay="0.7s">
-                        <div class="thumb thumb-overlay d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/near3.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div class="con z-2 position-absolute bottom-0 start-0 mb-30 ms-30">
-                                <h5 class="mb-3">
-                                    <a href="{{ route('menu.show', 1) }}" class="text-white link-effect">Surabaya</a>
-                                </h5>
-                                <div class="theme-bg rounded py-1 px-3 fs-14 text-white">
-                                    25 Restoran
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-3 col-xl-3">
-                    <div class="restaurant-card fix position-relative card-scale rounded-12 wow fadeInUp"
-                        data-wow-delay="0.9s">
-                        <div class="thumb thumb-overlay d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/near4.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div class="con z-2 position-absolute bottom-0 start-0 mb-30 ms-30">
-                                <h5 class="mb-3">
-                                    <a href="{{ route('menu.show', 1) }}" class="text-white link-effect">Yogyakarta</a>
-                                </h5>
-                                <div class="theme-bg rounded py-1 px-3 fs-14 text-white">
-                                    25 Restoran
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-6">
-                    <div class="restaurant-card fix position-relative card-scale rounded-12 wow fadeInUp"
-                        data-wow-delay="1s">
-                        <div class="thumb thumb-overlay d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/near5.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div class="con z-2 position-absolute bottom-0 start-0 mb-30 ms-30">
-                                <h5 class="mb-3">
-                                    <a href="{{ route('menu.show', 1) }}" class="text-white link-effect">Malang</a>
-                                </h5>
-                                <div class="theme-bg rounded py-1 px-3 fs-14 text-white">
-                                    25 Restoran
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-6">
-                    <div class="restaurant-card fix position-relative card-scale rounded-12 wow fadeInUp"
-                        data-wow-delay="0.7s">
-                        <div class="thumb thumb-overlay d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/near6.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div class="con z-2 position-absolute bottom-0 start-0 mb-30 ms-30">
-                                <h5 class="mb-3">
-                                    <a href="{{ route('menu.show', 1) }}" class="text-white link-effect">Bali</a>
-                                </h5>
-                                <div class="theme-bg rounded py-1 px-3 fs-14 text-white">
-                                    25 Restoran
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Burger Besar Section start -->
-    <section class="big-burger-section position-relative section-padding fix bg-cover"
-        style="background-image: url({{ asset('landing/assets/img/home-1/big-burger-bg.jpg') }}); background-attachment: fixed;">
-        <div class="container pt-xl-5">
-            <div class="row g-4">
-                <div class="col-lg-6">
-                    <div class="big-burger-thumb position-relative">
-                        <img src="{{ asset('landing/assets/img/home-1/big-burger.png') }}" alt="Gambar makanan" class="w-100 wow fadeInUp">
-                        <!----- price -->
-                        <img src="{{ asset('landing/assets/img/home-1/price-bik-burger.png') }}" alt="Gambar makanan"
-                            class="position-absolute end-0 top-0 me-30 price">
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <div class="big-burger-content">
-                        <div class="d-flex gap-1 flex-column mb-xl-3 mb-lg-3 mb-2">
-                            <h2 class="text-white heading-font-edensor position-relative">
-                                Burger Besar
-                            </h2>
-                            <h2 class="text-white heading-font-edensor">Keju</h2>
-                        </div>
-                        <a href="{{ route('contact') }}" class="theme-btn btn-outline-white heading-font">
-                            Lihat Detail & Promo <i class="fa-solid fa-arrow-right"></i>
-                        </a>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -740,7 +285,7 @@
                                     <h6 class="theme-clr fs-16 fw-bold">Rp {{ number_format($menu->harga, 0, ',', '.') }}</h6>
                                 </div>
                                 <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar makanan"
+                                    <img width="90" height="90" src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar makanan"
                                         class="rounded-2">
                                     <a href="{{ route('menu.show', $menu) }}"
                                         class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14">
@@ -1089,19 +634,19 @@
                     <div class="row g-4 align-items-center">
                         <div class="col-md-6">
                             <div class="thumb w-100 rounded-4">
-                                <img src="{{ asset('landing/assets/img/inner/t-details-1.jpg') }}" alt="Gambar makanan" class="w-100 rounded-4">
+                                <img src="{{ asset('landing/assets/img/inner/t-details-1.jpg') }}" alt="Gambar makanan" class="w-100 rounded-4" id="modalMenuImage">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="quick-view-content">
-                                <h3 class="mb-2 fw-semibold">Ayam Masala</h3>
-                                <p class="fs-16 text-clr mb-lg-4 mb-3">
+                                <h3 class="mb-2 fw-semibold" id="modalMenuNama">Ayam Masala</h3>
+                                <p class="fs-16 text-clr mb-lg-4 mb-3" id="modalMenuDeskripsi">
                                     Ayam masala dengan bumbu rempah pilihan, dimasak sampai matang
 sempurna dan disajikan hangat bersama nasi putih.
                                      Nikmati sekarang!
                                 </p>
-                                <h5 class="fw-500 mb-1">Ukuran</h5>
-                                <div class="d-flex align-items-center gap-2 mb-lg-4 mb-3">
+                                <h5 class="fw-500 mb-1 d-none">Ukuran</h5>
+                                <div class="d-flex align-items-center gap-2 mb-lg-4 mb-3 d-none">
                                     <div class="size_available active w-40px h-40px rounded-circle d-center">
                                         S
                                     </div>
@@ -1112,7 +657,7 @@ sempurna dan disajikan hangat bersama nasi putih.
                                         S
                                     </div>
                                 </div>
-                                <div class="d-flex gap-lg-2 gap-1 mb-lg-4 mb-3">
+                                <div class="d-flex gap-lg-2 gap-1 mb-lg-4 mb-3 d-none">
                                     <div
                                         class="view-new-cart d-flex flex-column align-items-center align-items-center gap-2 py-lg-3 py-2 px-1">
                                         <a href="javascript:void(0)" class="thumb card-effect w-80px h-80px rounded-2">
@@ -1153,17 +698,21 @@ sempurna dan disajikan hangat bersama nasi putih.
                                         </div>
                                     </div>
                                 </div>
-                                <div class="mb-3 d-flex flex-wrap align-items-center gap-xxl-2 gap-1">
-                                    <div class="quantity-wrapper d-inline-flex align-items-center">
-                                        <button type="button" class="quantityDecrement">-</button>
-                                        <input type="text" value="1" readonly>
-                                        <button type="button" class="quantityIncrement">+</button>
+                                <form method="POST" action="{{ route('keranjang.store') }}" id="modalKeranjangForm">
+                                    @csrf
+                                    <input type="hidden" name="menu_id" id="modalMenuId" value="">
+                                    <div class="mb-3 d-flex flex-wrap align-items-center gap-xxl-2 gap-1">
+                                        <div class="quantity-wrapper d-inline-flex align-items-center">
+                                            <button type="button" class="quantityDecrement">-</button>
+                                            <input type="text" value="1" readonly name="qty" id="modalMenuQty">
+                                            <button type="button" class="quantityIncrement">+</button>
+                                        </div>
+                                        <button type="submit" class="theme-btn fs-14 px-3 text-nowrap">
+                                            Beli Sekarang
+                                        </button>
+                                        <h3 class="fw-semibold mt-2 text-end px-3" id="modalMenuHarga">Rp 0</h3>
                                     </div>
-                                    <a href="{{ route('keranjang.index') }}" class="theme-btn fs-14 px-3 text-nowrap">
-                                        Beli Sekarang
-                                    </a>
-                                    <h3 class="fw-semibold mt-2 text-end px-3">Rp 541.000</h3>
-                                </div>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -1179,19 +728,72 @@ sempurna dan disajikan hangat bersama nasi putih.
     (function () {
         var input = document.getElementById('inputAlamat');
         var btn = document.getElementById('btnLokasiSaya');
-        if (!input || !btn) {
+        if (input && btn) {
+            btn.addEventListener('click', function () {
+                if (!navigator.geolocation) {
+                    alert('Lokasi tidak bisa diakses. Aktifkan izin lokasi di browser atau isi alamat manual.');
+                    return;
+                }
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    var lat = position.coords.latitude;
+                    var lon = position.coords.longitude;
+                    fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + lat + '&lon=' + lon + '&accept-language=id')
+                        .then(function (res) { return res.json(); })
+                        .then(function (data) {
+                            if (data && data.display_name) {
+                                input.value = data.display_name;
+                            } else {
+                                input.value = lat.toFixed(5) + ', ' + lon.toFixed(5);
+                            }
+                        })
+                        .catch(function () {
+                            input.value = lat.toFixed(5) + ', ' + lon.toFixed(5);
+                        });
+                }, function () {
+                    alert('Lokasi tidak bisa diakses. Aktifkan izin lokasi di browser atau isi alamat manual.');
+                }, { enableHighAccuracy: true, timeout: 10000 });
+            });
+        }
+
+        var modal = document.getElementById('exampleModal');
+        if (!modal) {
             return;
         }
-        btn.addEventListener('click', function () {
-            if (!navigator.geolocation) {
-                alert('Lokasi tidak bisa diakses, silakan isi alamat manual.');
+        var hargaSatuan = 0;
+        var namaEl = document.getElementById('modalMenuNama');
+        var deskEl = document.getElementById('modalMenuDeskripsi');
+        var imgEl = document.getElementById('modalMenuImage');
+        var idEl = document.getElementById('modalMenuId');
+        var qtyEl = document.getElementById('modalMenuQty');
+        var hargaEl = document.getElementById('modalMenuHarga');
+
+        function formatRp(angka) {
+            return 'Rp ' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+        function updateHarga() {
+            var qty = parseInt(qtyEl.value, 10) || 1;
+            hargaEl.textContent = formatRp(hargaSatuan * qty);
+        }
+
+        modal.addEventListener('show.bs.modal', function (event) {
+            var trigger = event.relatedTarget;
+            if (!trigger) {
                 return;
             }
-            navigator.geolocation.getCurrentPosition(function (position) {
-                input.value = position.coords.latitude.toFixed(4) + ', ' + position.coords.longitude.toFixed(4);
-            }, function () {
-                alert('Lokasi tidak bisa diakses, silakan isi alamat manual.');
-            });
+            hargaSatuan = parseInt(trigger.getAttribute('data-harga'), 10) || 0;
+            namaEl.textContent = trigger.getAttribute('data-nama') || '';
+            deskEl.textContent = trigger.getAttribute('data-deskripsi') || '';
+            imgEl.src = trigger.getAttribute('data-gambar') || '';
+            imgEl.alt = trigger.getAttribute('data-nama') || 'Gambar makanan';
+            idEl.value = trigger.getAttribute('data-id') || '';
+            qtyEl.value = 1;
+            updateHarga();
+        });
+
+        modal.addEventListener('click', function (event) {
+            if (event.target.classList.contains('quantityIncrement') || event.target.classList.contains('quantityDecrement')) {
+                setTimeout(updateHarga, 0);
+            }
         });
     })();
 </script>

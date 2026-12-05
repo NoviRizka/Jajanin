@@ -57,6 +57,24 @@ class DatabaseSeeder extends Seeder
             ],
         ];
 
+        $gambarMap = [
+            'Nasi Goreng Spesial' => 'home-1/popular-items1.jpg',
+            'Ayam Geprek' => 'home-1/popular-items2.jpg',
+            'Mie Ayam Bakso' => 'home-1/popular-items3.jpg',
+            'Nasi Ayam Bakar' => 'home-1/popular-items4.jpg',
+            'Kentang Goreng' => 'home-1/popular-items5.jpg',
+            'Tahu Crispy' => 'home-1/popular-items6.jpg',
+            'Pisang Goreng' => 'home-1/super-deals3.jpg',
+            'Cireng Isi' => 'home-1/super-deals4.jpg',
+            'Es Teh Manis' => 'home-4/our-cafe1.png',
+            'Es Jeruk' => 'home-4/our-cafe2.png',
+            'Kopi Susu' => 'home-4/our-cafe3.png',
+            'Jus Alpukat' => 'home-4/our-cafe4.png',
+            'Es Krim Coklat' => 'inner/shop-grilled1.jpg',
+            'Puding Caramel' => 'inner/shop-grilled2.jpg',
+            'Pancake Madu' => 'inner/shop-grilled3.jpg',
+        ];
+
         foreach ($data as $namaKategori => $menus) {
             $kategori = Kategori::create(['nama' => $namaKategori]);
 
@@ -66,6 +84,7 @@ class DatabaseSeeder extends Seeder
                     'nama' => $nama,
                     'deskripsi' => 'Menu ' . $nama . ' yang lezat dan diantar hangat ke rumahmu.',
                     'harga' => $harga,
+                    'gambar' => $gambarMap[$nama] ?? null,
                     'tersedia' => true,
                 ]);
             }

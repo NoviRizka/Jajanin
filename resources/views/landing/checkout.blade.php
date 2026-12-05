@@ -70,9 +70,9 @@
                                     <div class="form-group m-0">
                                         <select name="select">
                                             <option value="">Kota / Kabupaten</option>
-                                            <option value="">Jakarta</option>
-                                            <option value="">Bandung</option>
-                                            <option value="">Surabaya</option>
+                                            <option value="">Semarang</option>
+                                            <option value="">Kendal</option>
+                                            <option value="">Demak</option>
                                         </select>
                                     </div>
                                 </div>
@@ -80,9 +80,9 @@
                                     <div class="form-group m-0">
                                         <select name="select">
                                             <option value="">Negara / Wilayah*</option>
-                                            <option value="">Jakarta</option>
-                                            <option value="">Bandung</option>
-                                            <option value="">Surabaya</option>
+                                            <option value="">Indonesia</option>
+                                            <option value="">Indonesia</option>
+                                            <option value="">Indonesia</option>
                                         </select>
                                     </div>
                                 </div>
@@ -90,9 +90,9 @@
                                     <div class="form-group m-0">
                                         <select name="select">
                                             <option value="">Provinsi</option>
-                                            <option value="">Jakarta</option>
-                                            <option value="">Bandung</option>
-                                            <option value="">Surabaya</option>
+                                            <option value="">Jawa Tengah</option>
+                                            <option value="">Jawa Tengah</option>
+                                            <option value="">DI Yogyakarta</option>
                                         </select>
                                     </div>
                                 </div>

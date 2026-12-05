@@ -120,7 +120,7 @@
                                     <i class="fal fa-map-marker-alt"></i>
                                 </div>
                                 <div class="offcanvas__contact-text">
-                                    <a target="_blank" href="#">Jl. Makanan No. 45, Bandung, Jawa Barat 40123</a>
+                                    <a target="_blank" href="#">Jl. Pandanaran No. 45, Semarang, Jawa Tengah 50134</a>
                                 </div>
                             </li>
                             <li class="d-flex align-items-center">
@@ -328,7 +328,7 @@
                     <div class="header-right d-xl-none d-flex justify-content-end align-items-center gap-sm-3 gap-2">
                         <button type="button" class="tolly-icon d-lg-none rounded-pill w-36px h-36px position-relative" onclick="window.location.href='{{ route('keranjang.index') }}'">
                             <img src="{{ asset('landing/assets/img/icons/tolly-theme.png') }}" alt="Ikon keranjang">
-                            <span class="count-quan d-center count-quan-black text-white">02</span>
+                            <span class="count-quan d-center count-quan-black text-white">{{ count(session('cart', [])) }}</span>
                         </button>
                         @guest
                         <a href="{{ route('login') }}"
@@ -364,7 +364,7 @@
                         @endguest
                         <button type="button" class="tolly-icon border w-40px h-40px rounded-circle position-relative" onclick="window.location.href='{{ route('keranjang.index') }}'">
                             <img width="21" src="{{ asset('landing/assets/img/icons/tolly-theme.png') }}" alt="Ikon keranjang">
-                            <span class="count-quan d-center count-quan-black text-white">02</span>
+                            <span class="count-quan d-center count-quan-black text-white">{{ count(session('cart', [])) }}</span>
                         </button>
                         <button type="button"
                             class="destop-bars black-bg w-40px h-40px rounded-circle d-xl-none d-flex align-items-center justify-content-center sidebar__toggle fs-20 text-white">
@@ -395,7 +395,7 @@
     <form id="logout-form" method="POST" action="{{ route('logout') }}" class="d-none">@csrf</form>
     @endauth
 
-    @if (session('success') || session('error') || $errors->any())
+    @if (session('success') || session('error') || (isset($errors) && $errors->any()))
     <div class="container mb-3">
         @if (session('success'))
         <div class="alert alert-success">{{ session('success') }}</div>
@@ -403,7 +403,7 @@
         @if (session('error'))
         <div class="alert alert-danger">{{ session('error') }}</div>
         @endif
-        @if ($errors->any())
+        @if (isset($errors) && $errors->any())
         <div class="alert alert-danger">
             <ul>
                 @foreach ($errors->all() as $error)
@@ -493,8 +493,8 @@
                             </h5>
                             <div class="footer-content">
                                 <p class="fs-16 white-clr opacity-75 mb-xl-3 mb-2">
-                                     Jl. Makanan No. 45, Bandung,
-                                     Jawa Barat 40123 Indonesia
+                                     Jl. Pandanaran No. 45, Semarang,
+                                     Jawa Tengah 50134 Indonesia
 
                                 </p>
                                  <h5 class="text-white mb-lg-3 mb-2">+62 812 3456 7890</h5>

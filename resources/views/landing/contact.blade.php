@@ -100,7 +100,7 @@
                             </div>
                             <div class="content py-2 px-2">
                                 <h4 class="text-black fw-semibold mb-1">Kantor Pusat</h4>
-                                <p class="fs-16 mb-md-3 mb-2">Jl. Makanan No. 45, Bandung, Jawa Barat 40123</p>
+                                <p class="fs-16 mb-md-3 mb-2">Jl. Pandanaran No. 45, Semarang, Jawa Tengah 50134</p>
                                 <a href="{{ route('contact') }}"
                                     class="text-black fs-18 fw-semibold text-decoration-underline d-block mb-1">
                                     Lihat di peta
@@ -136,7 +136,7 @@
                             </div>
                             <div class="content py-2 px-2">
                                 <h4 class="text-black fw-semibold mb-1">Kantor Wilayah</h4>
-                                <p class="fs-16 mb-md-3 mb-2">Jl. Kuliner No. 88, Surabaya, Jawa Timur 60231</p>
+                                <p class="fs-16 mb-md-3 mb-2">Jl. Pemuda No. 88, Semarang, Jawa Tengah 50132</p>
                                 <a href="{{ route('contact') }}"
                                     class="text-black fs-18 fw-semibold text-decoration-underline d-block mb-1">
                                     Lihat di peta

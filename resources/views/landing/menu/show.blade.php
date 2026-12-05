@@ -51,27 +51,27 @@
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide">
                                     <div class="thumbSlide-big">
-                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide1.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide1.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide-big">
-                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide2.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide2.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide-big">
-                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide-big">
-                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide4.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide4.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide-big">
-                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                             </div>
@@ -82,27 +82,27 @@
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide">
                                     <div class="thumbSlide">
-                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide1.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide1.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide">
-                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide2.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide2.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide">
-                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide">
-                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide4.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide4.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide">
-                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                             </div>

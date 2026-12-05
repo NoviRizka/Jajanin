@@ -38,7 +38,7 @@
                     <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
                         data-wow-delay="0.5s">
                         <a href="{{ route('menu.index', ['q' => $q]) }}"
-                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white {{ $kategoriAktif ? '' : 'active' }}">
+                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white {{ $kategoriId ? '' : 'active' }}">
                             <img width="60" height="60" src="{{ asset('landing/assets/img/home-1/menu-l1.png') }}" alt="Ikon menu"
                                 class="rounded-3 icon">
                         </a>
@@ -48,7 +48,7 @@
                     <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
                         data-wow-delay="0.5s">
                         <a href="{{ route('menu.index', ['kategori' => $kategori->id, 'q' => $q]) }}"
-                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white {{ $kategoriAktif == $kategori->id ? 'active' : '' }}">
+                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white {{ $kategoriId == $kategori->id ? 'active' : '' }}">
                             <img width="60" height="60" src="{{ asset('landing/assets/img/home-1/menu-l1.png') }}" alt="Ikon menu"
                                 class="rounded-3 icon">
                         </a>
@@ -98,8 +98,7 @@
                         </div>
                         <div class="cont py-3 px-xxl-4 px-3">
                             <h6 class="mb-2">
-                                <a href="{{ route('menu.show', 1) }}" class="text-black link-effect" data-bs-toggle="modal"
-                                    data-bs-target="#exampleModal">Kafe Timur</a>
+                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Kafe Timur</a>
                             </h6>
                             <div class="d-flex gap-2 align-items-center mb-1">
                                 <div class="d-flex align-items-center gap-1 fs-14 text-clr">
@@ -114,7 +113,7 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Melati No. 8, Surabaya
+                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
                             </div>
                         </div>
                     </div>
@@ -142,8 +141,7 @@
                         </div>
                         <div class="cont py-3 px-xxl-4 px-3">
                             <h6 class="mb-2">
-                                <a href="{{ route('menu.show', 1) }}" class="text-black link-effect" data-bs-toggle="modal"
-                                    data-bs-target="#exampleModal">Pizza Mama</a>
+                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Pizza Mama</a>
                             </h6>
                             <div class="d-flex gap-2 align-items-center mb-1">
                                 <div class="d-flex align-items-center gap-1 fs-14 text-clr">
@@ -162,7 +160,7 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Melati No. 8, Surabaya
+                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
                             </div>
                         </div>
                     </div>
@@ -190,8 +188,7 @@
                         </div>
                         <div class="cont py-3 px-xxl-4 px-3">
                             <h6 class="mb-2">
-                                <a href="{{ route('menu.show', 1) }}" class="text-black link-effect" data-bs-toggle="modal"
-                                    data-bs-target="#exampleModal">Ayam Goreng Buket</a>
+                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Ayam Goreng Buket</a>
                             </h6>
                             <div class="d-flex gap-2 align-items-center mb-1">
                                 <div class="d-flex align-items-center gap-1 fs-14 text-clr">
@@ -210,7 +207,7 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Melati No. 8, Surabaya
+                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
                             </div>
                         </div>
                     </div>
@@ -238,8 +235,7 @@
                         </div>
                         <div class="cont py-3 px-xxl-4 px-3">
                             <h6 class="mb-2">
-                                <a href="{{ route('menu.show', 1) }}" class="text-black link-effect" data-bs-toggle="modal"
-                                    data-bs-target="#exampleModal">Toko Roti Pak Bimo</a>
+                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Toko Roti Pak Bimo</a>
                             </h6>
                             <div class="d-flex gap-2 align-items-center mb-1">
                                 <div class="d-flex align-items-center gap-1 fs-14 text-clr">
@@ -258,7 +254,7 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Melati No. 8, Surabaya
+                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
                             </div>
                         </div>
                     </div>
@@ -286,8 +282,7 @@
                         </div>
                         <div class="cont py-3 px-xxl-4 px-3">
                             <h6 class="mb-2">
-                                <a href="{{ route('menu.show', 1) }}" class="text-black link-effect" data-bs-toggle="modal"
-                                    data-bs-target="#exampleModal">Warung Jikka</a>
+                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Warung Jikka</a>
                             </h6>
                             <div class="d-flex gap-2 align-items-center mb-1">
                                 <div class="d-flex align-items-center gap-1 fs-14 text-clr">
@@ -306,7 +301,7 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Melati No. 8, Surabaya
+                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
                             </div>
                         </div>
                     </div>
@@ -334,8 +329,7 @@
                         </div>
                         <div class="cont py-3 px-xxl-4 px-3">
                             <h6 class="mb-2">
-                                <a href="{{ route('menu.show', 1) }}" class="text-black link-effect" data-bs-toggle="modal"
-                                    data-bs-target="#exampleModal">Restoran Korea</a>
+                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Restoran Korea</a>
                             </h6>
                             <div class="d-flex gap-2 align-items-center mb-1">
                                 <div class="d-flex align-items-center gap-1 fs-14 text-clr">
@@ -354,7 +348,7 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Melati No. 8, Surabaya
+                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
                             </div>
                         </div>
                     </div>
@@ -382,8 +376,7 @@
                         </div>
                         <div class="cont py-3 px-xxl-4 px-3">
                             <h6 class="mb-2">
-                                <a href="{{ route('menu.show', 1) }}" class="text-black link-effect" data-bs-toggle="modal"
-                                    data-bs-target="#exampleModal">Pizzario</a>
+                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Pizzario</a>
                             </h6>
                             <div class="d-flex gap-2 align-items-center mb-1">
                                 <div class="d-flex align-items-center gap-1 fs-14 text-clr">
@@ -402,7 +395,7 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Melati No. 8, Surabaya
+                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
                             </div>
                         </div>
                     </div>
@@ -430,8 +423,7 @@
                         </div>
                         <div class="cont py-3 px-xxl-4 px-3">
                             <h6 class="mb-2">
-                                <a href="{{ route('menu.show', 1) }}" class="text-black link-effect" data-bs-toggle="modal"
-                                    data-bs-target="#exampleModal">Kafe Mangga</a>
+                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Kafe Mangga</a>
                             </h6>
                             <div class="d-flex gap-2 align-items-center mb-1">
                                 <div class="d-flex align-items-center gap-1 fs-14 text-clr">
@@ -450,7 +442,7 @@
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Melati No. 8, Surabaya
+                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
                             </div>
                         </div>
                     </div>
@@ -490,7 +482,7 @@
                             <h6 class="theme3-clr fs-16 fw-bold">Rp {{ number_format($menu->harga, 0, ',', '.') }}</h6>
                         </div>
                         <div class="thumb rounded-2 position-relative w-90px h-90px">
-                            <img width="90" height="90" src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar makanan"
+                            <img width="90" height="90" src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar makanan"
                                 class="rounded-2">
                             <a href="{{ route('menu.show', $menu) }}"
                                 class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme3-clr fs-14">
@@ -528,7 +520,7 @@
                             <h6 class="theme3-clr fs-16 fw-bold">Rp {{ number_format($menu->harga, 0, ',', '.') }}</h6>
                         </div>
                         <div class="thumb rounded-2 position-relative w-90px h-90px">
-                            <img width="90" height="90" src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/home-1/popular-items4.jpg') }}" alt="Gambar makanan"
+                            <img width="90" height="90" src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/popular-items4.jpg') }}" alt="Gambar makanan"
                                 class="rounded-2">
                             <a href="{{ route('menu.show', $menu) }}"
                                 class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme3-clr fs-14">
@@ -573,7 +565,7 @@
                             <h6 class="theme3-clr fs-16 fw-bold">Rp {{ number_format($menu->harga, 0, ',', '.') }}</h6>
                         </div>
                         <div class="thumb rounded-2 position-relative w-90px h-90px">
-                            <img width="90" height="90" src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar makanan"
+                            <img width="90" height="90" src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar makanan"
                                 class="rounded-2">
                             <a href="{{ route('menu.show', $menu) }}"
                                 class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme3-clr fs-14">

@@ -185,7 +185,7 @@
                             </div>
                             <ul class="bg-gray-10 gap-2 d-flex flex-column fs-16 text-black rounded p-xxl-4 p-3">
                                 <li class="d-flex align-items-center gap-1 fs-16 text-black">
-                                    <i class="fa-solid fa-circle text-clr"></i> Jl. Anggrek No. 12, Bandung
+                                    <i class="fa-solid fa-circle text-clr"></i> Jl. Gajah Mada No. 12, Semarang
                                 </li>
                                 <li class="d-flex align-items-center gap-1 fs-16 text-black">
                                     <i class="fa-solid fa-circle text-clr"></i> (217) 555-0113
