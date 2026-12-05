@@ -16,7 +16,7 @@
                     data-wow-delay="0.8s">
                     <form method="GET" action="{{ route('menu.index') }}" id="formCariAlamat" class="gap-2 d-flex align-items-center bg-white rounded-pill ps-4">
                         <i class="fa-solid fa-location-dot"></i>
-                        <input class="fs-14 w-100 py-2 px-2 border-0" type="text" name="alamat" id="inputAlamat" placeholder="Masukkan alamat pengiriman">
+                        <input class="fs-14 w-100 py-2 px-2 border-0" type="text" name="q" id="inputAlamat" placeholder="Masukkan alamat pengiriman" value="{{ old('q', request('q')) }}">
                     </form>
                     <div class="d-flex align-items-center gap-xl-4 gap-3">
                         <button type="button" id="btnLokasiSaya" class="d-flex align-content-center gap-2 text-title fw-medium cursor-pointer">
@@ -32,60 +32,27 @@
                 </div>
                 <div
                     class="hero-menu-wrap flex-wrap max-w-750 mx-auto d-flex justify-content-md-between justify-content-center gap-3 pt-3">
+                    @php
+                        $ikonKategori = [
+                            'landing/assets/img/home-1/menu-l1.png',
+                            'landing/assets/img/home-1/menu-l2.png',
+                            'landing/assets/img/home-1/menu-l3.png',
+                            'landing/assets/img/home-1/menu-l4.png',
+                            'landing/assets/img/home-1/menu-l5.png',
+                            'landing/assets/img/home-1/menu-l6.png',
+                        ];
+                    @endphp
+                    @foreach ($kategoris as $kategori)
                     <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
                         data-wow-delay="0.5s">
-                        <a href="{{ route('menu.index') }}"
+                        <a href="{{ route('menu.index', ['kategori' => $kategori->id]) }}"
                             class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white">
-                            <img width="60" height="60" src="{{ asset('landing/assets/img/home-1/menu-l1.png') }}" alt="Ikon menu"
+                            <img width="60" height="60" src="{{ asset($ikonKategori[$loop->index % count($ikonKategori)]) }}" alt="Ikon menu"
                                 class="rounded-3 icon">
                         </a>
-                        <h6 class="text-white pt-1"><a href="{{ route('menu.index') }}" class="text-white">Burger</a></h6>
+                        <h6 class="text-white pt-1"><a href="{{ route('menu.index', ['kategori' => $kategori->id]) }}" class="text-white">{{ $kategori->nama }}</a></h6>
                     </div>
-                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
-                        data-wow-delay="0.6s">
-                        <a href="{{ route('menu.index') }}"
-                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white">
-                            <img width="60" height="60" src="{{ asset('landing/assets/img/home-1/menu-l2.png') }}" alt="Ikon menu"
-                                class="rounded-3 icon">
-                        </a>
-                        <h6 class="text-white pt-1"><a href="{{ route('menu.index') }}" class="text-white">Oven</a></h6>
-                    </div>
-                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
-                        data-wow-delay="0.7s">
-                        <a href="{{ route('menu.index') }}"
-                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white">
-                            <img width="60" height="60" src="{{ asset('landing/assets/img/home-1/menu-l3.png') }}" alt="Ikon menu"
-                                class="rounded-3 icon">
-                        </a>
-                        <h6 class="text-white pt-1"><a href="{{ route('menu.index') }}" class="text-white">Salad</a></h6>
-                    </div>
-                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
-                        data-wow-delay="0.8s">
-                        <a href="{{ route('menu.index') }}"
-                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white">
-                            <img width="60" height="60" src="{{ asset('landing/assets/img/home-1/menu-l4.png') }}" alt="Ikon menu"
-                                class="rounded-3 icon">
-                        </a>
-                        <h6 class="text-white pt-1"><a href="{{ route('menu.index') }}" class="text-white">Pizza</a></h6>
-                    </div>
-                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
-                        data-wow-delay="0.9s">
-                        <a href="{{ route('menu.index') }}"
-                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white">
-                            <img width="60" height="60" src="{{ asset('landing/assets/img/home-1/menu-l5.png') }}" alt="Ikon menu"
-                                class="rounded-3 icon">
-                        </a>
-                        <h6 class="text-white pt-1"><a href="{{ route('menu.index') }}" class="text-white">Roti Isi</a></h6>
-                    </div>
-                    <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown" data-wow-delay="1s">
-                        <a href="{{ route('menu.index') }}"
-                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white">
-                            <img width="60" height="60" src="{{ asset('landing/assets/img/home-1/menu-l6.png') }}" alt="Ikon menu"
-                                class="rounded-3 icon">
-                        </a>
-                        <h6 class="text-white pt-1"><a href="{{ route('menu.index') }}" class="text-white">Nasi Goreng</a>
-                        </h6>
-                    </div>
+                    @endforeach
                 </div>
             </div>
         </div>
@@ -762,129 +729,27 @@
                         </a>
                     </div>
                     <div class="row g-3">
+                        @foreach ($menus->take(6) as $menu)
                         <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
                             <div
                                 class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
                                 <div class="cont">
-                                    <h6 class="mb-lg-1 mb-1"><a href="{{ route('menu.show', 1) }}"
-                                            class="link-effect">Sarapan Panggangan
-                                            Spesial</a></h6>
-                                    <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Isi jamur panggang,
-                                        telur goreng...</p>
-                                    <h6 class="theme-clr fs-16 fw-bold">Rp 15.000</h6>
+                                    <h6 class="mb-lg-1 mb-1"><a href="{{ route('menu.show', $menu) }}"
+                                            class="link-effect">{{ $menu->nama }}</a></h6>
+                                    <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">{{ $menu->deskripsi }}</p>
+                                    <h6 class="theme-clr fs-16 fw-bold">Rp {{ number_format($menu->harga, 0, ',', '.') }}</h6>
                                 </div>
                                 <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar makanan"
+                                    <img width="90" height="90" src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar makanan"
                                         class="rounded-2">
-                                    <a href="{{ route('menu.show', 1) }}"
+                                    <a href="{{ route('menu.show', $menu) }}"
                                         class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14">
                                         <i class="fa-solid fa-plus"></i>
                                     </a>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
-                            <div
-                                class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-                                <div class="cont">
-                                    <h6 class="mb-lg-1 mb-1"><a href="{{ route('menu.show', 1) }}"
-                                            class="link-effect">Makanan Pembuka</a></h6>
-                                    <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Isi jamur panggang,
-                                        telur goreng...</p>
-                                    <h6 class="theme-clr fs-16 fw-bold">Rp 19.000</h6>
-                                </div>
-                                <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ asset('landing/assets/img/home-1/popular-items2.jpg') }}" alt="Gambar makanan"
-                                        class="rounded-2">
-                                    <a href="{{ route('menu.show', 1) }}"
-                                        class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14">
-                                        <i class="fa-solid fa-plus"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
-                            <div
-                                class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-                                <div class="cont">
-                                    <h6 class="mb-lg-1 mb-1"><a href="{{ route('menu.show', 1) }}" class="link-effect">Ayam
-                                            Saus Kecap</a></h6>
-                                    <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Isi jamur panggang,
-                                        telur goreng...</p>
-                                    <h6 class="theme-clr fs-16 fw-bold">Rp 11.000</h6>
-                                </div>
-                                <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ asset('landing/assets/img/home-1/popular-items3.jpg') }}" alt="Gambar makanan"
-                                        class="rounded-2">
-                                    <a href="{{ route('menu.show', 1) }}"
-                                        class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14">
-                                        <i class="fa-solid fa-plus"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
-                            <div
-                                class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-                                <div class="cont">
-                                    <h6 class="mb-lg-1 mb-1"><a href="{{ route('menu.show', 1) }}" class="link-effect">Pedas
-                                            Pasta Pedas</a></h6>
-                                    <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Isi jamur panggang,
-                                        telur goreng...</p>
-                                    <h6 class="theme-clr fs-16 fw-bold">Rp 11.000</h6>
-                                </div>
-                                <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ asset('landing/assets/img/home-1/popular-items4.jpg') }}" alt="Gambar makanan"
-                                        class="rounded-2">
-                                    <a href="{{ route('menu.show', 1) }}"
-                                        class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14">
-                                        <i class="fa-solid fa-plus"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.6s">
-                            <div
-                                class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-                                <div class="cont">
-                                    <h6 class="mb-lg-1 mb-1"><a href="{{ route('menu.show', 1) }}" class="link-effect">Kopi Cokelat
-                                            Panas</a>
-                                    </h6>
-                                    <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Isi jamur panggang,
-                                        telur goreng...</p>
-                                    <h6 class="theme-clr fs-16 fw-bold">Rp 11.000</h6>
-                                </div>
-                                <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ asset('landing/assets/img/home-1/popular-items5.jpg') }}" alt="Gambar makanan"
-                                        class="rounded-2">
-                                    <a href="{{ route('menu.show', 1) }}"
-                                        class="w-28px h-28px z-1 card-effect position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14">
-                                        <i class="fa-solid fa-plus"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
-                            <div
-                                class="most-popular-card card-effect smooth d-flex align-items-xxl-center justify-content-between gap-2 border rounded-12 p-xl-4 p-3">
-                                <div class="cont">
-                                    <h6 class="mb-lg-1 mb-1"><a href="{{ route('menu.show', 1) }}" class="link-effect">Salad
-                                            Buah Campur</a>
-                                    </h6>
-                                    <p class="fs-15 mb-lg-2 mb-1 max-w-200 lh-base">Isi jamur panggang,
-                                        telur goreng...</p>
-                                    <h6 class="theme-clr fs-16 fw-bold">Rp 11.000</h6>
-                                </div>
-                                <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ asset('landing/assets/img/home-1/popular-items6.jpg') }}" alt="Gambar makanan"
-                                        class="rounded-2">
-                                    <a href="{{ route('menu.show', 1) }}"
-                                        class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14">
-                                        <i class="fa-solid fa-plus"></i>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
+                        @endforeach
                     </div>
                 </div>
                 <div class="col-xl-4 col-lg-4">

@@ -128,9 +128,9 @@
                                     <i class="fal fa-envelope"></i>
                                 </div>
                                 <div class="offcanvas__contact-text">
-                                    <a href="mailto:info@example.com"><span
+                                    <a href="mailto:halo@jajanin.com"><span
                                             class="mailto:info@example.com">halo@jajanin.com</span></a>
-                                    <a href="mailto:info@example.com"><span
+                                    <a href="mailto:halo@jajanin.com"><span
                                             class="mailto:info@example.com">cs@jajanin.com</span></a>
                                 </div>
                             </li>
@@ -147,8 +147,8 @@
                                     <i class="far fa-phone"></i>
                                 </div>
                                 <div class="offcanvas__contact-text">
-                                    <a href="tel:+11002345909" class="d-block">+62 812 3456 7890</a>
-                                    <a href="tel:+11002345909">+62 857 1234 5678</a>
+                                    <a href="tel:+628123456789" class="d-block">+62 812 3456 7890</a>
+                                    <a href="tel:+628123456789">+62 857 1234 5678</a>
                                 </div>
                             </li>
                         </ul>
@@ -326,14 +326,21 @@
                         </div>
                     </div>
                     <div class="header-right d-xl-none d-flex justify-content-end align-items-center gap-sm-3 gap-2">
-                        <button type="button" class="tolly-icon d-lg-none rounded-pill w-36px h-36px position-relative">
+                        <button type="button" class="tolly-icon d-lg-none rounded-pill w-36px h-36px position-relative" onclick="window.location.href='{{ route('keranjang.index') }}'">
                             <img src="{{ asset('landing/assets/img/icons/tolly-theme.png') }}" alt="Ikon keranjang">
                             <span class="count-quan d-center count-quan-black text-white">02</span>
                         </button>
-                        <a href="{{ route('contact') }}"
+                        @guest
+                        <a href="{{ route('login') }}"
                             class="rounded-pill d-center gap-2 fw-bold theme-clr login-white fs-14 h-36px w-36px px-1">
                             <i class="fa-regular fa-user"></i>
                         </a>
+                        @else
+                        <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                            class="rounded-pill d-center gap-2 fw-bold theme-clr login-white fs-14 h-36px w-36px px-1">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </a>
+                        @endguest
                         <div class="header__hamburger d-lg-none d-block my-auto">
                             <div
                                 class="sidebar__toggle black-bg d-flex align-items-center justify-content-center w-40px h-40px rounded-circle sidebar__toggle fs-20 text-white">
@@ -342,12 +349,20 @@
                         </div>
                     </div>
                     <div class="d-lg-flex d-none align-items-center gap-xxl-3 gap-3">
-                        <a href="{{ route('contact') }}"
+                        @guest
+                        <a href="{{ route('login') }}"
                             class="rounded-pill d-center gap-2 fw-bold theme-clr login-white fs-14 h-40px px-4">
                             <i class="fa-regular fa-user"></i>
                             <span class="d-lg-block d-none">Masuk</span>
                         </a>
-                        <button type="button" class="tolly-icon border w-40px h-40px rounded-circle position-relative">
+                        @else
+                        <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
+                            class="rounded-pill d-center gap-2 fw-bold theme-clr login-white fs-14 h-40px px-4">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span class="d-lg-block d-none">Keluar</span>
+                        </a>
+                        @endguest
+                        <button type="button" class="tolly-icon border w-40px h-40px rounded-circle position-relative" onclick="window.location.href='{{ route('keranjang.index') }}'">
                             <img width="21" src="{{ asset('landing/assets/img/icons/tolly-theme.png') }}" alt="Ikon keranjang">
                             <span class="count-quan d-center count-quan-black text-white">02</span>
                         </button>
@@ -375,6 +390,30 @@
             </div>
         </div>
     </header>
+
+    @auth
+    <form id="logout-form" method="POST" action="{{ route('logout') }}" class="d-none">@csrf</form>
+    @endauth
+
+    @if (session('success') || session('error') || $errors->any())
+    <div class="container mb-3">
+        @if (session('success'))
+        <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
+        @if (session('error'))
+        <div class="alert alert-danger">{{ session('error') }}</div>
+        @endif
+        @if ($errors->any())
+        <div class="alert alert-danger">
+            <ul>
+                @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+        @endif
+    </div>
+    @endif
 
     @yield('content')
 
@@ -405,7 +444,7 @@
                                     <a href="{{ route('faqs') }}" class="text-white opacity-75 fw-light link-effect">Tanya Jawab</a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('pesanan.index') }}"
+                                    <a href="#"
                                         class="text-white opacity-75 fw-light link-effect">Pengiriman</a>
                                 </li>
                                 <li>
@@ -413,7 +452,7 @@
                                         class="text-white opacity-75 fw-light link-effect">Kontak</a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('pesanan.index') }}"
+                                    <a href="#"
                                         class="text-white opacity-75 fw-light link-effect">Lokasi
                                         Toko</a>
                                 </li>
@@ -432,7 +471,7 @@
                                         Kami</a>
                                 </li>
                                 <li>
-                                    <a href="{{ route('pesanan.index') }}"
+                                    <a href="#"
                                         class="text-white opacity-75 fw-light link-effect">Karir</a>
                                 </li>
                                 <li>
@@ -440,7 +479,7 @@
                                         class="text-white opacity-75 fw-light link-effect">Mitra Toko</a>
                                 </li>
                                  <li>
-                                     <a href="{{ route('about') }}" class="text-white opacity-75 fw-light link-effect">Blog</a>
+                                     <a href="#" class="text-white opacity-75 fw-light link-effect">Blog</a>
 
                                 </li>
                             </ul>
@@ -510,9 +549,9 @@
         <div class="search-inner">
             <i class="fas fa-times search-close open" id="search-close"></i>
             <div class="search-cell">
-                <form method="get">
+                <form method="get" action="{{ route('menu.index') }}">
                     <div class="search-field-holder">
-                        <input type="search" class="main-search-input" placeholder="Cari...">
+                        <input type="search" class="main-search-input" placeholder="Cari..." name="q" value="{{ old('q', $q ?? '') }}">
                     </div>
                 </form>
             </div>

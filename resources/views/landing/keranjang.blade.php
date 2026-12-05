@@ -69,146 +69,46 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+                                    @forelse ($cartItems as $item)
                                     <tr class="border overflow-hidden rounded">
                                         <td class="p-3">
-                                            <a href="{{ route('checkout.index') }}" class="d-flex align-items-center gap-3">
-                                                <img src="{{ asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar Nasi Goreng Spesial"
+                                            <a href="{{ route('menu.show', $item['menu']) }}" class="d-flex align-items-center gap-3">
+                                                <img src="{{ $item['menu']->gambar ? asset('storage/'.$item['menu']->gambar) : asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar Nasi Goreng Spesial"
                                                     class="border rounded-2">
-                                                <h5 class="text-black max-w-180 fw-500">Nasi Goreng Spesial</h5>
+                                                <h5 class="text-black max-w-180 fw-500">{{ $item['menu']->nama }}</h5>
                                             </a>
                                         </td>
                                         <td class="p-3">
-                                            <h5 class="theme-clr fw-500">Rp 25.000</h5>
+                                            <h5 class="theme-clr fw-500">Rp {{ number_format($item['harga'], 0, ',', '.') }}</h5>
                                         </td>
                                         <td class="p-3">
                                             <div class="wow fadeInUp" data-wow-delay="0.7s">
+                                                <form method="POST" action="{{ route('keranjang.update', $item['menu']) }}" style="display:inline">
+                                                    @csrf
+                                                    @method('PATCH')
                                                 <div class="quantity-wrapper d-inline-flex align-items-center">
-                                                    <button type="button" class="quantityDecrement">-</button>
-                                                    <input type="text" value="1" readonly>
-                                                    <button type="button" class="quantityIncrement">+</button>
+                                                    <button type="submit" name="qty" value="{{ max(1, $item['qty'] - 1) }}" class="quantityDecrement">-</button>
+                                                    <input type="text" value="{{ $item['qty'] }}" readonly>
+                                                    <button type="submit" name="qty" value="{{ min(99, $item['qty'] + 1) }}" class="quantityIncrement">+</button>
                                                 </div>
+                                                </form>
                                             </div>
                                         </td>
                                         <td class="p-3">
-                                            <h5 class="p-3 theme-clr fw-500">Rp 25.000</h5>
+                                            <h5 class="p-3 theme-clr fw-500">Rp {{ number_format($item['subtotal'], 0, ',', '.') }}</h5>
                                         </td>
                                         <td class="text-center">
-                                            <button type="button" class="text-center btn p-0 border-0"><i
-                                                    class="fa-solid fa-xmark"></i></button>
+                                            <form method="POST" action="{{ route('keranjang.destroy', $item['menu']) }}" style="display:inline">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="text-center btn p-0 border-0"><i
+                                                        class="fa-solid fa-xmark"></i></button>
+                                            </form>
                                         </td>
                                     </tr>
-                                    <tr class="border overflow-hidden rounded">
-                                        <td class="p-3">
-                                            <a href="{{ route('checkout.index') }}" class="d-flex align-items-center gap-3">
-                                                <img src="{{ asset('landing/assets/img/home-1/popular-items3.jpg') }}" alt="Gambar Ayam Geprek"
-                                                    class="border rounded-2">
-                                                <h5 class="text-black max-w-180 fw-500">Ayam Geprek</h5>
-                                            </a>
-                                        </td>
-                                        <td class="p-3">
-                                            <h5 class="theme-clr fw-500">Rp 18.000</h5>
-                                        </td>
-                                        <td class="p-3">
-                                            <div class="wow fadeInUp" data-wow-delay="0.7s">
-                                                <div class="quantity-wrapper d-inline-flex align-items-center">
-                                                    <button type="button" class="quantityDecrement">-</button>
-                                                    <input type="text" value="2" readonly>
-                                                    <button type="button" class="quantityIncrement">+</button>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="p-3">
-                                            <h5 class="p-3 theme-clr fw-500">Rp 36.000</h5>
-                                        </td>
-                                        <td class="text-center">
-                                            <button type="button" class="text-center btn p-0 border-0"><i
-                                                    class="fa-solid fa-xmark"></i></button>
-                                        </td>
-                                    </tr>
-                                    <tr class="border overflow-hidden rounded">
-                                        <td class="p-3">
-                                            <a href="{{ route('checkout.index') }}" class="d-flex align-items-center gap-3">
-                                                <img src="{{ asset('landing/assets/img/home-1/popular-items4.jpg') }}" alt="Gambar Mie Ayam Bakso"
-                                                    class="border rounded-2">
-                                                <h5 class="text-black max-w-180 fw-500">Mie Ayam Bakso</h5>
-                                            </a>
-                                        </td>
-                                        <td class="p-3">
-                                            <h5 class="theme-clr fw-500">Rp 20.000</h5>
-                                        </td>
-                                        <td class="p-3">
-                                            <div class="wow fadeInUp" data-wow-delay="0.7s">
-                                                <div class="quantity-wrapper d-inline-flex align-items-center">
-                                                    <button type="button" class="quantityDecrement">-</button>
-                                                    <input type="text" value="1" readonly>
-                                                    <button type="button" class="quantityIncrement">+</button>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="p-3">
-                                            <h5 class="p-3 theme-clr fw-500">Rp 20.000</h5>
-                                        </td>
-                                        <td class="text-center">
-                                            <button type="button" class="text-center btn p-0 border-0"><i
-                                                    class="fa-solid fa-xmark"></i></button>
-                                        </td>
-                                    </tr>
-                                    <tr class="border overflow-hidden rounded">
-                                        <td class="p-3">
-                                            <a href="{{ route('checkout.index') }}" class="d-flex align-items-center gap-3">
-                                                <img src="{{ asset('landing/assets/img/home-1/popular-items5.jpg') }}" alt="Gambar Es Teh Jumbo"
-                                                    class="border rounded-2">
-                                                <h5 class="text-black max-w-180 fw-500">Es Teh Jumbo</h5>
-                                            </a>
-                                        </td>
-                                        <td class="p-3">
-                                            <h5 class="theme-clr fw-500">Rp 8.000</h5>
-                                        </td>
-                                        <td class="p-3">
-                                            <div class="wow fadeInUp" data-wow-delay="0.7s">
-                                                <div class="quantity-wrapper d-inline-flex align-items-center">
-                                                    <button type="button" class="quantityDecrement">-</button>
-                                                    <input type="text" value="3" readonly>
-                                                    <button type="button" class="quantityIncrement">+</button>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="p-3">
-                                            <h5 class="p-3 theme-clr fw-500">Rp 24.000</h5>
-                                        </td>
-                                        <td class="text-center">
-                                            <button type="button" class="text-center btn p-0 border-0"><i
-                                                    class="fa-solid fa-xmark"></i></button>
-                                        </td>
-                                    </tr>
-                                    <tr class="border overflow-hidden rounded">
-                                        <td class="p-3">
-                                            <a href="{{ route('checkout.index') }}" class="d-flex align-items-center gap-3">
-                                                <img src="{{ asset('landing/assets/img/home-1/popular-items6.jpg') }}" alt="Gambar Martabak Manis"
-                                                    class="border rounded-2">
-                                                <h5 class="text-black max-w-180 fw-500">Martabak Manis</h5>
-                                            </a>
-                                        </td>
-                                        <td class="p-3">
-                                            <h5 class="theme-clr fw-500">Rp 30.000</h5>
-                                        </td>
-                                        <td class="p-3">
-                                            <div class="wow fadeInUp" data-wow-delay="0.7s">
-                                                <div class="quantity-wrapper d-inline-flex align-items-center">
-                                                    <button type="button" class="quantityDecrement">-</button>
-                                                    <input type="text" value="1" readonly>
-                                                    <button type="button" class="quantityIncrement">+</button>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="p-3">
-                                            <h5 class="p-3 theme-clr fw-500">Rp 30.000</h5>
-                                        </td>
-                                        <td class="text-center">
-                                            <button type="button" class="text-center btn p-0 border-0"><i
-                                                    class="fa-solid fa-xmark"></i></button>
-                                        </td>
-                                    </tr>
+                                    @empty
+                                    <tr><td colspan="5" class="text-center py-4">Keranjang masih kosong.</td></tr>
+                                    @endforelse
                                 </tbody>
                             </table>
                         </div>
@@ -216,9 +116,13 @@
                             <a href="{{ route('menu.index') }}">
                                 <h6 class="text-black">Kembali</h6>
                             </a>
-                            <button type="button" class="theme-btn rounded-2">
+                            <form method="POST" action="{{ route('keranjang.clear') }}" style="display:inline">
+                                @csrf
+                                @method('DELETE')
+                            <button type="submit" class="theme-btn rounded-2">
                                 Batalkan Pesanan
                             </button>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -237,20 +141,24 @@
                             <h5 class="border-bottom pb-2 mb-3">Ringkasan Pesanan</h5>
                             <div class="d-flex flex-column gap-2">
                                 <div class="d-flex align-items-center justify-content-between">
+                                    <span class="fs-16 text-color">Subtotal</span>
+                                    <span class="fs-16 text-black fw-medium">Rp {{ number_format($subtotal, 0, ',', '.') }}</span>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between">
                                     <span class="fs-16 text-color">Diskon</span>
-                                    <span class="fs-16 text-black fw-medium">Rp 20.000</span>
+                                    <span class="fs-16 text-black fw-medium">Rp {{ number_format($discount, 0, ',', '.') }}</span>
                                 </div>
                                 <div class="d-flex align-items-center justify-content-between">
                                     <span class="fs-16 text-color">Pengiriman</span>
-                                    <span class="fs-16 text-black fw-medium">Rp 2.000</span>
+                                    <span class="fs-16 text-black fw-medium">Rp {{ number_format($shipping, 0, ',', '.') }}</span>
                                 </div>
                                 <div class="d-flex align-items-center justify-content-between">
                                     <span class="fs-16 text-color">Pajak</span>
-                                    <span class="fs-16 text-black fw-medium">Rp 2.980</span>
+                                    <span class="fs-16 text-black fw-medium">Rp {{ number_format($tax, 0, ',', '.') }}</span>
                                 </div>
                                 <div class="d-flex align-items-center justify-content-between">
                                     <span class="fs-16 text-color">Total</span>
-                                    <span class="fs-16 text-black fw-medium">Rp 119.980</span>
+                                    <span class="fs-16 text-black fw-medium">Rp {{ number_format($total, 0, ',', '.') }}</span>
                                 </div>
                             </div>
                         </div>

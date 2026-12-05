@@ -33,7 +33,7 @@ class AuthController extends Controller
         $user = User::create([
             'name'     => $data['name'],
             'email'    => $data['email'],
-            'phone'    => $data['phone'] ?? null,
+            'no_hp'    => $data['phone'] ?? null,
             'password' => Hash::make($data['password']),
             'role'     => 'pelanggan', // selalu pelanggan, tidak boleh dari input
         ]);

@@ -51,27 +51,27 @@
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide">
                                     <div class="thumbSlide-big">
-                                        <img src="{{ asset('landing/assets/img/inner/shop-slide1.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide1.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide-big">
-                                        <img src="{{ asset('landing/assets/img/inner/shop-slide2.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide2.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide-big">
-                                        <img src="{{ asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide-big">
-                                        <img src="{{ asset('landing/assets/img/inner/shop-slide4.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide4.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide-big">
-                                        <img src="{{ asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                             </div>
@@ -82,27 +82,27 @@
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide">
                                     <div class="thumbSlide">
-                                        <img src="{{ asset('landing/assets/img/inner/shop-slide1.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide1.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide">
-                                        <img src="{{ asset('landing/assets/img/inner/shop-slide2.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide2.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide">
-                                        <img src="{{ asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide">
-                                        <img src="{{ asset('landing/assets/img/inner/shop-slide4.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide4.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                                 <div class="swiper-slide">
                                     <div class="thumbSlide">
-                                        <img src="{{ asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
+                                        <img src="{{ $menu->gambar ? asset('storage/'.$menu->gambar) : asset('landing/assets/img/inner/shop-slide3.jpg') }}" alt="Gambar makanan">
                                     </div>
                                 </div>
                             </div>
@@ -111,7 +111,7 @@
                 </div>
                 <div class="col-lg-5">
                     <div class="shop-details-right">
-                        <h4 class="text-black mb-1 wow fadeInUp" data-wow-delay="0.1s">Pasta Jamur Pedas</h4>
+                        <h4 class="text-black mb-1 wow fadeInUp" data-wow-delay="0.1s">{{ $menu->nama }}</h4>
                         <div class="d-flex align-items-center gap-xl-3 gap-2 flex-wrap mb-3 wow fadeInUp"
                             data-wow-delay="0.2s">
                             <div class="d-flex gap-1">
@@ -124,28 +124,26 @@
                             <span class="fs-14 wow fadeInUp" data-wow-delay="0.3s">(4,8 Ulasan)</span>
                             <span class="fs-14 wow fadeInUp" data-wow-delay="0.4s">Tulis Ulasan</span>
                         </div>
-                        <h5 class="theme3-clr mb-2 wow fadeInUp" data-wow-delay="0.1s">Rp 13.500</h5>
+                        <h5 class="theme3-clr mb-2 wow fadeInUp" data-wow-delay="0.1s">Rp {{ number_format($menu->harga, 0, ',', '.') }}</h5>
                         <div class="d-flex align-items-center gap-1 mb-xl-3 mb-2 fs-18 wow fadeInUp"
                             data-wow-delay="0.5s">
-                            Ketersediaan: <span class="theme3-clr">Tersedia</span>
+                            Ketersediaan: <span class="theme3-clr">{{ $menu->tersedia ? 'Tersedia' : 'Tidak Tersedia' }}</span>
                         </div>
-                        <p class="text-clr mb-30 fs-16 wow fadeInUp" data-wow-delay="0.6s">
-                            Jamur segar dimasak dengan saus krim pedas,
-                            bawang putih, dan rempah. Dicampur pasta sampai rata,
-                            rasanya enak dan menggoda!
-                        </p>
+                        <p class="text-clr mb-30 fs-16 wow fadeInUp" data-wow-delay="0.6s">{{ $menu->deskripsi }}</p>
                         <!-- Quantity Wrapper -->
+                        <form method="POST" action="{{ route('keranjang.store', ['menu_id' => $menu->id]) }}" style="display:inline">
+                            @csrf
                         <div class="mb-30 wow fadeInUp" data-wow-delay="0.7s">
                             <h6 class="text-black mb-2">Jumlah</h6>
                             <div class="quantity-wrapper d-inline-flex align-items-center">
                                 <button type="button" class="quantityDecrement">-</button>
-                                <input type="text" value="1" readonly>
+                                <input type="text" value="1" readonly name="qty">
                                 <button type="button" class="quantityIncrement">+</button>
                             </div>
                         </div>
                         <div class="d-flex align-items-center gap-xl-3 gap-2 flex-wrap mb-40 wow fadeInUp"
                             data-wow-delay="0.8s">
-                            <button type="button" class="theme-btn h-44px">
+                            <button type="submit" class="theme-btn h-44px">
                                 <img src="{{ asset('landing/assets/img/icons/cart.png') }}" alt="Gambar makanan"> Tambah ke Keranjang
                             </button>
                             <a href="{{ route('about') }}"
@@ -154,6 +152,7 @@
                                 <span class="theme-clr">Tambah ke Favorit</span>
                             </a>
                         </div>
+                        </form>
                         <div class="d-flex align-items-center gap-3 flex-wrap wow fadeInUp" data-wow-delay="0.9s">
                             <h6 class="text-black mb-2">Bagikan:</h6>
                             <div class="soical-gray d-flex align-items-center gap-2">
@@ -205,15 +204,7 @@
                 </ul>
                 <div class="tab-content" id="myTabContent">
                     <div class="tab-pane fade show active" id="home" role="tabpanel" aria-labelledby="home-tab">
-                        <p class="fs-16 heading-font mb-sm-3 mb-2">
-                            Nikmati cita rasa Pasta Jamur Pedas kami — perpaduan pedas dan
-                            krim yang pas. Jamur segar
-                            ditumis dengan bawang putih,
-                            cabe, dan rempah, lalu dijadikan saus pedas kental yang membungkus setiap helai
-                            pasta. Cocok untuk Anda yang
-                            suka sensasi pedas di setiap suapan,
-                            hidangan ini hangat, nyaman, dan enak dalam satu mangkuk.
-                        </p>
+                        <p class="fs-16 heading-font mb-sm-3 mb-2">{{ $menu->deskripsi }}</p>
                         <h4 class="mb-1 text-black">Keunggulan</h4>
                         <ul class="d-flex flex-column before-list">
                             <li class="position-relative fs-16 text-black d-flex align-items-center"> Penuh dengan jamur segar,
