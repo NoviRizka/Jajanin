@@ -1,4 +1,4 @@
-@extends('landing.layouts.landing-inner')
+@extends('landing.layouts.app')
 
 @section('title', 'Jajanin')
 
@@ -111,7 +111,7 @@
                                     <i class="fa-regular fa-clock"></i> {{ $menu->kategori->nama ?? 'Menu' }}
                                 </div>
                             </div>
-                            <h6 class="mb-2"><a href="{{ route('menu.show', $menu) }}" class="text-black link-effect"
+                            <h6 class="mb-2"><a href="#" class="text-black link-effect"
                                     data-bs-toggle="modal" data-bs-target="#exampleModal"
                                     data-id="{{ $menu->id }}"
                                     data-nama="{{ $menu->nama }}"

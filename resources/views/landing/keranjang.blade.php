@@ -1,4 +1,4 @@
-@extends('landing.layouts.landing-inner')
+@extends('landing.layouts.app')
 
 @section('title', 'Jajanin')
 
@@ -72,7 +72,7 @@
                                     @forelse ($cartItems as $item)
                                     <tr class="border overflow-hidden rounded">
                                         <td class="p-3">
-                                            <a href="{{ route('menu.show', $item['menu']) }}" class="d-flex align-items-center gap-3">
+                                            <a href="#" class="d-flex align-items-center gap-3">
                                                 <img src="{{ $item['menu']->gambar_url }}" alt="Gambar Nasi Goreng Spesial"
                                                     class="border rounded-2">
                                                 <h5 class="text-black max-w-180 fw-500">{{ $item['menu']->nama }}</h5>
@@ -113,7 +113,7 @@
                             </table>
                         </div>
                         <div class="d-flex align-items-center gap-4 mt-4">
-                            <a href="{{ route('menu.index') }}">
+                            <a href="{{ route('toko.index') }}">
                                 <h6 class="text-black">Kembali</h6>
                             </a>
                             <form method="POST" action="{{ route('keranjang.clear') }}" style="display:inline">
@@ -182,7 +182,7 @@
                                     <img width="30" height="30" src="{{ asset('landing/assets/img/icons/payment.png') }}" alt="Metode pembayaran">
                                 </button>
                             </div>
-                            <a href="{{ route('checkout.index') }}" class="theme-btn text-center justify-content-center w-100">
+                            <a href="#" class="theme-btn text-center justify-content-center w-100">
                                 Lanjut ke Pembayaran
                             </a>
                         </div>

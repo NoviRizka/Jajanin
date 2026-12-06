@@ -14,25 +14,10 @@ class LandingController extends Controller
         $menus = Menu::with('kategori')->where('tersedia', true)->latest()->take(8)->get();
         $tokos = Toko::withCount('menus')->latest()->take(4)->get();
 
-        return view('landing.index', [
+        return view('landing.home', [
             'kategoris' => $kategoris,
             'menus'     => $menus,
             'tokos'     => $tokos,
         ]);
-    }
-
-    public function about()
-    {
-        return view('landing.about');
-    }
-
-    public function contact()
-    {
-        return view('landing.contact');
-    }
-
-    public function faqs()
-    {
-        return view('landing.faqs');
     }
 }

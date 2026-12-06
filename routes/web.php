@@ -4,12 +4,8 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\MenuController;
 use App\Http\Controllers\TokoController;
 use App\Http\Controllers\KeranjangController;
-use App\Http\Controllers\CheckoutController;
-use App\Http\Controllers\PesananController;
-use App\Http\Controllers\ProfilController;
 
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminKategoriController;
@@ -20,30 +16,15 @@ use App\Http\Controllers\AdminPelangganController;
 
 /* ===== LANDING ===== */
 Route::get('/', [LandingController::class, 'index'])->name('home');
-Route::get('/about', [LandingController::class, 'about'])->name('about');
-Route::get('/contact', [LandingController::class, 'contact'])->name('contact');
-Route::get('/faqs', [LandingController::class, 'faqs'])->name('faqs');
-
-Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');
-Route::get('/menu/{menu}', [MenuController::class, 'show'])->name('menu.show');
 
 Route::get('/toko', [TokoController::class, 'index'])->name('toko.index');
 Route::get('/toko/{toko}', [TokoController::class, 'show'])->name('toko.show');
 
 Route::get('/keranjang', [KeranjangController::class, 'index'])->middleware('auth')->name('keranjang.index');
-Route::get('/checkout', [CheckoutController::class, 'index'])->middleware('auth')->name('checkout.index');
 Route::post('/keranjang', [KeranjangController::class, 'store'])->middleware('auth')->name('keranjang.store');
 Route::patch('/keranjang/{menu}', [KeranjangController::class, 'update'])->middleware('auth')->name('keranjang.update');
 Route::delete('/keranjang/{menu}', [KeranjangController::class, 'destroy'])->middleware('auth')->name('keranjang.destroy');
 Route::delete('/keranjang', [KeranjangController::class, 'clear'])->middleware('auth')->name('keranjang.clear');
-Route::post('/checkout', [CheckoutController::class, 'store'])->middleware('auth')->name('checkout.store');
-
-Route::get('/pesanan', [PesananController::class, 'index'])->middleware('auth')->name('pesanan.index');
-Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->middleware('auth')->name('pesanan.show');
-Route::post('/pesanan/{pesanan}/bayar', [PesananController::class, 'bayar'])->middleware('auth')->name('pesanan.bayar');
-Route::post('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])->middleware('auth')->name('pesanan.batal');
-
-Route::get('/profil', [ProfilController::class, 'edit'])->middleware('auth')->name('profil.edit');
 
 
 /* ===== AUTH ===== */

@@ -1,4 +1,4 @@
-@extends('landing.layouts.landing-inner')
+@extends('landing.layouts.app')
 
 @section('title', 'Daftar | Jajanin')
 
