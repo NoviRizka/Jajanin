@@ -17,4 +17,15 @@ class Menu extends Model
     {
         return $this->belongsTo(Toko::class);
     }
+
+    public function getGambarUrlAttribute(): string
+    {
+        $path = 'landing/assets/img/' . $this->gambar;
+
+        if ($this->gambar && file_exists(public_path($path))) {
+            return asset($path);
+        }
+
+        return asset('landing/assets/img/home-1/popular-items1.jpg');
+    }
 }

@@ -10,7 +10,7 @@ class TokoController extends Controller
     {
         $tokos = Toko::withCount('menus')->latest()->paginate(12);
 
-        return view('landing.toko.index', [
+        return view('landing.toko', [
             'tokos' => $tokos,
         ]);
     }
@@ -21,7 +21,7 @@ class TokoController extends Controller
             $query->where('tersedia', true)->with('kategori')->latest();
         }]);
 
-        return view('landing.toko.show', [
+        return view('landing.tokoshow', [
             'toko' => $toko,
         ]);
     }

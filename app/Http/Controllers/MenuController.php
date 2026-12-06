@@ -34,7 +34,7 @@ class MenuController extends Controller
         $kategoris = Kategori::all();
         $tokos = Toko::withCount('menus')->latest()->take(4)->get();
 
-        return view('landing.menu.index', [
+        return view('landing.menu', [
             'menus'         => $menus,
             'kategoris'     => $kategoris,
             'q'             => $q,
@@ -56,7 +56,7 @@ class MenuController extends Controller
             ->take(4)
             ->get();
 
-        return view('landing.menu.show', [
+        return view('landing.menushow', [
             'menu'     => $menu,
             'menuLain' => $menuLain,
         ]);

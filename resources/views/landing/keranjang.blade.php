@@ -73,7 +73,7 @@
                                     <tr class="border overflow-hidden rounded">
                                         <td class="p-3">
                                             <a href="{{ route('menu.show', $item['menu']) }}" class="d-flex align-items-center gap-3">
-                                                <img src="{{ $item['menu']->gambar ? asset('landing/assets/img/'.$item['menu']->gambar) : asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar Nasi Goreng Spesial"
+                                                <img src="{{ $item['menu']->gambar_url }}" alt="Gambar Nasi Goreng Spesial"
                                                     class="border rounded-2">
                                                 <h5 class="text-black max-w-180 fw-500">{{ $item['menu']->nama }}</h5>
                                             </a>

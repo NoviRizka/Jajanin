@@ -15,7 +15,7 @@ class PesananController extends Controller
             ->latest()
             ->get();
 
-        return view('landing.pesanan.index', [
+        return view('landing.pesanan', [
             'pesanans' => $pesanans,
         ]);
     }
@@ -26,7 +26,7 @@ class PesananController extends Controller
 
         $pesanan->load('details.menu');
 
-        return view('landing.pesanan.show', [
+        return view('landing.pesananshow', [
             'pesanan' => $pesanan,
         ]);
     }

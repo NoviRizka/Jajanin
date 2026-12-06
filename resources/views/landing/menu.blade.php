@@ -35,6 +35,16 @@
                     </li>
                 </ul>
                 <div class="hero-menu-wrap flex-wrap max-w-750 mx-auto d-flex justify-content-md-between justify-content-center gap-3 pt-3">
+                    @php
+                        $ikonKategori = [
+                            'landing/assets/img/home-1/menu-l1.png',
+                            'landing/assets/img/home-1/menu-l2.png',
+                            'landing/assets/img/home-1/menu-l3.png',
+                            'landing/assets/img/home-1/menu-l4.png',
+                            'landing/assets/img/home-1/menu-l5.png',
+                            'landing/assets/img/home-1/menu-l6.png',
+                        ];
+                    @endphp
                     <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
                         data-wow-delay="0.5s">
                         <a href="{{ route('menu.index', ['q' => $q]) }}"
@@ -49,7 +59,7 @@
                         data-wow-delay="0.5s">
                         <a href="{{ route('menu.index', ['kategori' => $kategori->id, 'q' => $q]) }}"
                             class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white {{ $kategoriAktif == $kategori->id ? 'active' : '' }}">
-                            <img width="60" height="60" src="{{ asset('landing/assets/img/home-1/menu-l1.png') }}" alt="Ikon menu"
+                            <img width="60" height="60" src="{{ asset($ikonKategori[($loop->index + 1) % count($ikonKategori)]) }}" alt="Ikon menu"
                                 class="rounded-3 icon">
                         </a>
                         <h6 class="text-white pt-1"><a href="{{ route('menu.index', ['kategori' => $kategori->id, 'q' => $q]) }}" class="text-white">{{ $kategori->nama }}</a></h6>
@@ -149,10 +159,16 @@
                             <h6 class="theme3-clr fs-16 fw-bold">Rp {{ number_format($menu->harga, 0, ',', '.') }}</h6>
                         </div>
                         <div class="thumb rounded-2 position-relative w-90px h-90px">
-                            <img width="90" height="90" src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar makanan"
+                            <img width="90" height="90" src="{{ $menu->gambar_url }}" alt="Gambar makanan"
                                 class="rounded-2">
-                            <a href="{{ route('menu.show', $menu) }}"
-                                class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme3-clr fs-14">
+                            <a href="javascript:void(0)"
+                                class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14"
+                                data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                data-id="{{ $menu->id }}"
+                                data-nama="{{ $menu->nama }}"
+                                data-deskripsi="{{ $menu->deskripsi }}"
+                                data-harga="{{ (int) $menu->harga }}"
+                                data-gambar="{{ $menu->gambar_url }}">
                                 <i class="fa-solid fa-plus"></i>
                             </a>
                         </div>
@@ -187,10 +203,16 @@
                             <h6 class="theme3-clr fs-16 fw-bold">Rp {{ number_format($menu->harga, 0, ',', '.') }}</h6>
                         </div>
                         <div class="thumb rounded-2 position-relative w-90px h-90px">
-                            <img width="90" height="90" src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/popular-items4.jpg') }}" alt="Gambar makanan"
+                            <img width="90" height="90" src="{{ $menu->gambar_url }}" alt="Gambar makanan"
                                 class="rounded-2">
-                            <a href="{{ route('menu.show', $menu) }}"
-                                class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme3-clr fs-14">
+                            <a href="javascript:void(0)"
+                                class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14"
+                                data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                data-id="{{ $menu->id }}"
+                                data-nama="{{ $menu->nama }}"
+                                data-deskripsi="{{ $menu->deskripsi }}"
+                                data-harga="{{ (int) $menu->harga }}"
+                                data-gambar="{{ $menu->gambar_url }}">
                                 <i class="fa-solid fa-plus"></i>
                             </a>
                         </div>
@@ -232,10 +254,16 @@
                             <h6 class="theme3-clr fs-16 fw-bold">Rp {{ number_format($menu->harga, 0, ',', '.') }}</h6>
                         </div>
                         <div class="thumb rounded-2 position-relative w-90px h-90px">
-                            <img width="90" height="90" src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar makanan"
+                            <img width="90" height="90" src="{{ $menu->gambar_url }}" alt="Gambar makanan"
                                 class="rounded-2">
-                            <a href="{{ route('menu.show', $menu) }}"
-                                class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme3-clr fs-14">
+                            <a href="javascript:void(0)"
+                                class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14"
+                                data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                data-id="{{ $menu->id }}"
+                                data-nama="{{ $menu->nama }}"
+                                data-deskripsi="{{ $menu->deskripsi }}"
+                                data-harga="{{ (int) $menu->harga }}"
+                                data-gambar="{{ $menu->gambar_url }}">
                                 <i class="fa-solid fa-plus"></i>
                             </a>
                         </div>
@@ -265,19 +293,15 @@
                     <div class="row g-4 align-items-center">
                         <div class="col-md-6">
                             <div class="thumb w-100 rounded-4">
-                                <img src="{{ asset('landing/assets/img/inner/t-details-1.jpg') }}" alt="Gambar makanan" class="w-100 rounded-4">
+                                <img src="{{ asset('landing/assets/img/inner/t-details-1.jpg') }}" alt="Gambar makanan" class="w-100 rounded-4" id="modalMenuImage">
                             </div>
                         </div>
                         <div class="col-md-6">
                             <div class="quick-view-content">
-                                <h3 class="mb-2 fw-semibold">Ayam Masala</h3>
-                                <p class="fs-16 text-clr mb-lg-4 mb-3">
-                                    Ayam masala dengan bumbu rempah pilihan, dimasak sampai matang
-sempurna dan disajikan hangat bersama nasi putih.
-                                     Nikmati sekarang!
-                                </p>
-                                <h5 class="fw-500 mb-1">Ukuran</h5>
-                                <div class="d-flex align-items-center gap-2 mb-lg-4 mb-3">
+                                <h3 class="mb-2 fw-semibold" id="modalMenuNama">Menu</h3>
+                                <p class="fs-16 text-clr mb-lg-4 mb-3" id="modalMenuDeskripsi"></p>
+                                <h5 class="fw-500 mb-1 d-none">Ukuran</h5>
+                                <div class="d-flex align-items-center gap-2 mb-lg-4 mb-3 d-none">
                                     <div class="size_available active w-40px h-40px rounded-circle d-center">
                                         S
                                     </div>
@@ -288,7 +312,7 @@ sempurna dan disajikan hangat bersama nasi putih.
                                         S
                                     </div>
                                 </div>
-                                <div class="d-flex gap-lg-2 gap-1 mb-lg-4 mb-3">
+                                <div class="d-flex gap-lg-2 gap-1 mb-lg-4 mb-3 d-none">
                                     <div
                                         class="view-new-cart d-flex flex-column align-items-center align-items-center gap-2 py-lg-3 py-2 px-1">
                                         <a href="javascript:void(0)" class="thumb card-effect w-80px h-80px rounded-2">
@@ -329,17 +353,21 @@ sempurna dan disajikan hangat bersama nasi putih.
                                         </div>
                                     </div>
                                 </div>
-                                <div class="mb-3 d-flex flex-wrap align-items-center gap-xxl-2 gap-1">
-                                    <div class="quantity-wrapper d-inline-flex align-items-center">
-                                        <button type="button" class="quantityDecrement">-</button>
-                                        <input type="text" value="1" readonly>
-                                        <button type="button" class="quantityIncrement">+</button>
+                                <form method="POST" action="{{ route('keranjang.store') }}" id="modalKeranjangForm">
+                                    @csrf
+                                    <input type="hidden" name="menu_id" id="modalMenuId" value="">
+                                    <div class="mb-3 d-flex flex-wrap align-items-center gap-xxl-2 gap-1">
+                                        <div class="quantity-wrapper d-inline-flex align-items-center">
+                                            <button type="button" class="quantityDecrement">-</button>
+                                            <input type="text" value="1" readonly name="qty" id="modalMenuQty">
+                                            <button type="button" class="quantityIncrement">+</button>
+                                        </div>
+                                        <button type="submit" class="theme-btn fs-14 px-3 text-nowrap">
+                                            Beli Sekarang
+                                        </button>
+                                        <h3 class="fw-semibold mt-2 text-end px-3" id="modalMenuHarga">Rp 0</h3>
                                     </div>
-                                    <a href="{{ route('keranjang.index') }}" class="theme-btn fs-14 px-3 text-nowrap">
-                                        Beli Sekarang
-                                    </a>
-                                    <h3 class="fw-semibold mt-2 text-end px-3">Rp 541.000</h3>
-                                </div>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -349,3 +377,50 @@ sempurna dan disajikan hangat bersama nasi putih.
     </div>
 
 @endsection
+
+@push('scripts')
+<script>
+    (function () {
+        var modal = document.getElementById('exampleModal');
+        if (!modal) {
+            return;
+        }
+        var hargaSatuan = 0;
+        var namaEl = document.getElementById('modalMenuNama');
+        var deskEl = document.getElementById('modalMenuDeskripsi');
+        var imgEl = document.getElementById('modalMenuImage');
+        var idEl = document.getElementById('modalMenuId');
+        var qtyEl = document.getElementById('modalMenuQty');
+        var hargaEl = document.getElementById('modalMenuHarga');
+
+        function formatRp(angka) {
+            return 'Rp ' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+        }
+        function updateHarga() {
+            var qty = parseInt(qtyEl.value, 10) || 1;
+            hargaEl.textContent = formatRp(hargaSatuan * qty);
+        }
+
+        modal.addEventListener('show.bs.modal', function (event) {
+            var trigger = event.relatedTarget;
+            if (!trigger) {
+                return;
+            }
+            hargaSatuan = parseInt(trigger.getAttribute('data-harga'), 10) || 0;
+            namaEl.textContent = trigger.getAttribute('data-nama') || '';
+            deskEl.textContent = trigger.getAttribute('data-deskripsi') || '';
+            imgEl.src = trigger.getAttribute('data-gambar') || '';
+            imgEl.alt = trigger.getAttribute('data-nama') || 'Gambar makanan';
+            idEl.value = trigger.getAttribute('data-id') || '';
+            qtyEl.value = 1;
+            updateHarga();
+        });
+
+        modal.addEventListener('click', function (event) {
+            if (event.target.classList.contains('quantityIncrement') || event.target.classList.contains('quantityDecrement')) {
+                setTimeout(updateHarga, 0);
+            }
+        });
+    })();
+</script>
+@endpush

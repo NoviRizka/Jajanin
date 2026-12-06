@@ -90,7 +90,13 @@
                     <div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp"
                         data-wow-delay="0.3s">
                         <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/restaurant-thumb1.jpg') }}" alt="Gambar makanan" class="w-100">
+                            <img src="{{ $menu->gambar_url }}" alt="Gambar makanan" class="w-100"
+                                data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                data-id="{{ $menu->id }}"
+                                data-nama="{{ $menu->nama }}"
+                                data-deskripsi="{{ $menu->deskripsi }}"
+                                data-harga="{{ (int) $menu->harga }}"
+                                data-gambar="{{ $menu->gambar_url }}">
                         </div>
                         <div class="cont py-3 px-xxl-4 px-3">
                             <div class="d-flex gap-2 align-items-center mb-1">
@@ -111,12 +117,21 @@
                                     data-nama="{{ $menu->nama }}"
                                     data-deskripsi="{{ $menu->deskripsi }}"
                                     data-harga="{{ (int) $menu->harga }}"
-                                    data-gambar="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/restaurant-thumb1.jpg') }}">{{ $menu->nama }}</a>
+                                    data-gambar="{{ $menu->gambar_url }}">{{ $menu->nama }}</a>
                             </h6>
                             <p class="d-block text-clr fs-15 mb-2 lh-1">Rp {{ number_format($menu->harga, 0, ',', '.') }}</p>
                             <div class="d-flex align-items-center gap-2 fs-14 text-clr">
                                 <i class="fa-solid fa-location-dot"></i> {{ $toko->alamat }}
                             </div>
+                            <button type="button" class="theme-btn py-2 px-3 mt-3"
+                                data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                data-id="{{ $menu->id }}"
+                                data-nama="{{ $menu->nama }}"
+                                data-deskripsi="{{ $menu->deskripsi }}"
+                                data-harga="{{ (int) $menu->harga }}"
+                                data-gambar="{{ $menu->gambar_url }}">
+                                <i class="fa-solid fa-plus"></i> Tambah
+                            </button>
                         </div>
                     </div>
                 </div>

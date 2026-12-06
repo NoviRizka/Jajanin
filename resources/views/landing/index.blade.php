@@ -204,7 +204,17 @@
                         <div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp"
                             data-wow-delay="0.3s">
                             <div class="thumb rounded-top-3 d-block position-relative">
-                                <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/super-deals1.jpg') }}" alt="Gambar makanan" class="w-100">
+                                <img src="{{ $menu->gambar_url }}" alt="Gambar makanan" class="w-100">
+                                <a href="javascript:void(0)"
+                                    class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14"
+                                    data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                    data-id="{{ $menu->id }}"
+                                    data-nama="{{ $menu->nama }}"
+                                    data-deskripsi="{{ $menu->deskripsi }}"
+                                    data-harga="{{ (int) $menu->harga }}"
+                                    data-gambar="{{ $menu->gambar_url }}">
+                                    <i class="fa-solid fa-plus"></i>
+                                </a>
                             </div>
                             <div
                                 class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
@@ -227,13 +237,7 @@
                                         <i class="fa-regular fa-clock"></i> Estimasi 25 menit
                                     </div>
                                 </div>
-                                <h6 class="mb-2"><a href="{{ route('menu.show', $menu) }}" class="text-black link-effect"
-                                        data-bs-toggle="modal" data-bs-target="#exampleModal"
-                                        data-id="{{ $menu->id }}"
-                                        data-nama="{{ $menu->nama }}"
-                                        data-deskripsi="{{ $menu->deskripsi }}"
-                                        data-harga="{{ (int) $menu->harga }}"
-                                        data-gambar="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/super-deals1.jpg') }}">{{ $menu->nama }}</a>
+                                <h6 class="mb-2"><a href="{{ route('menu.show', $menu) }}" class="text-black link-effect">{{ $menu->nama }}</a>
                                 </h6>
                                 <p class="d-block text-clr fs-15 mb-2 lh-1">{{ $menu->kategori->nama ?? 'Menu' }}</p>
                                 <div class="d-flex align-items-center gap-2 fs-14 text-clr">
@@ -279,10 +283,16 @@
                                     <h6 class="theme-clr fs-16 fw-bold">Rp {{ number_format($menu->harga, 0, ',', '.') }}</h6>
                                 </div>
                                 <div class="thumb rounded-2 position-relative w-90px h-90px">
-                                    <img width="90" height="90" src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/popular-items1.jpg') }}" alt="Gambar makanan"
+                                    <img width="90" height="90" src="{{ $menu->gambar_url }}" alt="Gambar makanan"
                                         class="rounded-2">
-                                    <a href="{{ route('menu.show', $menu) }}"
-                                        class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14">
+                                    <a href="javascript:void(0)"
+                                        class="w-28px h-28px z-1 position-absolute bottom-0 end-0 m-2 bg-white rounded d-center theme-clr fs-14"
+                                        data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                        data-id="{{ $menu->id }}"
+                                        data-nama="{{ $menu->nama }}"
+                                        data-deskripsi="{{ $menu->deskripsi }}"
+                                        data-harga="{{ (int) $menu->harga }}"
+                                        data-gambar="{{ $menu->gambar_url }}">
                                         <i class="fa-solid fa-plus"></i>
                                     </a>
                                 </div>

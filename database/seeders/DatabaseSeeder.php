@@ -40,32 +40,39 @@ class DatabaseSeeder extends Seeder
             'Sate' => Kategori::create(['nama' => 'Sate']),
         ];
 
-        // Pemetaan sementara (nama menu -> file). Menu lain pakai gambar cadangan per kategori.
-        $gambarMenu = [
-            'Nasi Goreng Spesial' => 'home-1/popular-items1.jpg',
-            'Ayam Geprek' => 'home-1/popular-items2.jpg',
-            'Mie Ayam Bakso' => 'home-1/popular-items3.jpg',
-            'Nasi Ayam Bakar' => 'home-1/popular-items4.jpg',
-            'Kentang Goreng' => 'home-1/popular-items5.jpg',
-            'Tahu Crispy' => 'home-1/popular-items6.jpg',
-            'Pisang Goreng' => 'home-1/super-deals3.jpg',
-            'Cireng Isi' => 'home-1/super-deals4.jpg',
-            'Es Teh Manis' => 'home-4/our-cafe1.png',
-            'Es Jeruk' => 'home-4/our-cafe2.png',
-            'Kopi Susu' => 'home-4/our-cafe3.png',
-            'Jus Alpukat' => 'home-4/our-cafe4.png',
-            'Pancake Madu' => 'inner/shop-grilled3.jpg',
-        ];
+        // Pemetaan nama menu -> file gambar di folder menu/ (kata kunci, urutan dari atas).
+        $gambarMenu = function (string $nama): string {
+            $nama = strtolower($nama);
 
-        // Gambar cadangan bervariasi per kategori (untuk menu tanpa pemetaan khusus).
-        $gambarKategori = [
-            'Nasi' => 'home-1/popular-items4.jpg',
-            'Ayam' => 'home-1/visit1.jpg',
-            'Mie & Bakso' => 'home-1/visit2.jpg',
-            'Kopi & Minuman' => 'home-4/our-cafe5.png',
-            'Camilan' => 'home-1/near1.jpg',
-            'Sate' => 'home-1/near2.jpg',
-        ];
+            $aturan = [
+                [['nasi goreng'], 'menu/nasi-goreng.jpg'],
+                [['ayam bakar', 'nasi putih', 'sayur asem'], 'menu/nasi-ayam.jpg'],
+                [['geprek'], 'menu/ayam-geprek.jpg'],
+                [['bakso'], 'menu/bakso.jpg'],
+                [['mie ayam'], 'menu/mie-ayam.jpg'],
+                [['sate'], 'menu/sate.jpg'],
+                [['soto', 'gule', 'lontong'], 'menu/soto.jpg'],
+                [['tempe', 'tahu', 'pangsit', 'cireng'], 'menu/gorengan.jpg'],
+                [['kentang'], 'menu/kentang-goreng.jpg'],
+                [['pisang'], 'menu/pisang-goreng.jpg'],
+                [['es teh', 'teh tarik'], 'menu/es-teh.jpg'],
+                [['es jeruk', 'degan'], 'menu/minuman-segar.jpg'],
+                [['alpukat'], 'menu/jus-alpukat.jpg'],
+                [['kopi', 'americano'], 'menu/kopi.jpg'],
+                [['martabak'], 'menu/martabak.jpg'],
+                [['roti bakar', 'pancake'], 'menu/roti-bakar.jpg'],
+            ];
+
+            foreach ($aturan as [$kataKunci, $file]) {
+                foreach ($kataKunci as $kata) {
+                    if (str_contains($nama, $kata)) {
+                        return $file;
+                    }
+                }
+            }
+
+            return 'menu/nasi-goreng.jpg';
+        };
 
         $gambarToko = [
             'home-1/restaurant-thumb1.jpg',
@@ -201,7 +208,7 @@ class DatabaseSeeder extends Seeder
                     'nama' => $menuData['nama'],
                     'deskripsi' => $menuData['deskripsi'],
                     'harga' => $menuData['harga'],
-                    'gambar' => $gambarMenu[$menuData['nama']] ?? $gambarKategori[$menuData['kategori']],
+                    'gambar' => $gambarMenu($menuData['nama']),
                     'tersedia' => true,
                 ]);
             }
