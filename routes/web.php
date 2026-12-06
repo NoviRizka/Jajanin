@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\LandingController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\TokoController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\PesananController;
@@ -25,6 +26,9 @@ Route::get('/faqs', [LandingController::class, 'faqs'])->name('faqs');
 
 Route::get('/menu', [MenuController::class, 'index'])->name('menu.index');
 Route::get('/menu/{menu}', [MenuController::class, 'show'])->name('menu.show');
+
+Route::get('/toko', [TokoController::class, 'index'])->name('toko.index');
+Route::get('/toko/{toko}', [TokoController::class, 'show'])->name('toko.show');
 
 Route::get('/keranjang', [KeranjangController::class, 'index'])->middleware('auth')->name('keranjang.index');
 Route::get('/checkout', [CheckoutController::class, 'index'])->middleware('auth')->name('checkout.index');

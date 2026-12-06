@@ -16,7 +16,7 @@
                     data-wow-delay="0.8s">
                     <form method="GET" action="{{ route('menu.index') }}" id="formCariAlamat" class="gap-2 d-flex align-items-center bg-white rounded-pill ps-4">
                         <i class="fa-solid fa-location-dot"></i>
-                        <input class="fs-14 w-100 py-2 px-2 border-0" type="text" name="q" id="inputAlamat" placeholder="Masukkan alamat pengiriman" value="{{ old('q', request('q')) }}">
+                        <input class="fs-14 w-100 py-2 px-2 border-0" type="text" name="alamat" id="inputAlamat" placeholder="Masukkan alamat pengiriman" value="{{ old('alamat', request('alamat')) }}">
                     </form>
                     <div class="d-flex align-items-center gap-xl-4 gap-3">
                         <button type="button" id="btnLokasiSaya" class="d-flex align-content-center gap-2 text-title fw-medium cursor-pointer">
@@ -124,22 +124,22 @@
                 <div class="section-title-style1 wow fadeInRight" data-wow-delay="0.7s">
                     <div class="d-flex flex-column gap-2">
                         <h3 class="white-clr text-black fs-30 lh-1 fw-semibold">
-                            Menu Paling Populer
+                            Restoran Paling Populer
                         </h3>
                         <span class="w-32px section-badge1"></span>
                     </div>
                 </div>
-                <a href="{{ route('menu.index') }}" class="theme-btn btn-outline-blak heading-font">
-                    Lihat Semua Menu <i class="fa-solid fa-arrow-right"></i>
+                <a href="{{ route('toko.index') }}" class="theme-btn btn-outline-blak heading-font">
+                    Lihat Semua Restoran <i class="fa-solid fa-arrow-right"></i>
                 </a>
             </div>
             <div class="row g-4">
-                @foreach ($menus->take(4) as $menu)
+                @foreach ($tokos as $toko)
                 <div class="col-sm-6 col-lg-4 col-xl-3">
                     <div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp"
                         data-wow-delay="0.3s">
                         <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/restaurant-thumb1.jpg') }}" alt="Gambar makanan" class="w-100">
+                            <img src="{{ $toko->gambar ? asset('landing/assets/img/'.$toko->gambar) : asset('landing/assets/img/home-1/restaurant-thumb1.jpg') }}" alt="Gambar makanan" class="w-100">
                             <div
                                 class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
                                 <img src="{{ asset('landing/assets/img/icons/top-badge.svg') }}" alt="Gambar makanan"> Rating Tertinggi
@@ -147,32 +147,26 @@
                         </div>
                         <div
                             class="position-absolute z-1 top-0 mt-xxl-4 mt-3 badge-offer bg-gradient fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                            <img src="{{ asset('landing/assets/img/icons/badge-off.svg') }}" alt="Gambar makanan"> Diskon 15%
+                            <img src="{{ asset('landing/assets/img/icons/badge-off.svg') }}" alt="Gambar makanan"> Promo
                         </div>
                         <div class="cont py-3 px-xxl-4 px-3">
                             <div class="d-flex gap-2 align-items-center mb-1">
                                 <div class="d-flex align-items-center gap-1 fs-14 text-clr">
                                     <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px"><i
                                             class="fa-solid fa-star"></i></div><span><span
-                                            class="text-black">4.8</span> (32)</span>
+                                            class="text-black">{{ number_format((float) $toko->rating, 1, ',', '.') }}</span> ({{ $toko->menus_count }})</span>
                                 </div>
                                 <span class=""
                                     style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
                                 <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <i class="fa-regular fa-clock"></i> Estimasi 25 menit
+                                    <i class="fa-regular fa-clock"></i> Estimasi {{ $toko->estimasi_menit }} menit
                                 </div>
                             </div>
-                            <h6 class="mb-2"><a href="{{ route('menu.show', $menu) }}" class="text-black link-effect"
-                                    data-bs-toggle="modal" data-bs-target="#exampleModal"
-                                    data-id="{{ $menu->id }}"
-                                    data-nama="{{ $menu->nama }}"
-                                    data-deskripsi="{{ $menu->deskripsi }}"
-                                    data-harga="{{ (int) $menu->harga }}"
-                                    data-gambar="{{ $menu->gambar ? asset('landing/assets/img/'.$menu->gambar) : asset('landing/assets/img/home-1/restaurant-thumb1.jpg') }}">{{ $menu->nama }}</a>
+                            <h6 class="mb-2"><a href="{{ route('toko.show', $toko) }}" class="text-black link-effect">{{ $toko->nama }}</a>
                             </h6>
-                            <p class="d-block text-clr fs-15 mb-2 lh-1">{{ $menu->kategori->nama ?? 'Menu' }}</p>
+                            <p class="d-block text-clr fs-15 mb-2 lh-1">{{ $toko->menus_count }} menu tersedia</p>
                             <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Pandanaran No. 45, Semarang
+                                <i class="fa-solid fa-location-dot"></i> {{ $toko->alamat }}
                             </div>
                         </div>
                     </div>

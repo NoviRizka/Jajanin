@@ -129,6 +129,11 @@
                             data-wow-delay="0.5s">
                             Ketersediaan: <span class="theme3-clr">{{ $menu->tersedia ? 'Tersedia' : 'Tidak Tersedia' }}</span>
                         </div>
+                        @if ($menu->toko)
+                        <div class="d-flex align-items-center gap-1 mb-xl-3 mb-2 fs-18 wow fadeInUp" data-wow-delay="0.5s">
+                            Toko: <a href="{{ route('toko.show', $menu->toko) }}" class="theme3-clr">{{ $menu->toko->nama }}</a>
+                        </div>
+                        @endif
                         <p class="text-clr mb-30 fs-16 wow fadeInUp" data-wow-delay="0.6s">{{ $menu->deskripsi }}</p>
                         <!-- Quantity Wrapper -->
                         <form method="POST" action="{{ route('keranjang.store', ['menu_id' => $menu->id]) }}" style="display:inline">

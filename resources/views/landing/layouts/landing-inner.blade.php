@@ -274,17 +274,17 @@
                                         <ul class="submenu">
                                             <li><a href="{{ route('menu.index') }}">Menu Makanan</a></li>
                                             <li><a href="{{ route('menu.index') }}">Daftar Menu</a></li>
-                                            <li><a href="#">Daftar Restoran</a></li>
+                                            <li><a href="{{ route('toko.index') }}">Daftar Restoran</a></li>
                                             <li><a href="{{ route('menu.index') }}">Kategori Menu</a></li>
                                         </ul>
                                     </li>
                                     <li>
-                                        <a href="#">
+                                        <a href="{{ route('toko.index') }}">
                                             Toko
                                             <i class="fas fa-angle-down"></i>
                                         </a>
                                         <ul class="submenu">
-                                            <li><a href="#">Toko</a></li>
+                                            <li><a href="{{ route('toko.index') }}">Toko</a></li>
                                             <li><a href="#">Detail Toko</a></li>
                                             <li><a href="{{ route('keranjang.index') }}">Keranjang</a></li>
                                             <li><a href="{{ route('checkout.index') }}">Pembayaran</a></li>
@@ -311,7 +311,7 @@
                                             <li><a href="{{ route('faqs') }}">Tanya Jawab</a></li>
                                             <li><a href="#">Tim</a></li>
                                             <li><a href="#">Detail Tim</a></li>
-                                            <li><a href="#">Daftar Restoran</a></li>
+                                            <li><a href="{{ route('toko.index') }}">Daftar Restoran</a></li>
                                             <li><a href="#">Detail Restoran 01</a></li>
                                             <li><a href="#">Detail Restoran 02</a></li>
                                             <li><a href="{{ route('contact') }}">Kontak</a></li>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Kategori;
 use App\Models\Menu;
+use App\Models\Toko;
 use Illuminate\Http\Request;
 
 class MenuController extends Controller
@@ -31,12 +32,14 @@ class MenuController extends Controller
             ->withQueryString();
 
         $kategoris = Kategori::all();
+        $tokos = Toko::withCount('menus')->latest()->take(4)->get();
 
         return view('landing.menu.index', [
             'menus'         => $menus,
             'kategoris'     => $kategoris,
             'q'             => $q,
             'kategoriAktif' => $kategoriAktif,
+            'tokos'         => $tokos,
         ]);
     }
 

@@ -38,7 +38,7 @@
                     <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
                         data-wow-delay="0.5s">
                         <a href="{{ route('menu.index', ['q' => $q]) }}"
-                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white {{ $kategoriId ? '' : 'active' }}">
+                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white {{ $kategoriAktif ? '' : 'active' }}">
                             <img width="60" height="60" src="{{ asset('landing/assets/img/home-1/menu-l1.png') }}" alt="Ikon menu"
                                 class="rounded-3 icon">
                         </a>
@@ -48,7 +48,7 @@
                     <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
                         data-wow-delay="0.5s">
                         <a href="{{ route('menu.index', ['kategori' => $kategori->id, 'q' => $q]) }}"
-                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white {{ $kategoriId == $kategori->id ? 'active' : '' }}">
+                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white {{ $kategoriAktif == $kategori->id ? 'active' : '' }}">
                             <img width="60" height="60" src="{{ asset('landing/assets/img/home-1/menu-l1.png') }}" alt="Ikon menu"
                                 class="rounded-3 icon">
                         </a>
@@ -75,383 +75,50 @@
                 </div>
             </div>
             <div class="row g-4">
+                @foreach ($tokos as $toko)
                 <div class="col-sm-6 col-lg-4 col-xl-3">
                     <div class="restaurant-card restaurant-card_text position-relative border card-scale h-100 rounded-12 wow fadeInUp"
                         data-wow-delay="0.3s">
                         <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/visit1.jpg') }}" alt="Gambar makanan" class="w-100">
+                            <img src="{{ $toko->gambar ? asset('landing/assets/img/'.$toko->gambar) : asset('landing/assets/img/home-1/visit1.jpg') }}" alt="Gambar makanan" class="w-100">
                             <div class="restaurant-order-text position-absolute text-center">
                                 <div class="pt-lg-4 pt-3">
-                                    <h6 class="fs-15 fw-500 text-white mb-xl-1 mb-0">Sementara Tutup</h6>
-                                    <h6 class="fs-15 text-white fw-bold mb-xl-3 mb-lg-2 mb-2">Buka 26 Mei 2025, pukul 11.00
-                                        pagi</h6>
-                                    <a href="{{ route('keranjang.index') }}"
+                                    <h6 class="fs-15 fw-500 text-white mb-xl-1 mb-0">Buka {{ $toko->jam_buka }} - {{ $toko->jam_tutup }}</h6>
+                                    <h6 class="fs-15 text-white fw-bold mb-xl-3 mb-lg-2 mb-2">{{ $toko->menus_count }} menu tersedia</h6>
+                                    <a href="{{ route('toko.show', $toko) }}"
                                         class="theme-btn border bg-white rounded py-2 px-3 theme3-clr">
-                                        <span class="theme3-clr">Pesan Nanti</span>
+                                        <span class="theme3-clr">Lihat Menu</span>
                                     </a>
                                 </div>
                             </div>
                         </div>
                         <div
                             class="position-absolute rounded-pill z-1 top-0 m-xxl-4 m-xl-3 m-lg-2 m-1 theme3-bg fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                            <img src="{{ asset('landing/assets/img/icons/offer_2.png') }}" alt="Gambar makanan"> Diskon 15%
+                            <img src="{{ asset('landing/assets/img/icons/offer_2.png') }}" alt="Gambar makanan"> Rating {{ number_format((float) $toko->rating, 1, ',', '.') }}
                         </div>
                         <div class="cont py-3 px-xxl-4 px-3">
                             <h6 class="mb-2">
-                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Kafe Timur</a>
+                                <a href="{{ route('toko.show', $toko) }}" class="text-black link-effect">{{ $toko->nama }}</a>
                             </h6>
                             <div class="d-flex gap-2 align-items-center mb-1">
                                 <div class="d-flex align-items-center gap-1 fs-14 text-clr">
                                     <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px"><i
-                                            class="fa-solid fa-star"></i></div><span><span class="text-black">4.8</span>
-                                        (32)</span>
+                                            class="fa-solid fa-star"></i></div><span><span class="text-black">{{ number_format((float) $toko->rating, 1, ',', '.') }}</span>
+                                        ({{ $toko->menus_count }})</span>
                                 </div>
                                 <span class=""
                                     style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
                                 <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <i class="fa-regular fa-clock"></i> Estimasi 25 menit
+                                    <i class="fa-regular fa-clock"></i> Estimasi {{ $toko->estimasi_menit }} menit
                                 </div>
                             </div>
                             <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
+                                <i class="fa-solid fa-location-dot"></i> {{ $toko->alamat }}
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-sm-6 col-lg-4 col-xl-3">
-                    <div class="restaurant-card restaurant-card_text position-relative border card-scale h-100 rounded-12 wow fadeInUp"
-                        data-wow-delay="0.5s">
-                        <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/visit2.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div class="restaurant-order-text position-absolute text-center">
-                                <div class="pt-lg-4 pt-3">
-                                    <h6 class="fs-15 fw-500 text-white mb-xl-1 mb-0">Sementara Tutup</h6>
-                                    <h6 class="fs-15 text-white fw-bold mb-xl-3 mb-lg-2 mb-2">Buka 26 Mei 2025, pukul 11.00
-                                        pagi</h6>
-                                    <a href="{{ route('keranjang.index') }}"
-                                        class="theme-btn border bg-white rounded py-2 px-3 theme3-clr">
-                                        <span class="theme3-clr">Pesan Nanti</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div
-                            class="position-absolute rounded-pill z-1 top-0 m-xxl-4 m-xl-3 m-lg-2 m-1 theme3-bg fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                            <img src="{{ asset('landing/assets/img/icons/offer_2.png') }}" alt="Gambar makanan"> Diskon 15%
-                        </div>
-                        <div class="cont py-3 px-xxl-4 px-3">
-                            <h6 class="mb-2">
-                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Pizza Mama</a>
-                            </h6>
-                            <div class="d-flex gap-2 align-items-center mb-1">
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px">
-                                        <i class="fa-solid fa-star"></i>
-                                    </div>
-                                    <span>
-                                        <span class="text-black">4.8</span>
-                                        (32)
-                                    </span>
-                                </div>
-                                <span class=""
-                                    style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <i class="fa-regular fa-clock"></i> Estimasi 25 menit
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-4 col-xl-3">
-                    <div class="restaurant-card restaurant-card_text position-relative border card-scale h-100 rounded-12 wow fadeInUp"
-                        data-wow-delay="0.6s">
-                        <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/visit3.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div class="restaurant-order-text position-absolute text-center">
-                                <div class="pt-lg-4 pt-3">
-                                    <h6 class="fs-15 fw-500 text-white mb-xl-1 mb-0">Sementara Tutup</h6>
-                                    <h6 class="fs-15 text-white fw-bold mb-xl-3 mb-lg-2 mb-2">Buka 26 Mei 2025, pukul 11.00
-                                        pagi</h6>
-                                    <a href="{{ route('keranjang.index') }}"
-                                        class="theme-btn border bg-white rounded py-2 px-3 theme3-clr">
-                                        <span class="theme3-clr">Pesan Nanti</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div
-                            class="position-absolute rounded-pill z-1 top-0 m-xxl-4 m-xl-3 m-lg-2 m-1 theme3-bg fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                            <img src="{{ asset('landing/assets/img/icons/offer_2.png') }}" alt="Gambar makanan"> Diskon 15%
-                        </div>
-                        <div class="cont py-3 px-xxl-4 px-3">
-                            <h6 class="mb-2">
-                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Ayam Goreng Buket</a>
-                            </h6>
-                            <div class="d-flex gap-2 align-items-center mb-1">
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px">
-                                        <i class="fa-solid fa-star"></i>
-                                    </div>
-                                    <span>
-                                        <span class="text-black">4.8</span>
-                                        (32)
-                                    </span>
-                                </div>
-                                <span class=""
-                                    style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <i class="fa-regular fa-clock"></i> Estimasi 25 menit
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-4 col-xl-3">
-                    <div class="restaurant-card restaurant-card_text position-relative border card-scale h-100 rounded-12 wow fadeInUp"
-                        data-wow-delay="0.4s">
-                        <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/visit4.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div class="restaurant-order-text position-absolute text-center">
-                                <div class="pt-lg-4 pt-3">
-                                    <h6 class="fs-15 fw-500 text-white mb-xl-1 mb-0">Sementara Tutup</h6>
-                                    <h6 class="fs-15 text-white fw-bold mb-xl-3 mb-lg-2 mb-2">Buka 26 Mei 2025, pukul 11.00
-                                        pagi</h6>
-                                    <a href="{{ route('keranjang.index') }}"
-                                        class="theme-btn border bg-white rounded py-2 px-3 theme3-clr">
-                                        <span class="theme3-clr">Pesan Nanti</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div
-                            class="position-absolute rounded-pill z-1 top-0 m-xxl-4 m-xl-3 m-lg-2 m-1 theme3-bg fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                                <img src="{{ asset('landing/assets/img/icons/offer_2.png') }}" alt="Gambar makanan"> Jajanin
-                        </div>
-                        <div class="cont py-3 px-xxl-4 px-3">
-                            <h6 class="mb-2">
-                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Toko Roti Pak Bimo</a>
-                            </h6>
-                            <div class="d-flex gap-2 align-items-center mb-1">
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px">
-                                        <i class="fa-solid fa-star"></i>
-                                    </div>
-                                    <span>
-                                        <span class="text-black">4.8</span>
-                                        (32)
-                                    </span>
-                                </div>
-                                <span class=""
-                                    style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <i class="fa-regular fa-clock"></i> Estimasi 25 menit
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-4 col-xl-3">
-                    <div class="restaurant-card restaurant-card_text position-relative border card-scale h-100 rounded-12 wow fadeInUp"
-                        data-wow-delay="0.7s">
-                        <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/visit5.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div class="restaurant-order-text position-absolute text-center">
-                                <div class="pt-lg-4 pt-3">
-                                    <h6 class="fs-15 fw-500 text-white mb-xl-1 mb-0">Sementara Tutup</h6>
-                                    <h6 class="fs-15 text-white fw-bold mb-xl-3 mb-lg-2 mb-2">Buka 26 Mei 2025, pukul 11.00
-                                        pagi</h6>
-                                    <a href="{{ route('keranjang.index') }}"
-                                        class="theme-btn border bg-white rounded py-2 px-3 theme3-clr">
-                                        <span class="theme3-clr">Pesan Nanti</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div
-                            class="position-absolute rounded-pill z-1 top-0 m-xxl-4 m-xl-3 m-lg-2 m-1 theme3-bg fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                            <img src="{{ asset('landing/assets/img/icons/offer_2.png') }}" alt="Gambar makanan"> Diskon 15%
-                        </div>
-                        <div class="cont py-3 px-xxl-4 px-3">
-                            <h6 class="mb-2">
-                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Warung Jikka</a>
-                            </h6>
-                            <div class="d-flex gap-2 align-items-center mb-1">
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px">
-                                        <i class="fa-solid fa-star"></i>
-                                    </div>
-                                    <span>
-                                        <span class="text-black">4.8</span>
-                                        (32)
-                                    </span>
-                                </div>
-                                <span class=""
-                                    style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <i class="fa-regular fa-clock"></i> Estimasi 25 menit
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-4 col-xl-3">
-                    <div class="restaurant-card restaurant-card_text position-relative border card-scale h-100 rounded-12 wow fadeInUp"
-                        data-wow-delay="0.4s">
-                        <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/visit6.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div class="restaurant-order-text position-absolute text-center">
-                                <div class="pt-lg-4 pt-3">
-                                    <h6 class="fs-15 fw-500 text-white mb-xl-1 mb-0">Sementara Tutup</h6>
-                                    <h6 class="fs-15 text-white fw-bold mb-xl-3 mb-lg-2 mb-2">Buka 26 Mei 2025, pukul 11.00
-                                        pagi</h6>
-                                    <a href="{{ route('keranjang.index') }}"
-                                        class="theme-btn border bg-white rounded py-2 px-3 theme3-clr">
-                                        <span class="theme3-clr">Pesan Nanti</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div
-                            class="position-absolute rounded-pill z-1 top-0 m-xxl-4 m-xl-3 m-lg-2 m-1 theme3-bg fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                            <img src="{{ asset('landing/assets/img/icons/offer_2.png') }}" alt="Gambar makanan"> Diskon 15%
-                        </div>
-                        <div class="cont py-3 px-xxl-4 px-3">
-                            <h6 class="mb-2">
-                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Restoran Korea</a>
-                            </h6>
-                            <div class="d-flex gap-2 align-items-center mb-1">
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px">
-                                        <i class="fa-solid fa-star"></i>
-                                    </div>
-                                    <span>
-                                        <span class="text-black">4.8</span>
-                                        (32)
-                                    </span>
-                                </div>
-                                <span class=""
-                                    style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <i class="fa-regular fa-clock"></i> Estimasi 25 menit
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-4 col-xl-3">
-                    <div class="restaurant-card restaurant-card_text position-relative border card-scale h-100 rounded-12 wow fadeInUp"
-                        data-wow-delay="1s">
-                        <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/visit7.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div class="restaurant-order-text position-absolute text-center">
-                                <div class="pt-lg-4 pt-3">
-                                    <h6 class="fs-15 fw-500 text-white mb-xl-1 mb-0">Sementara Tutup</h6>
-                                    <h6 class="fs-15 text-white fw-bold mb-xl-3 mb-lg-2 mb-2">Buka 26 Mei 2025, pukul 11.00
-                                        pagi</h6>
-                                    <a href="{{ route('keranjang.index') }}"
-                                        class="theme-btn border bg-white rounded py-2 px-3 theme3-clr">
-                                        <span class="theme3-clr">Pesan Nanti</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div
-                            class="position-absolute rounded-pill z-1 top-0 m-xxl-4 m-xl-3 m-lg-2 m-1 theme3-bg fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                            <img src="{{ asset('landing/assets/img/icons/offer_2.png') }}" alt="Gambar makanan"> Diskon 15%
-                        </div>
-                        <div class="cont py-3 px-xxl-4 px-3">
-                            <h6 class="mb-2">
-                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Pizzario</a>
-                            </h6>
-                            <div class="d-flex gap-2 align-items-center mb-1">
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px">
-                                        <i class="fa-solid fa-star"></i>
-                                    </div>
-                                    <span>
-                                        <span class="text-black">4.8</span>
-                                        (32)
-                                    </span>
-                                </div>
-                                <span class=""
-                                    style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <i class="fa-regular fa-clock"></i> Estimasi 25 menit
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-lg-4 col-xl-3">
-                    <div class="restaurant-card restaurant-card_text position-relative border card-scale h-100 rounded-12 wow fadeInUp"
-                        data-wow-delay="0.5s">
-                        <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ asset('landing/assets/img/home-1/visit8.jpg') }}" alt="Gambar makanan" class="w-100">
-                            <div class="restaurant-order-text position-absolute text-center">
-                                <div class="pt-lg-4 pt-3">
-                                    <h6 class="fs-15 fw-500 text-white mb-xl-1 mb-0">Sementara Tutup</h6>
-                                    <h6 class="fs-15 text-white fw-bold mb-xl-3 mb-lg-2 mb-2">Buka 26 Mei 2025, pukul 11.00
-                                        pagi</h6>
-                                    <a href="{{ route('keranjang.index') }}"
-                                        class="theme-btn border bg-white rounded py-2 px-3 theme3-clr">
-                                        <span class="theme3-clr">Pesan Nanti</span>
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                        <div
-                            class="position-absolute rounded-pill z-1 top-0 m-xxl-4 m-xl-3 m-lg-2 m-1 theme3-bg fs-12 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1">
-                            <img src="{{ asset('landing/assets/img/icons/offer_2.png') }}" alt="Gambar makanan"> Diskon 15%
-                        </div>
-                        <div class="cont py-3 px-xxl-4 px-3">
-                            <h6 class="mb-2">
-                                <a href="{{ route('menu.index') }}" class="text-black link-effect">Kafe Mangga</a>
-                            </h6>
-                            <div class="d-flex gap-2 align-items-center mb-1">
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <div class="theme2-bg rounded-1 d-center fs-10 text-white w-16px h-16px">
-                                        <i class="fa-solid fa-star"></i>
-                                    </div>
-                                    <span>
-                                        <span class="text-black">4.8</span>
-                                        (32)
-                                    </span>
-                                </div>
-                                <span class=""
-                                    style="width: 5px; height: 5px; border-radius: 50%; display: block; background-color: #B7B7B7;"></span>
-                                <div class="d-flex align-items-center gap-1 fs-14 text-clr">
-                                    <i class="fa-regular fa-clock"></i> Estimasi 25 menit
-                                </div>
-                            </div>
-                            <div class="d-flex align-items-center gap-2 fs-14 text-clr">
-                                <i class="fa-solid fa-location-dot"></i> Jl. Pemuda No. 8, Semarang
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="text-center mt-40">
-                <a href="{{ route('menu.index') }}" class="theme-btn py-2 btn-outline-theme heading-font">
-                    Lihat Lainnya <i class="fa-solid fa-arrow-right"></i>
-                </a>
+                @endforeach
             </div>
         </div>
         <img src="{{ asset('landing/assets/img/inner-global-chess.png') }}" alt="Gambar makanan"

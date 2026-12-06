@@ -40,6 +40,13 @@ class KeranjangController extends Controller
         }
 
         $cart = session('cart', []);
+        if (! empty($cart)) {
+            $existingMenu = Menu::whereIn('id', array_keys($cart))->first();
+            if ($existingMenu && $existingMenu->toko_id && $menu->toko_id && $existingMenu->toko_id !== $menu->toko_id) {
+                return back()->with('error', 'Keranjang hanya boleh berisi menu dari satu toko. Kosongkan keranjang dulu untuk ganti toko.');
+            }
+        }
+
         $cart[$menu->id] = min(99, ($cart[$menu->id] ?? 0) + (int) $data['qty']);
         session(['cart' => $cart]);
 
