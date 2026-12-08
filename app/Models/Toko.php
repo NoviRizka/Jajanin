@@ -17,8 +17,18 @@ class Toko extends Model
         'deskripsi',
     ];
 
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
+
     public function menus()
     {
         return $this->hasMany(Menu::class);
+    }
+
+    public function pesanans()
+    {
+        return $this->hasMany(Pesanan::class);
     }
 }

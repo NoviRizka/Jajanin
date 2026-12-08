@@ -39,4 +39,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Pesanan::class);
     }
+
+    public function toko()
+    {
+        return $this->hasOne(Toko::class);
+    }
 }

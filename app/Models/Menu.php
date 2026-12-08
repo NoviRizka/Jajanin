@@ -18,6 +18,21 @@ class Menu extends Model
         return $this->belongsTo(Toko::class);
     }
 
+    public function scopeUntukPengguna($query, $user)
+    {
+        if ($user && $user->isAdmin()) {
+            return $query;
+        }
+
+        if ($user && $user->role === 'restoran') {
+            $tokoId = $user->toko?->id;
+
+            return $tokoId ? $query->where('toko_id', $tokoId) : $query->whereRaw('1 = 0');
+        }
+
+        return $query->whereRaw('1 = 0');
+    }
+
     public function getGambarUrlAttribute(): string
     {
         $path = 'landing/assets/img/' . $this->gambar;

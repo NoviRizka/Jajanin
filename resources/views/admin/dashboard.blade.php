@@ -40,7 +40,7 @@
 							<div class="card-body">	
 								<div class="media align-items-center">
 									<div class="media-body me-2">
-										<h2 class="text-white font-w600">459</h2>
+										<h2 class="text-white font-w600">{{ $totalMenu }}</h2>
 										<span class="text-white">Total Menus</span>
 									</div>
 									<div class="d-inline-block position-relative donut-chart-sale">
@@ -63,7 +63,7 @@
 							<div class="card-body">	
 								<div class="media align-items-center">
 									<div class="media-body me-2">
-										<h2 class="text-white font-w600">$ 87,561</h2>
+										<h2 class="text-white font-w600">Rp {{ number_format($totalPendapatan, 0, ',', '.') }}</h2>
 										<span class="text-white">Total Revenue</span>
 									</div>
 									<div class="d-inline-block position-relative donut-chart-sale">
@@ -84,7 +84,7 @@
 							<div class="card-body">	
 								<div class="media align-items-center">
 									<div class="media-body me-2">
-										<h2 class="text-white font-w600">247</h2>
+										<h2 class="text-white font-w600">{{ $totalPesanan }}</h2>
 										<span class="text-white">Total Oders</span>
 									</div>
 									<div class="d-inline-block position-relative donut-chart-sale">
@@ -108,7 +108,7 @@
 							<div class="card-body">	
 								<div class="media align-items-center">
 									<div class="media-body me-2">
-										<h2 class="text-white font-w600">872</h2>
+										<h2 class="text-white font-w600">{{ $totalPelanggan }}</h2>
 										<span class="text-white">Total Customers</span>
 									</div>
 									<div class="d-inline-block position-relative donut-chart-sale">

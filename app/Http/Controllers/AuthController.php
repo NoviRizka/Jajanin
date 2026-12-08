@@ -59,7 +59,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return Auth::user()->isAdmin()
+        return in_array(Auth::user()->role, ['admin', 'restoran'], true)
             ? redirect()->route('admin.dashboard')
             : redirect()->intended(route('home'));
     }

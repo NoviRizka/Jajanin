@@ -12,6 +12,7 @@ use App\Http\Controllers\AdminKategoriController;
 use App\Http\Controllers\AdminMenuController;
 use App\Http\Controllers\AdminPesananController;
 use App\Http\Controllers\AdminPelangganController;
+use App\Http\Controllers\AdminRestoranController;
 
 
 /* ===== LANDING ===== */
@@ -36,14 +37,15 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 
 
 /* ===== ADMIN ===== */
-Route::get('/admin', [AdminDashboardController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.dashboard');
+Route::get('/admin', [AdminDashboardController::class, 'index'])->middleware(['auth', 'peran:admin,restoran'])->name('admin.dashboard');
 Route::get('/admin/pelanggan', [AdminPelangganController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.pelanggan.index');
+Route::get('/admin/restoran', [AdminRestoranController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.restoran.index');
 
 Route::get('/admin/kategori', [AdminKategoriController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.kategori.index');
 Route::get('/admin/kategori/create', [AdminKategoriController::class, 'create'])->middleware(['auth', 'admin'])->name('admin.kategori.create');
 
-Route::get('/admin/menu', [AdminMenuController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.menu.index');
-Route::get('/admin/menu/create', [AdminMenuController::class, 'create'])->middleware(['auth', 'admin'])->name('admin.menu.create');
+Route::get('/admin/menu', [AdminMenuController::class, 'index'])->middleware(['auth', 'peran:admin,restoran'])->name('admin.menu.index');
+Route::get('/admin/menu/create', [AdminMenuController::class, 'create'])->middleware(['auth', 'peran:admin,restoran'])->name('admin.menu.create');
 
-Route::get('/admin/pesanan', [AdminPesananController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.pesanan.index');
-Route::get('/admin/pesanan/{pesanan}', [AdminPesananController::class, 'show'])->middleware(['auth', 'admin'])->name('admin.pesanan.show');
+Route::get('/admin/pesanan', [AdminPesananController::class, 'index'])->middleware(['auth', 'peran:admin,restoran'])->name('admin.pesanan.index');
+Route::get('/admin/pesanan/{pesanan}', [AdminPesananController::class, 'show'])->middleware(['auth', 'peran:admin,restoran'])->name('admin.pesanan.show');

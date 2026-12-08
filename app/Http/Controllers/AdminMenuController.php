@@ -9,6 +9,7 @@ class AdminMenuController extends Controller
     /**
      * Display a listing of the resource.
      */
+    // Daftar menu wajib memakai scopeUntukPengguna + findOrFail (404 untuk data restoran lain).
     public function index()
     {
         //
