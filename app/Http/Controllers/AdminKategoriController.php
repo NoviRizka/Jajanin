@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kategori;
 use Illuminate\Http\Request;
 
 class AdminKategoriController extends Controller
@@ -11,7 +12,9 @@ class AdminKategoriController extends Controller
      */
     public function index()
     {
-        //
+        $kategoris = Kategori::withCount('menus')->orderBy('nama')->paginate(10);
+
+        return view('admin.kategori', compact('kategoris'));
     }
 
     /**
@@ -19,7 +22,7 @@ class AdminKategoriController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.kategoricreate');
     }
 
     /**
@@ -27,7 +30,15 @@ class AdminKategoriController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'nama' => ['required', 'string', 'max:255'],
+        ]);
+
+        Kategori::create([
+            'nama' => $data['nama'],
+        ]);
+
+        return redirect()->route('admin.kategori.index')->with('success', 'Kategori berhasil ditambahkan.');
     }
 
     /**
@@ -43,7 +54,9 @@ class AdminKategoriController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $kategori = Kategori::findOrFail($id);
+
+        return view('admin.kategoriedit', compact('kategori'));
     }
 
     /**
@@ -51,7 +64,16 @@ class AdminKategoriController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $data = $request->validate([
+            'nama' => ['required', 'string', 'max:255'],
+        ]);
+
+        $kategori = Kategori::findOrFail($id);
+        $kategori->update([
+            'nama' => $data['nama'],
+        ]);
+
+        return redirect()->route('admin.kategori.index')->with('success', 'Kategori berhasil diperbarui.');
     }
 
     /**
@@ -59,6 +81,14 @@ class AdminKategoriController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $kategori = Kategori::findOrFail($id);
+
+        if ($kategori->menus()->exists()) {
+            return back()->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh menu.');
+        }
+
+        $kategori->delete();
+
+        return redirect()->route('admin.kategori.index')->with('success', 'Kategori berhasil dihapus.');
     }
 }

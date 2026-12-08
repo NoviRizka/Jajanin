@@ -2,6 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\DetailPesanan;
+use App\Models\Kategori;
+use App\Models\Menu;
+use App\Models\Toko;
 use Illuminate\Http\Request;
 
 class AdminMenuController extends Controller
@@ -12,7 +16,9 @@ class AdminMenuController extends Controller
     // Daftar menu wajib memakai scopeUntukPengguna + findOrFail (404 untuk data restoran lain).
     public function index()
     {
-        //
+        $menus = Menu::with(['kategori', 'toko'])->untukPengguna(auth()->user())->latest('id')->paginate(10);
+
+        return view('admin.menu', compact('menus'));
     }
 
     /**
@@ -20,7 +26,10 @@ class AdminMenuController extends Controller
      */
     public function create()
     {
-        //
+        $kategoris = Kategori::orderBy('nama')->get();
+        $tokos = auth()->user()->isAdmin() ? Toko::orderBy('nama')->get() : collect();
+
+        return view('admin.menucreate', compact('kategoris', 'tokos'));
     }
 
     /**
@@ -28,7 +37,41 @@ class AdminMenuController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $rules = [
+            'kategori_id' => ['required', 'integer', 'exists:kategoris,id'],
+            'nama'        => ['required', 'string', 'max:255'],
+            'deskripsi'   => ['nullable', 'string'],
+            'harga'       => ['required', 'integer', 'min:0'],
+            'gambar'      => ['nullable', 'string', 'max:255'],
+        ];
+
+        if (auth()->user()->isAdmin()) {
+            $rules['toko_id'] = ['required', 'integer', 'exists:tokos,id'];
+        }
+
+        $data = $request->validate($rules);
+
+        if (auth()->user()->isAdmin()) {
+            $tokoId = $data['toko_id'];
+        } else {
+            $tokoId = auth()->user()->toko?->id;
+
+            if (! $tokoId) {
+                return back()->with('error', 'Akun restoran belum memiliki toko.');
+            }
+        }
+
+        Menu::create([
+            'kategori_id' => $data['kategori_id'],
+            'toko_id'     => $tokoId,
+            'nama'        => $data['nama'],
+            'deskripsi'   => $data['deskripsi'] ?? null,
+            'harga'       => $data['harga'],
+            'gambar'      => $data['gambar'] ?? null,
+            'tersedia'    => $request->boolean('tersedia'),
+        ]);
+
+        return redirect()->route('admin.menu.index')->with('success', 'Menu berhasil ditambahkan.');
     }
 
     /**
@@ -44,7 +87,11 @@ class AdminMenuController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $menu = Menu::untukPengguna(auth()->user())->findOrFail($id);
+        $kategoris = Kategori::orderBy('nama')->get();
+        $tokos = auth()->user()->isAdmin() ? Toko::orderBy('nama')->get() : collect();
+
+        return view('admin.menuedit', compact('menu', 'kategoris', 'tokos'));
     }
 
     /**
@@ -52,7 +99,43 @@ class AdminMenuController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $menu = Menu::untukPengguna(auth()->user())->findOrFail($id);
+
+        $rules = [
+            'kategori_id' => ['required', 'integer', 'exists:kategoris,id'],
+            'nama'        => ['required', 'string', 'max:255'],
+            'deskripsi'   => ['nullable', 'string'],
+            'harga'       => ['required', 'integer', 'min:0'],
+            'gambar'      => ['nullable', 'string', 'max:255'],
+        ];
+
+        if (auth()->user()->isAdmin()) {
+            $rules['toko_id'] = ['required', 'integer', 'exists:tokos,id'];
+        }
+
+        $data = $request->validate($rules);
+
+        if (auth()->user()->isAdmin()) {
+            $tokoId = $data['toko_id'];
+        } else {
+            $tokoId = auth()->user()->toko?->id;
+
+            if (! $tokoId) {
+                return back()->with('error', 'Akun restoran belum memiliki toko.');
+            }
+        }
+
+        $menu->update([
+            'kategori_id' => $data['kategori_id'],
+            'toko_id'     => $tokoId,
+            'nama'        => $data['nama'],
+            'deskripsi'   => $data['deskripsi'] ?? null,
+            'harga'       => $data['harga'],
+            'gambar'      => $data['gambar'] ?? null,
+            'tersedia'    => $request->boolean('tersedia'),
+        ]);
+
+        return redirect()->route('admin.menu.index')->with('success', 'Menu berhasil diperbarui.');
     }
 
     /**
@@ -60,6 +143,14 @@ class AdminMenuController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $menu = Menu::untukPengguna(auth()->user())->findOrFail($id);
+
+        if (DetailPesanan::where('menu_id', $menu->id)->exists()) {
+            return back()->with('error', 'Menu tidak dapat dihapus karena sudah tercatat pada pesanan.');
+        }
+
+        $menu->delete();
+
+        return redirect()->route('admin.menu.index')->with('success', 'Menu berhasil dihapus.');
     }
 }

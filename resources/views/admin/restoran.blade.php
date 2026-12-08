@@ -9,6 +9,7 @@
 								<h4 class="text-black fs-20 mb-0">Data Restoran</h4>
 							</div>
 							<div class="card-body">
+								<a href="{{ route('admin.restoran.create') }}" class="btn btn-primary mb-3">Tambah Restoran</a>
 								<div class="table-responsive">
 									<table class="table table-responsive-md">
 										<thead>
