@@ -83,6 +83,15 @@ class DatabaseSeeder extends Seeder
             'home-1/visit2.jpg',
         ];
 
+        $dataPemilik = [
+            'Bu Sari',
+            'Pak Dani',
+            'Pak Kumis',
+            'Mas Bayu',
+            'Abang Rudi',
+            'Cak Imam',
+        ];
+
         $dataTokos = [
             [
                 'nama' => 'Warung Makan Bu Sari',
@@ -199,6 +208,16 @@ class DatabaseSeeder extends Seeder
                 'estimasi_menit' => $dataToko['estimasi_menit'],
                 'deskripsi' => $dataToko['deskripsi'],
             ]);
+
+            $pemilik = User::create([
+                'name' => $dataPemilik[$index],
+                'email' => 'restoran' . ($index + 1) . '@jajanin.com',
+                'password' => Hash::make('password'),
+                'role' => 'restoran',
+            ]);
+
+            $toko->user_id = $pemilik->id;
+            $toko->save();
 
             foreach ($dataToko['menus'] as $menuData) {
                 $kategori = $kategoris[$menuData['kategori']];

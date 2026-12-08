@@ -35,6 +35,11 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
+    public function isRestoran(): bool
+    {
+        return $this->role === 'restoran';
+    }
+
     public function pesanans()
     {
         return $this->hasMany(Pesanan::class);
