@@ -5,14 +5,14 @@
                         <div class="header-left">
                             <div class="dashboard_bar">
 								Dashboard
-								<span>Welcome to Sego Admin!</span>
+								<span>Selamat datang di Dashboard Admin Jajanin!</span>
                             </div>
                         </div>
                         <ul class="navbar-nav header-right">
 							<li class="nav-item">
 								<form>
 									<div class="input-group search-area d-xl-inline-flex d-none">
-										<input type="text" class="form-control" placeholder="Search here...">
+										<input type="text" class="form-control" placeholder="Cari di sini...">
 										<button class="input-group-text"><i class="flaticon-381-search-2"></i></button>
 									</div>
 								</form>
@@ -30,11 +30,11 @@
 											<li>
 												<div class="timeline-panel">
 													<div class="media me-2">
-														<img alt="image" width="50" src="images/avatar/1.jpg">
+														<img alt="Foto profil" width="50" src="images/avatar/1.jpg">
 													</div>
 													<div class="media-body">
-														<h6 class="mb-1">Dr sultads Send you Photo</h6>
-														<small class="d-block">29 July 2020 - 02:26 PM</small>
+														<h6 class="mb-1">Pesanan baru #PJ-0001 masuk</h6>
+														<small class="d-block">29 Juli 2020 - 02:26 sore</small>
 													</div>
 												</div>
 											</li>
@@ -44,8 +44,8 @@
 														KG
 													</div>
 													<div class="media-body">
-														<h6 class="mb-1">Resport created successfully</h6>
-														<small class="d-block">29 July 2020 - 02:26 PM</small>
+														<h6 class="mb-1">Laporan berhasil dibuat</h6>
+														<small class="d-block">29 Juli 2020 - 02:26 sore</small>
 													</div>
 												</div>
 											</li>
@@ -55,19 +55,19 @@
 														<i class="fa fa-home"></i>
 													</div>
 													<div class="media-body">
-														<h6 class="mb-1">Reminder : Treatment Time!</h6>
-														<small class="d-block">29 July 2020 - 02:26 PM</small>
+														<h6 class="mb-1">Pengingat: pesanan menunggu diantar</h6>
+														<small class="d-block">29 Juli 2020 - 02:26 sore</small>
 													</div>
 												</div>
 											</li>
 											 <li>
 												<div class="timeline-panel">
 													<div class="media me-2">
-														<img alt="image" width="50" src="images/avatar/1.jpg">
+														<img alt="Foto profil" width="50" src="images/avatar/1.jpg">
 													</div>
 													<div class="media-body">
-														<h6 class="mb-1">Dr sultads Send you Photo</h6>
-														<small class="d-block">29 July 2020 - 02:26 PM</small>
+														<h6 class="mb-1">Pembayaran pesanan #PJ-0002 diterima</h6>
+														<small class="d-block">29 Juli 2020 - 02:26 sore</small>
 													</div>
 												</div>
 											</li>
@@ -77,8 +77,8 @@
 														KG
 													</div>
 													<div class="media-body">
-														<h6 class="mb-1">Resport created successfully</h6>
-														<small class="d-block">29 July 2020 - 02:26 PM</small>
+														<h6 class="mb-1">Laporan berhasil dibuat</h6>
+														<small class="d-block">29 Juli 2020 - 02:26 sore</small>
 													</div>
 												</div>
 											</li>
@@ -88,14 +88,14 @@
 														<i class="fa fa-home"></i>
 													</div>
 													<div class="media-body">
-														<h6 class="mb-1">Reminder : Treatment Time!</h6>
-														<small class="d-block">29 July 2020 - 02:26 PM</small>
+														<h6 class="mb-1">Pengingat: pesanan menunggu diantar</h6>
+														<small class="d-block">29 Juli 2020 - 02:26 sore</small>
 													</div>
 												</div>
 											</li>
 										</ul>
 									</div>
-                                    <a class="all-notification" href="javascript:void(0)">See all notifications <i class="ti-arrow-right"></i></a>
+                                    <a class="all-notification" href="javascript:void(0)">Lihat semua notifikasi <i class="ti-arrow-right"></i></a>
                                 </div>
                             </li>
 							<li class="nav-item dropdown notification_dropdown">
@@ -121,49 +121,49 @@
 											<li>
 												<div class="timeline-badge primary"></div>
 												<a class="timeline-panel text-muted" href="javascript:void(0);">
-													<span>10 minutes ago</span>
-													<h6 class="mb-0">Youtube, a video-sharing website, goes live <strong class="text-primary">$500</strong>.</h6>
+													<span>10 menit lalu</span>
+													<h6 class="mb-0">Pesanan baru #PJ-0003 senilai <strong class="text-primary">Rp500.000</strong> masuk</h6>
 												</a>
 											</li>
 											<li>
 												<div class="timeline-badge info">
 												</div>
 												<a class="timeline-panel text-muted" href="javascript:void(0);">
-													<span>20 minutes ago</span>
-													<h6 class="mb-0">New order placed <strong class="text-info">#XF-2356.</strong></h6>
-													<p class="mb-0">Quisque a consequat ante Sit amet magna at volutapt...</p>
+													<span>20 menit lalu</span>
+													<h6 class="mb-0">Pembayaran pesanan <strong class="text-info">#PJ-0004</strong> diterima</h6>
+													<p class="mb-0">Pesanan sedang disiapkan oleh restoran...</p>
 												</a>
 											</li>
 											<li>
 												<div class="timeline-badge danger">
 												</div>
 												<a class="timeline-panel text-muted" href="javascript:void(0);">
-													<span>30 minutes ago</span>
-													<h6 class="mb-0">john just buy your product <strong class="text-warning">Sell $250</strong></h6>
+													<span>30 menit lalu</span>
+													<h6 class="mb-0">Yudi baru saja memesan menu Anda senilai <strong class="text-warning">Rp250.000</strong></h6>
 												</a>
 											</li>
 											<li>
 												<div class="timeline-badge success">
 												</div>
 												<a class="timeline-panel text-muted" href="javascript:void(0);">
-													<span>15 minutes ago</span>
-													<h6 class="mb-0">StumbleUpon is acquired by eBay. </h6>
+													<span>15 menit lalu</span>
+													<h6 class="mb-0">Pelanggan baru mendaftar </h6>
 												</a>
 											</li>
 											<li>
 												<div class="timeline-badge warning">
 												</div>
 												<a class="timeline-panel text-muted" href="javascript:void(0);">
-													<span>20 minutes ago</span>
-													<h6 class="mb-0">Mashable, a news website and blog, goes live.</h6>
+													<span>20 menit lalu</span>
+													<h6 class="mb-0">Pesanan #PJ-0005 telah selesai</h6>
 												</a>
 											</li>
 											<li>
 												<div class="timeline-badge dark">
 												</div>
 												<a class="timeline-panel text-muted" href="javascript:void(0);">
-													<span>20 minutes ago</span>
-													<h6 class="mb-0">Mashable, a news website and blog, goes live.</h6>
+													<span>20 menit lalu</span>
+													<h6 class="mb-0">Pesanan #PJ-0006 telah selesai</h6>
 												</a>
 											</li>
 										</ul>
@@ -181,11 +181,11 @@
                                 <div class="dropdown-menu dropdown-menu-end">
                                     <a href="#" class="dropdown-item ai-icon">
                                         <svg id="icon-user1" xmlns="http://www.w3.org/2000/svg" class="text-primary" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                        <span class="ms-2">Profile </span>
+                                        <span class="ms-2">Profil </span>
                                     </a>
                                     <a href="#" class="dropdown-item ai-icon">
                                         <svg id="icon-inbox" xmlns="http://www.w3.org/2000/svg" class="text-success" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                                        <span class="ms-2">Inbox </span>
+                                        <span class="ms-2">Kotak Masuk </span>
                                     </a>
                                     <form method="POST" action="{{ route('logout') }}">
                                         @csrf

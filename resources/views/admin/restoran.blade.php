@@ -2,6 +2,12 @@
 @section('content')
 <div class="content-body">
 			<div class="container-fluid">
+				@if (session('success'))
+				<div class="alert alert-success">{{ session('success') }}</div>
+				@endif
+				@if (session('error'))
+				<div class="alert alert-danger">{{ session('error') }}</div>
+				@endif
 				<div class="row">
 					<div class="col-xl-12">
 						<div class="card">
@@ -20,6 +26,7 @@
 												<th><strong>Alamat</strong></th>
 												<th><strong>Jumlah Menu</strong></th>
 												<th><strong>Rating</strong></th>
+												<th><strong>Aksi</strong></th>
 											</tr>
 										</thead>
 										<tbody>
@@ -31,10 +38,18 @@
 												<td>{{ $toko->alamat }}</td>
 												<td>{{ $toko->menus_count }}</td>
 												<td>{{ number_format($toko->rating, 1, ',', '.') }}</td>
+												<td>
+													<a href="{{ route('admin.restoran.edit', $toko->id) }}" class="btn btn-primary btn-sm">Edit</a>
+													<form method="POST" action="{{ route('admin.restoran.destroy', $toko->id) }}" class="d-inline" onsubmit="return confirm('Hapus restoran ini? Akun pemilik tidak akan dihapus.')">
+														@csrf
+														@method('DELETE')
+														<button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+													</form>
+												</td>
 											</tr>
 											@empty
 											<tr>
-												<td colspan="6" class="text-center">Belum ada data restoran.</td>
+												<td colspan="7" class="text-center">Belum ada data restoran.</td>
 											</tr>
 											@endforelse
 										</tbody>

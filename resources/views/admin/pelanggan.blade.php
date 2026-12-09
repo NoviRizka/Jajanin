@@ -2,6 +2,12 @@
 @section('content')
 <div class="content-body">
 			<div class="container-fluid">
+				@if (session('success'))
+				<div class="alert alert-success">{{ session('success') }}</div>
+				@endif
+				@if (session('error'))
+				<div class="alert alert-danger">{{ session('error') }}</div>
+				@endif
 				<div class="row">
 					<div class="col-xl-12">
 						<div class="card">
@@ -18,6 +24,8 @@
 												<th><strong>Email</strong></th>
 												<th><strong>No HP</strong></th>
 												<th><strong>Alamat</strong></th>
+												<th><strong>Status</strong></th>
+												<th><strong>Aksi</strong></th>
 											</tr>
 										</thead>
 										<tbody>
@@ -28,10 +36,18 @@
 												<td>{{ $pelanggan->email }}</td>
 												<td>{{ $pelanggan->no_hp ?? '-' }}</td>
 												<td>{{ $pelanggan->alamat ?? '-' }}</td>
+												<td>{{ $pelanggan->is_active ? 'Aktif' : 'Nonaktif' }}</td>
+												<td>
+													<form method="POST" action="{{ route('admin.pelanggan.status', $pelanggan->id) }}" class="d-inline" onsubmit="return confirm('Ubah status pelanggan ini?')">
+														@csrf
+														@method('PATCH')
+														<button type="submit" class="btn btn-{{ $pelanggan->is_active ? 'danger' : 'primary' }} btn-sm">{{ $pelanggan->is_active ? 'Nonaktifkan' : 'Aktifkan' }}</button>
+													</form>
+												</td>
 											</tr>
 											@empty
 											<tr>
-												<td colspan="5" class="text-center">Belum ada data pelanggan.</td>
+												<td colspan="7" class="text-center">Belum ada data pelanggan.</td>
 											</tr>
 											@endforelse
 										</tbody>

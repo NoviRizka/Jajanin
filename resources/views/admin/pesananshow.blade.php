@@ -101,6 +101,22 @@
 									<button type="submit" class="btn btn-danger">Tolak</button>
 								</form>
 								@endif
+								@if ($pesanan->status === 'diproses')
+								<form method="POST" action="{{ route('admin.pesanan.status', $pesanan->id) }}" class="d-inline">
+									@csrf
+									@method('PATCH')
+									<input type="hidden" name="status" value="diantar">
+									<button type="submit" class="btn btn-primary">Tandai Diantar</button>
+								</form>
+								@endif
+								@if ($pesanan->status === 'diantar')
+								<form method="POST" action="{{ route('admin.pesanan.status', $pesanan->id) }}" class="d-inline">
+									@csrf
+									@method('PATCH')
+									<input type="hidden" name="status" value="selesai">
+									<button type="submit" class="btn btn-primary">Tandai Selesai</button>
+								</form>
+								@endif
 								<a href="{{ route('admin.pesanan.index') }}" class="btn btn-secondary">Kembali</a>
 							</div>
 						</div>

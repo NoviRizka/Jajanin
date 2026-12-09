@@ -139,7 +139,7 @@
                     <div class="restaurant-card position-relative border card-scale h-100 rounded-12 wow fadeInUp"
                         data-wow-delay="0.3s">
                         <a href="{{ route('toko.show', $toko) }}" class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ $toko->gambar ? asset('landing/assets/img/'.$toko->gambar) : asset('landing/assets/img/home-1/restaurant-thumb1.jpg') }}" alt="Gambar makanan" class="w-100">
+                            <img src="{{ $toko->gambar_url ?? asset('landing/assets/img/home-1/restaurant-thumb1.jpg') }}" alt="Gambar makanan" class="w-100">
                             <div
                                 class="position-absolute start-0 bottom-0 mb-xxl-3 mb-2 ms-xxl-4 ms-xl-3 ms-2 top-badge bg6 fs-10 rounded-1 py-1 lh-base px-2 text-white heading-font fw-500 d-inline-flex align-items-center gap-1 z-1">
                                 <img src="{{ asset('landing/assets/img/icons/top-badge.svg') }}" alt="Gambar makanan"> Rating Tertinggi

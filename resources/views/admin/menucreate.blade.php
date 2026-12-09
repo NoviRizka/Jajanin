@@ -15,7 +15,7 @@
 								<h4 class="text-black fs-20 mb-0">Tambah Menu</h4>
 							</div>
 							<div class="card-body">
-								<form method="POST" action="{{ route('admin.menu.store') }}">
+								<form method="POST" action="{{ route('admin.menu.store') }}" enctype="multipart/form-data">
 									@csrf
 									<div class="form-group mb-3">
 										<label class="form-label">Nama Menu</label>
@@ -62,7 +62,7 @@
 									</div>
 									<div class="form-group mb-3">
 										<label class="form-label">Gambar</label>
-										<input type="text" name="gambar" class="form-control" value="{{ old('gambar') }}" placeholder="menu/nasi-goreng.jpg">
+										<input type="file" name="gambar" class="form-control" accept="image/*">
 										@error('gambar') <small class="text-danger">{{ $message }}</small> @enderror
 									</div>
 									<div class="form-check mb-3">

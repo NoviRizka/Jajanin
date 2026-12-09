@@ -182,7 +182,7 @@
                                     <img width="30" height="30" src="{{ asset('landing/assets/img/icons/payment.png') }}" alt="Metode pembayaran">
                                 </button>
                             </div>
-                            <a href="#" class="theme-btn text-center justify-content-center w-100">
+                            <a href="{{ route('pesanan.checkout') }}" class="theme-btn text-center justify-content-center w-100">
                                 Lanjut ke Pembayaran
                             </a>
                         </div>

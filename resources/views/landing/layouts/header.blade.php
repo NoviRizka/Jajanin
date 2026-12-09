@@ -221,6 +221,16 @@
                             Masuk
                         </a>
                         @else
+                        <a href="{{ route('pesanan.index') }}"
+                            class="border-white tolly-icon-hover rounded-pill d-center gap-2 fw-bold text-white fs-14 h-40px px-4">
+                            <i class="fa-solid fa-receipt"></i>
+                            Pesanan
+                        </a>
+                        <a href="{{ route('profil.edit') }}"
+                            class="border-white tolly-icon-hover rounded-pill d-center gap-2 fw-bold text-white fs-14 h-40px px-4">
+                            <i class="fa-regular fa-user"></i>
+                            Profil
+                        </a>
                         <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
                             class="border-white tolly-icon-hover rounded-pill d-center gap-2 fw-bold text-white fs-14 h-40px px-4">
                             <i class="fa-solid fa-right-from-bracket"></i>

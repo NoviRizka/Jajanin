@@ -27,16 +27,22 @@
 							<i class="flaticon-381-television"></i>
 							<span class="nav-text">Pesanan</span>
 						</a></li>
+                    @if (auth()->user()->isRestoran())
+                    <li><a class="ai-icon" href="{{ route('admin.restoran.profil') }}" aria-expanded="false">
+							<i class="flaticon-381-network"></i>
+							<span class="nav-text">Profil Restoran</span>
+						</a></li>
+                    @endif
                 </ul>
 				<div class="add-menu-sidebar">
 					<img src="images/food-serving.png" alt="/">
-					<p class="mb-3">Organize your menus through button bellow</p>
-					<span class="fs-12 d-block mb-3">Lorem ipsum dolor sit amet</span>
-					<a href="javascript:void(0)" class="btn btn-secondary btn-rounded" data-bs-toggle="modal" data-bs-target="#addOrderModalside" >+Add Menus</a>
+					<p class="mb-3">Kelola menu Anda melalui tombol di bawah ini</p>
+					<span class="fs-12 d-block mb-3">Atur menu restoran Anda dengan mudah</span>
+					<a href="javascript:void(0)" class="btn btn-secondary btn-rounded" data-bs-toggle="modal" data-bs-target="#addOrderModalside" >+Tambah Menu</a>
 				</div>
 				<div class="copyright">
-					<p><strong>Sego Restaurant Admin Dashboard</strong> © 2023 All Rights Reserved</p>
-					<p>Made with <span class="heart"></span> by DexignZone</p>
+					<p><strong>Jajanin</strong> © 2026</p>
+					<p>Dibuat dengan <span class="heart"></span> oleh Tim Jajanin</p>
 				</div>
 			</div>
         </div>

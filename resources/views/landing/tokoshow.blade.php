@@ -47,7 +47,7 @@
             <div class="row g-4 align-items-center mb-40">
                 <div class="col-lg-5">
                     <div class="thumb rounded-12 position-relative">
-                        <img src="{{ $toko->gambar ? asset('landing/assets/img/'.$toko->gambar) : asset('landing/assets/img/home-1/restaurant-thumb1.jpg') }}" alt="Gambar makanan" class="w-100 rounded-12">
+                        <img src="{{ $toko->gambar_url ?? asset('landing/assets/img/home-1/restaurant-thumb1.jpg') }}" alt="Gambar makanan" class="w-100 rounded-12">
                     </div>
                 </div>
                 <div class="col-lg-7">

@@ -50,7 +50,7 @@
                     <div class="restaurant-card restaurant-card_text position-relative border card-scale h-100 rounded-12 wow fadeInUp"
                         data-wow-delay="0.3s">
                         <div class="thumb rounded-top-3 d-block position-relative">
-                            <img src="{{ $toko->gambar ? asset('landing/assets/img/'.$toko->gambar) : asset('landing/assets/img/home-1/visit1.jpg') }}" alt="Gambar makanan" class="w-100">
+                            <img src="{{ $toko->gambar_url ?? asset('landing/assets/img/home-1/visit1.jpg') }}" alt="Gambar makanan" class="w-100">
                             <div class="restaurant-order-text position-absolute text-center">
                                 <div class="pt-lg-4 pt-3">
                                     <h6 class="fs-15 fw-500 text-white mb-xl-1 mb-0">Buka {{ $toko->jam_buka }} - {{ $toko->jam_tutup }}</h6>

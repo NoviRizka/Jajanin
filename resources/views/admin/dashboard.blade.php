@@ -8,26 +8,26 @@
 					<div class="modal-dialog" role="document">
 						<div class="modal-content">
 							<div class="modal-header">
-								<h5 class="modal-title">Add Menus</h5>
+								<h5 class="modal-title">Tambah Menu</h5>
 								<button type="button" class="btn-close" data-bs-dismiss="modal">
 								</button>
 							</div>
 							<div class="modal-body">
 								<form>
 									<div class="form-group mb-3">
-										<label class="form-label">Food Name</label>
+										<label class="form-label">Nama Makanan</label>
 										<input type="text" class="form-control">
 									</div>
 									<div class="form-group mb-3">
-										<label class="form-label">Order Date</label>
+										<label class="form-label">Tanggal Pesanan</label>
 										<input class="form-control" type="text" id="datepicker">
 									</div>
 									<div class="form-group mb-3">
-										<label class="form-label">Food Price</label>
+										<label class="form-label">Harga Makanan</label>
 										<input type="text" class="form-control">
 									</div>
 									<div class="form-group">
-										<button type="button" class="btn btn-primary">Submit</button>
+										<button type="button" class="btn btn-primary">Simpan</button>
 									</div>
 								</form>
 							</div>
@@ -41,7 +41,7 @@
 								<div class="media align-items-center">
 									<div class="media-body me-2">
 										<h2 class="text-white font-w600">{{ $totalMenu }}</h2>
-										<span class="text-white">Total Menus</span>
+										<span class="text-white">Total Menu</span>
 									</div>
 									<div class="d-inline-block position-relative donut-chart-sale">
 										<span class="donut1" data-peity='{ "fill": ["rgb(255, 255, 255)", "rgba(255, 255, 255, 0)"],   "innerRadius": 41, "radius": 10}'>6/8</span>
@@ -64,7 +64,7 @@
 								<div class="media align-items-center">
 									<div class="media-body me-2">
 										<h2 class="text-white font-w600">Rp {{ number_format($totalPendapatan, 0, ',', '.') }}</h2>
-										<span class="text-white">Total Revenue</span>
+										<span class="text-white">Total Pendapatan</span>
 									</div>
 									<div class="d-inline-block position-relative donut-chart-sale">
 										<span class="donut1" data-peity='{ "fill": ["rgb(255, 255, 255)", "rgba(255, 255, 255, 0)"],   "innerRadius": 41, "radius": 10}'>3/8</span>
@@ -85,7 +85,7 @@
 								<div class="media align-items-center">
 									<div class="media-body me-2">
 										<h2 class="text-white font-w600">{{ $totalPesanan }}</h2>
-										<span class="text-white">Total Oders</span>
+										<span class="text-white">Total Pesanan</span>
 									</div>
 									<div class="d-inline-block position-relative donut-chart-sale">
 										<span class="donut1" data-peity='{ "fill": ["rgb(255, 255, 255)", "rgba(255, 255, 255, 0)"],   "innerRadius": 41, "radius": 10}'>4/8</span>
@@ -109,7 +109,7 @@
 								<div class="media align-items-center">
 									<div class="media-body me-2">
 										<h2 class="text-white font-w600">{{ $totalPelanggan }}</h2>
-										<span class="text-white">Total Customers</span>
+										<span class="text-white">Total Pelanggan</span>
 									</div>
 									<div class="d-inline-block position-relative donut-chart-sale">
 										<span class="donut1" data-peity='{ "fill": ["rgb(255, 255, 255)", "rgba(255, 255, 255, 0)"],   "innerRadius": 41, "radius": 10}'>7/8</span>
@@ -130,24 +130,24 @@
 						<div class="card">
 							<div class="card-header d-sm-flex flex-wrap d-block pb-0 border-0">
 								<div class="me-auto pe-3">
-									<h4 class="text-black fs-20">Orders Summary</h4>
-									<p class="fs-13 mb-0 text-black">Lorem ipsum dolor sit amet, consectetur</p>
+									<h4 class="text-black fs-20">Ringkasan Pesanan</h4>
+									<p class="fs-13 mb-0 text-black">Ringkasan pesanan berdasarkan status</p>
 								</div>
 								<div class="card-action card-tabs mt-3 mt-sm-0 mt-3 mb-sm-0 mb-3 mt-sm-0">
 									<ul class="nav nav-tabs" role="tablist">
 										<li class="nav-item">
 											<a class="nav-link active" data-bs-toggle="tab" href="#Monthly" role="tab" aria-selected="true">
-												Monthly
+												Bulanan
 											</a>
 										</li>
 										<li class="nav-item">
 											<a class="nav-link" data-bs-toggle="tab" href="#Weekly" role="tab" aria-selected="false">
-												Weekly
+												Mingguan
 											</a>
 										</li>
 										<li class="nav-item">
 											<a class="nav-link" data-bs-toggle="tab" href="#Today" role="tab" aria-selected="false">
-												Today
+												Hari Ini
 											</a>
 										</li>
 									</ul>
@@ -161,29 +161,29 @@
 												<div id="radialBar" class="orderChart"></div>
 											</div>
 											<div class="col-sm-6 mb-sm-0 mb-3 text-center">
-												<h3 class="fs-28 text-black font-w600">$456,005.56</h3>
-												<span class="mb-3 d-block">from $500,000.00</span>
-												<p class="fs-14">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do </p>
-												<a href="post-details.html" class="btn btn-primary light btn-rounded">More Details</a>
+												<h3 class="fs-28 text-black font-w600">Rp456.005,56</h3>
+												<span class="mb-3 d-block">dari Rp500.000,00</span>
+												<p class="fs-14">Ringkasan pesanan bulan ini berdasarkan status </p>
+												<a href="post-details.html" class="btn btn-primary light btn-rounded">Selengkapnya</a>
 											</div>
 										</div>
 										<div class="row">
 											<div class="col-sm-4 mb-md-0 mb-3">
 												<div class="p-3 border rounded">
 													<h3 class="fs-32 text-black font-w600 mb-1">25</h3>
-													<span class="fs-18 text-primary">On Delivery</span>
+													<span class="fs-18 text-primary">Sedang Diantar</span>
 												</div>
 											</div>
 											<div class="col-sm-4 mb-md-0 mb-3">
 												<div class="p-3 border rounded">
 													<h3 class="fs-32 text-black font-w600 mb-1">60</h3>
-													<span class="fs-18 text-primary">Delivered</span>
+													<span class="fs-18 text-primary">Terkirim</span>
 												</div>
 											</div>
 											<div class="col-sm-4">
 												<div class="p-3 border rounded">
 													<h3 class="fs-32 text-black font-w600 mb-1">7</h3>
-													<span class="fs-18 text-primary">Canceled</span>
+													<span class="fs-18 text-primary">Dibatalkan</span>
 												</div>
 											</div>
 										</div>
@@ -194,29 +194,29 @@
 												<div id="radialBar2" class="orderChart"></div>
 											</div>
 											<div class="col-sm-6 mb-sm-0 mb-3 text-center">
-												<h3 class="fs-28 text-black font-w600">$150,002.00</h3>
-												<span class="mb-3 d-block">from $400,000.00</span>
-												<p class="fs-14">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do </p>
-												<a href="post-details.html" class="btn btn-primary light btn-rounded">More Details</a>
+												<h3 class="fs-28 text-black font-w600">Rp150.002,00</h3>
+												<span class="mb-3 d-block">dari Rp400.000,00</span>
+												<p class="fs-14">Ringkasan pesanan minggu ini berdasarkan status </p>
+												<a href="post-details.html" class="btn btn-primary light btn-rounded">Selengkapnya</a>
 											</div>
 										</div>
 										<div class="row">
 											<div class="col-sm-4 mb-md-0 mb-3">
 												<div class="p-3 border rounded">
 													<h3 class="fs-32 text-black font-w600 mb-1">30</h3>
-													<span class="fs-18 text-primary">On Delivery</span>
+													<span class="fs-18 text-primary">Sedang Diantar</span>
 												</div>
 											</div>
 											<div class="col-sm-4 mb-md-0 mb-3">
 												<div class="p-3 border rounded">
 													<h3 class="fs-32 text-black font-w600 mb-1">55</h3>
-													<span class="fs-18 text-primary">Delivered</span>
+													<span class="fs-18 text-primary">Terkirim</span>
 												</div>
 											</div>
 											<div class="col-sm-4">
 												<div class="p-3 border rounded">
 													<h3 class="fs-32 text-black font-w600 mb-1">9</h3>
-													<span class="fs-18 text-primary">Canceled</span>
+													<span class="fs-18 text-primary">Dibatalkan</span>
 												</div>
 											</div>
 										</div>
@@ -227,29 +227,29 @@
 												<div id="radialBar3" class="orderChart"></div>
 											</div>
 											<div class="col-sm-6 mb-sm-0 mb-3 text-center">
-												<h3 class="fs-28 text-black font-w600">$856,005.56</h3>
-												<span class="mb-3 d-block">from $800,000.00</span>
-												<p class="fs-14">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do </p>
-												<a href="post-details.html" class="btn btn-primary light btn-rounded">More Details</a>
+												<h3 class="fs-28 text-black font-w600">Rp856.005,56</h3>
+												<span class="mb-3 d-block">dari Rp800.000,00</span>
+												<p class="fs-14">Ringkasan pesanan hari ini berdasarkan status </p>
+												<a href="post-details.html" class="btn btn-primary light btn-rounded">Selengkapnya</a>
 											</div>
 										</div>
 										<div class="row">
 											<div class="col-sm-4 mb-md-0 mb-3">
 												<div class="p-3 border rounded">
 													<h3 class="fs-32 text-black font-w600 mb-1">45</h3>
-													<span class="fs-18 text-primary">On Delivery</span>
+													<span class="fs-18 text-primary">Sedang Diantar</span>
 												</div>
 											</div>
 											<div class="col-sm-4 mb-md-0 mb-3">
 												<div class="p-3 border rounded">
 													<h3 class="fs-32 text-black font-w600 mb-1">90</h3>
-													<span class="fs-18 text-primary">Delivered</span>
+													<span class="fs-18 text-primary">Terkirim</span>
 												</div>
 											</div>
 											<div class="col-sm-4">
 												<div class="p-3 border rounded">
 													<h3 class="fs-32 text-black font-w600 mb-1">3</h3>
-													<span class="fs-18 text-primary">Canceled</span>
+													<span class="fs-18 text-primary">Dibatalkan</span>
 												</div>
 											</div>
 										</div>
@@ -262,14 +262,14 @@
 						<div class="card">	
 							<div class="card-header d-sm-flex d-block pb-0 border-0">
 								<div class="me-auto pe-3">
-									<h4 class="text-black fs-20">Revenue</h4>
-									<p class="fs-13 mb-0 text-black">Lorem ipsum dolor sit amet, consectetur</p>
+									<h4 class="text-black fs-20">Pendapatan</h4>
+									<p class="fs-13 mb-0 text-black">Grafik pendapatan berdasarkan periode</p>
 								</div>
 								
 								<select class="form-control style-2 default-select mb-3">
-									<option>Monthly</option>
-									<option>Weekly</option>
-									<option>Daily</option>
+									<option>Bulanan</option>
+									<option>Mingguan</option>
+									<option>Harian</option>
 								</select>
 							</div>
 							<div class="card-body" id="user-activity">
@@ -282,25 +282,25 @@
 											<rect x="21.2727" y="3.54541" width="3.54545" height="22.4545" rx="1.77273" fill="#EA7A9A"/>
 										</svg>
 										<div class="ms-3">
-											<p class="fs-12 mb-1">Income</p>
-											<span class="fs-22 text-black font-w600">$126,000</span>
+											<p class="fs-12 mb-1">Pemasukan</p>
+											<span class="fs-22 text-black font-w600">Rp126.000,00</span>
 										</div>
 									</div>
 									<div class="card-action revenue-tabs">
 										<ul class="nav nav-tabs" role="tablist">
 											<li class="nav-item">
 												<a class="nav-link active" data-bs-toggle="tab" href="#user" role="tab" aria-selected="true">
-													All Food
+													Semua Makanan
 												</a>
 											</li>
 											<li class="nav-item">
 												<a class="nav-link" data-bs-toggle="tab" href="#bounce" role="tab" aria-selected="false">
-													Food
+													Makanan
 												</a>
 											</li>
 											<li class="nav-item">
 												<a class="nav-link" data-bs-toggle="tab" href="#session-duration" role="tab" aria-selected="false">
-													Beverages
+													Minuman
 												</a>
 											</li>
 										</ul>
@@ -320,24 +320,24 @@
 								<div class="card">
 									<div class="card-header d-sm-flex d-block pb-0 border-0">
 										<div class="me-auto pe-3">
-											<h4 class="text-black fs-20">Customer Map</h4>
-											<p class="fs-13 mb-0 text-black">Lorem ipsum dolor sit amet, consectetur</p>
+											<h4 class="text-black fs-20">Peta Pelanggan</h4>
+											<p class="fs-13 mb-0 text-black">Sebaran pelanggan berdasarkan wilayah</p>
 										</div>
 										<div class="card-action card-tabs mt-3 mt-sm-0 mt-3 mb-sm-0 mb-3 mt-sm-0">
 											<ul class="nav nav-tabs" role="tablist">
 												<li class="nav-item">
 													<a class="nav-link active" data-bs-toggle="tab" href="#tab1" role="tab" aria-selected="true">
-														Monthly
+														Bulanan
 													</a>
 												</li>
 												<li class="nav-item">
 													<a class="nav-link" data-bs-toggle="tab" href="#tab2" role="tab" aria-selected="false">
-														Weekly
+														Mingguan
 													</a>
 												</li>
 												<li class="nav-item">
 													<a class="nav-link" data-bs-toggle="tab" href="#tab3" role="tab" aria-selected="false">
-														Today
+														Hari Ini
 													</a>
 												</li>
 											</ul>
@@ -361,7 +361,7 @@
 							<div class="col-xl-8 col-xxl-12 col-lg-8">
 								<div class="card">	
 									<div class="card-header border-0 pb-0">
-										<h4 class="text-black fs-20 mb-0">Transactions Summary</h4>
+										<h4 class="text-black fs-20 mb-0">Ringkasan Transaksi</h4>
 									</div>
 									<div class="card-body">
 										<div class="row">
@@ -375,7 +375,7 @@
 													</div>
 													<div>
 														<h4 class="fs-28 font-w600 text-black mb-0">585</h4>
-														<span>Succesfull Order</span>
+														<span>Pesanan Berhasil</span>
 													</div>
 												</div>
 											</div>
@@ -389,7 +389,7 @@
 													</div>
 													<div>
 														<h4 class="fs-28 font-w600 text-black mb-0">165</h4>
-														<span>Unsuccesfull Order</span>
+														<span>Pesanan Gagal</span>
 													</div>
 												</div>
 											</div>
@@ -400,13 +400,13 @@
 							<div class="col-xl-4 col-xxl-12 col-lg-4">
 								<div class="card">
 									<div class="card-header border-0 pb-0">
-										<h4 class="text-black fs-20 mb-0">Average</h4>
+										<h4 class="text-black fs-20 mb-0">Rata-rata</h4>
 									</div>
 									<div class="card-body">
 										<div class="d-flex align-items-end">
 											<div>
 												<h4 class="fs-28 font-w600 text-black mb-0">87,456</h4>
-												<span>Order</span>
+												<span>Pesanan</span>
 											</div>
 											<canvas class="lineChart" id="chart_widget_2" height="85"></canvas>
 										</div>
@@ -421,48 +421,48 @@
 								<div class="card trending-menus">
 									<div class="card-header d-sm-flex d-block pb-0 border-0">
 										<div>
-											<h4 class="text-black fs-20">Daily Trending Menus</h4>
-											<p class="fs-13 mb-0 text-black">Lorem ipsum dolor</p>
+											<h4 class="text-black fs-20">Menu Trending Harian</h4>
+											<p class="fs-13 mb-0 text-black">Menu yang paling banyak dipesan</p>
 										</div>
 									</div>
 									<div class="card-body">
 										<div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
 											<span class="num">#1</span>
 											<div class="me-auto pe-3">
-												<a href="post-details.html"><h2 class="text-black fs-14">Medium Spicy Spagethi Italiano</h2></a>
-												<span class="text-black font-w600 d-inline-block me-3">$5.6 </span> <span class="fs-14">Order 89x</span>
+												<a href="post-details.html"><h2 class="text-black fs-14">Nasi Goreng Spesial</h2></a>
+												<span class="text-black font-w600 d-inline-block me-3">Rp25.000 </span> <span class="fs-14">Dipesan 89x</span>
 											</div>
 											<img src="images/menus/9.png" alt="/" width="60" class="rounded">
 										</div>
 										<div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
 											<span class="num">#2</span>
 											<div class="me-auto pe-3">
-												<a href="post-details.html"><h2 class="text-black fs-14">Watermelon juice with ice</h2></a>
-												<span class="text-black font-w600 d-inline-block me-3">$5.6 </span> <span class="fs-14">Order 89x</span>
+												<a href="post-details.html"><h2 class="text-black fs-14">Es Teh Manis</h2></a>
+												<span class="text-black font-w600 d-inline-block me-3">Rp25.000 </span> <span class="fs-14">Dipesan 89x</span>
 											</div>
 											<img src="images/menus/10.png" alt="/" width="60" class="rounded">
 										</div>
 										<div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
 											<span class="num">#3</span>
 											<div class="me-auto pe-3">
-												<a href="post-details.html"><h2 class="text-black fs-14">Chicken curry special with cucumber</h2></a>
-												<span class="text-black font-w600 d-inline-block me-3">$5.6 </span> <span class="fs-14">Order 89x</span>
+												<a href="post-details.html"><h2 class="text-black fs-14">Ayam Geprek</h2></a>
+												<span class="text-black font-w600 d-inline-block me-3">Rp25.000 </span> <span class="fs-14">Dipesan 89x</span>
 											</div>
 											<img src="images/menus/11.png" alt="/" width="60" class="rounded">
 										</div>
 										<div class="d-flex pb-3 mb-3 border-bottom tr-row align-items-center">
 											<span class="num">#4</span>
 											<div class="me-auto pe-3">
-												<a href="post-details.html"><h2 class="text-black fs-14">Italiano Pizza With Garlic</h2></a>
-												<span class="text-black font-w600 d-inline-block me-3">$5.6 </span> <span class="fs-14">Order 89x</span>
+												<a href="post-details.html"><h2 class="text-black fs-14">Mie Goreng Spesial</h2></a>
+												<span class="text-black font-w600 d-inline-block me-3">Rp25.000 </span> <span class="fs-14">Dipesan 89x</span>
 											</div>
 											<img src="images/menus/12.png" alt="/" width="60" class="rounded">
 										</div>
 										<div class="d-flex tr-row align-items-center">
 											<span class="num">#5</span>
 											<div class="me-auto pe-3">
-												<a href="post-details.html"><h2 class="text-black fs-14">Tuna Soup spinach with himalaya salt</h2></a>
-												<span class="text-black font-w600 d-inline-block me-3">$5.6 </span> <span class="fs-14">Order 89x</span>
+												<a href="post-details.html"><h2 class="text-black fs-14">Bakso Sapi</h2></a>
+												<span class="text-black font-w600 d-inline-block me-3">Rp25.000 </span> <span class="fs-14">Dipesan 89x</span>
 											</div>
 											<img src="images/menus/9.png" alt="/" width="60" class="rounded">
 										</div>
