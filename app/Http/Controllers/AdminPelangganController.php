@@ -13,4 +13,12 @@ class AdminPelangganController extends Controller
 
         return view('admin.pelanggan', compact('pelanggans'));
     }
+
+    public function status(string $id)
+    {
+        $pelanggan = User::where('role', 'pelanggan')->findOrFail($id);
+        $pelanggan->update(['is_active' => ! $pelanggan->is_active]);
+
+        return back()->with('success', 'Status pelanggan diperbarui.');
+    }
 }

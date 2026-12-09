@@ -7,6 +7,7 @@ use App\Models\Kategori;
 use App\Models\Menu;
 use App\Models\Toko;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class AdminMenuController extends Controller
 {
@@ -42,7 +43,7 @@ class AdminMenuController extends Controller
             'nama'        => ['required', 'string', 'max:255'],
             'deskripsi'   => ['nullable', 'string'],
             'harga'       => ['required', 'integer', 'min:0'],
-            'gambar'      => ['nullable', 'string', 'max:255'],
+            'gambar'      => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
 
         if (auth()->user()->isAdmin()) {
@@ -61,13 +62,17 @@ class AdminMenuController extends Controller
             }
         }
 
+        $gambar = $request->hasFile('gambar')
+            ? $request->file('gambar')->store('menu-upload', 'public')
+            : null;
+
         Menu::create([
             'kategori_id' => $data['kategori_id'],
             'toko_id'     => $tokoId,
             'nama'        => $data['nama'],
             'deskripsi'   => $data['deskripsi'] ?? null,
             'harga'       => $data['harga'],
-            'gambar'      => $data['gambar'] ?? null,
+            'gambar'      => $gambar,
             'tersedia'    => $request->boolean('tersedia'),
         ]);
 
@@ -106,7 +111,7 @@ class AdminMenuController extends Controller
             'nama'        => ['required', 'string', 'max:255'],
             'deskripsi'   => ['nullable', 'string'],
             'harga'       => ['required', 'integer', 'min:0'],
-            'gambar'      => ['nullable', 'string', 'max:255'],
+            'gambar'      => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
 
         if (auth()->user()->isAdmin()) {
@@ -125,13 +130,23 @@ class AdminMenuController extends Controller
             }
         }
 
+        $gambar = $menu->gambar;
+
+        if ($request->hasFile('gambar')) {
+            $gambar = $request->file('gambar')->store('menu-upload', 'public');
+
+            if ($menu->gambar && Storage::disk('public')->exists($menu->gambar)) {
+                Storage::disk('public')->delete($menu->gambar);
+            }
+        }
+
         $menu->update([
             'kategori_id' => $data['kategori_id'],
             'toko_id'     => $tokoId,
             'nama'        => $data['nama'],
             'deskripsi'   => $data['deskripsi'] ?? null,
             'harga'       => $data['harga'],
-            'gambar'      => $data['gambar'] ?? null,
+            'gambar'      => $gambar,
             'tersedia'    => $request->boolean('tersedia'),
         ]);
 
@@ -149,7 +164,13 @@ class AdminMenuController extends Controller
             return back()->with('error', 'Menu tidak dapat dihapus karena sudah tercatat pada pesanan.');
         }
 
+        $gambar = $menu->gambar;
+
         $menu->delete();
+
+        if ($gambar && Storage::disk('public')->exists($gambar)) {
+            Storage::disk('public')->delete($gambar);
+        }
 
         return redirect()->route('admin.menu.index')->with('success', 'Menu berhasil dihapus.');
     }

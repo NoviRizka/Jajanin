@@ -57,6 +57,14 @@ class AuthController extends Controller
                 ->onlyInput('email');
         }
 
+        if (! Auth::user()->is_active) {
+            Auth::logout();
+
+            return back()
+                ->withErrors(['email' => 'Akun Anda telah dinonaktifkan.'])
+                ->onlyInput('email');
+        }
+
         $request->session()->regenerate();
 
         return in_array(Auth::user()->role, ['admin', 'restoran'], true)

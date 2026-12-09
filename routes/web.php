@@ -6,6 +6,8 @@ use App\Http\Controllers\LandingController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TokoController;
 use App\Http\Controllers\KeranjangController;
+use App\Http\Controllers\PesananController;
+use App\Http\Controllers\ProfilController;
 
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminKategoriController;
@@ -27,6 +29,15 @@ Route::patch('/keranjang/{menu}', [KeranjangController::class, 'update'])->middl
 Route::delete('/keranjang/{menu}', [KeranjangController::class, 'destroy'])->middleware('auth')->name('keranjang.destroy');
 Route::delete('/keranjang', [KeranjangController::class, 'clear'])->middleware('auth')->name('keranjang.clear');
 
+Route::get('/checkout', [PesananController::class, 'create'])->middleware('auth')->name('pesanan.checkout');
+Route::post('/checkout', [PesananController::class, 'store'])->middleware('auth')->name('pesanan.checkout.store');
+Route::get('/pesanan', [PesananController::class, 'index'])->middleware('auth')->name('pesanan.index');
+Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->middleware('auth')->name('pesanan.show');
+Route::post('/pesanan/{pesanan}/bukti', [PesananController::class, 'uploadBukti'])->middleware('auth')->name('pesanan.bukti');
+
+Route::get('/profil', [ProfilController::class, 'edit'])->middleware('auth')->name('profil.edit');
+Route::put('/profil', [ProfilController::class, 'update'])->middleware('auth')->name('profil.update');
+
 
 /* ===== AUTH ===== */
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -39,9 +50,15 @@ Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->n
 /* ===== ADMIN ===== */
 Route::get('/admin', [AdminDashboardController::class, 'index'])->middleware(['auth', 'peran:admin,restoran'])->name('admin.dashboard');
 Route::get('/admin/pelanggan', [AdminPelangganController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.pelanggan.index');
+Route::patch('/admin/pelanggan/{pelanggan}/status', [AdminPelangganController::class, 'status'])->middleware(['auth', 'admin'])->name('admin.pelanggan.status');
 Route::get('/admin/restoran', [AdminRestoranController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.restoran.index');
 Route::get('/admin/restoran/create', [AdminRestoranController::class, 'create'])->middleware(['auth', 'admin'])->name('admin.restoran.create');
 Route::post('/admin/restoran', [AdminRestoranController::class, 'store'])->middleware(['auth', 'admin'])->name('admin.restoran.store');
+Route::get('/admin/restoran/{restoran}/edit', [AdminRestoranController::class, 'edit'])->middleware(['auth', 'admin'])->name('admin.restoran.edit');
+Route::match(['put', 'patch'], '/admin/restoran/{restoran}', [AdminRestoranController::class, 'update'])->middleware(['auth', 'admin'])->name('admin.restoran.update');
+Route::delete('/admin/restoran/{restoran}', [AdminRestoranController::class, 'destroy'])->middleware(['auth', 'admin'])->name('admin.restoran.destroy');
+Route::get('/admin/profil-restoran', [AdminRestoranController::class, 'profil'])->middleware(['auth', 'peran:restoran'])->name('admin.restoran.profil');
+Route::put('/admin/profil-restoran', [AdminRestoranController::class, 'updateProfil'])->middleware(['auth', 'peran:restoran'])->name('admin.restoran.profil.update');
 
 Route::get('/admin/kategori', [AdminKategoriController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.kategori.index');
 Route::get('/admin/kategori/create', [AdminKategoriController::class, 'create'])->middleware(['auth', 'admin'])->name('admin.kategori.create');
@@ -61,3 +78,4 @@ Route::get('/admin/pesanan', [AdminPesananController::class, 'index'])->middlewa
 Route::get('/admin/pesanan/{pesanan}', [AdminPesananController::class, 'show'])->middleware(['auth', 'peran:admin,restoran'])->name('admin.pesanan.show');
 Route::patch('/admin/pesanan/{pesanan}/bayar', [AdminPesananController::class, 'bayar'])->middleware(['auth', 'peran:admin,restoran'])->name('admin.pesanan.bayar');
 Route::patch('/admin/pesanan/{pesanan}/tolak', [AdminPesananController::class, 'tolak'])->middleware(['auth', 'peran:admin,restoran'])->name('admin.pesanan.tolak');
+Route::patch('/admin/pesanan/{pesanan}/status', [AdminPesananController::class, 'status'])->middleware(['auth', 'peran:admin,restoran'])->name('admin.pesanan.status');

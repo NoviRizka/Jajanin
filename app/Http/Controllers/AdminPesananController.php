@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Pesanan;
+use Illuminate\Http\Request;
 
 class AdminPesananController extends Controller
 {
@@ -45,5 +46,27 @@ class AdminPesananController extends Controller
         $pesanan->tolak();
 
         return back()->with('success', 'Pesanan ditolak.');
+    }
+
+    public function status(Request $request, string $id)
+    {
+        $data = $request->validate([
+            'status' => ['required', 'in:diantar,selesai'],
+        ]);
+
+        $pesanan = Pesanan::untukPengguna(auth()->user())->findOrFail($id);
+
+        $transitions = [
+            'diproses' => 'diantar',
+            'diantar'  => 'selesai',
+        ];
+
+        if (($transitions[$pesanan->status] ?? null) !== $data['status']) {
+            return back()->with('error', 'Status pesanan tidak dapat diubah.');
+        }
+
+        $pesanan->update(['status' => $data['status']]);
+
+        return back()->with('success', 'Status pesanan diperbarui.');
     }
 }
