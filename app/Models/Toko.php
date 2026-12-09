@@ -31,4 +31,23 @@ class Toko extends Model
     {
         return $this->hasMany(Pesanan::class);
     }
+
+    public function getGambarUrlAttribute(): ?string
+    {
+        if (! $this->gambar) {
+            return null;
+        }
+
+        if (file_exists(storage_path('app/public/' . $this->gambar))) {
+            return asset('storage/' . $this->gambar);
+        }
+
+        $path = 'landing/assets/img/' . $this->gambar;
+
+        if (file_exists(public_path($path))) {
+            return asset($path);
+        }
+
+        return null;
+    }
 }

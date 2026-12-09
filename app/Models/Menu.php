@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Menu extends Model
 {
@@ -35,6 +36,10 @@ class Menu extends Model
 
     public function getGambarUrlAttribute(): string
     {
+        if ($this->gambar && Storage::disk('public')->exists($this->gambar)) {
+            return asset('storage/' . $this->gambar);
+        }
+
         $path = 'landing/assets/img/' . $this->gambar;
 
         if ($this->gambar && file_exists(public_path($path))) {
