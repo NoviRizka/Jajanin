@@ -6,6 +6,7 @@ use App\Models\Toko;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Hash;
 
 class AdminRestoranController extends Controller
@@ -146,7 +147,15 @@ class AdminRestoranController extends Controller
         ]);
 
         if ($request->hasFile('foto')) {
-            $toko->gambar = $request->file('foto')->store('toko-upload', 'public');
+            $file = $request->file('foto');
+            $nama = $file->hashName();
+            $file->move(public_path('tokoimage'), $nama);
+
+            if ($toko->gambar && File::exists(public_path('tokoimage/' . $toko->gambar))) {
+                File::delete(public_path('tokoimage/' . $toko->gambar));
+            }
+
+            $toko->gambar = $nama;
         }
 
         $toko->save();

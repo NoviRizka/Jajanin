@@ -129,31 +129,6 @@
                             <p class="fs-16 text-color mb-0 mt-2">Catatan: {{ $pesanan->catatan }}</p>
                             @endif
                         </div>
-                        <div class="shadow-cus coupon-group p-xl-4 p-3 rounded-3 bg-white">
-                            <h5 class="border-bottom pb-2 mb-3">Bukti Pembayaran</h5>
-                            @if ($pesanan->sudahUploadBukti())
-                            <img src="{{ asset('storage/'.$pesanan->bukti_bayar) }}" alt="Bukti pembayaran" class="w-100 rounded-2 mb-3">
-                            @else
-                            <p class="fs-16 text-color mb-3">Belum diunggah.</p>
-                            @endif
-                            @if ($pesanan->status === 'menunggu')
-                            @if (session('error'))
-                                <div class="alert alert-danger">{{ session('error') }}</div>
-                            @endif
-                            @if ($errors->any())
-                                <div class="alert alert-danger">{{ $errors->first() }}</div>
-                            @endif
-                            <form method="POST" action="{{ route('pesanan.bukti', $pesanan->id) }}" enctype="multipart/form-data">
-                                @csrf
-                                <div class="form-group m-0 mb-3">
-                                    <input type="file" name="bukti_bayar" accept="image/*">
-                                </div>
-                                <button type="submit" class="theme-btn justify-content-center w-100">
-                                    Unggah Bukti
-                                </button>
-                            </form>
-                            @endif
-                        </div>
                     </div>
                 </div>
             </div>

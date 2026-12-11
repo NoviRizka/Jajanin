@@ -27,36 +27,7 @@
                                             Beranda
                                         </a>
                                     </div>
-                                    <div class="homemenu">
-                                        <a href="#"
-                                            class="menu-inside fw-semibold text-black text-capitalize d-block">
-                                            Beranda 02
-                                        </a>
-                                    </div>
-                                    <div class="homemenu">
-                                        <a href="#"
-                                            class="menu-inside fw-semibold text-black text-capitalize d-block">
-                                            Beranda 03
-                                        </a>
-                                    </div>
-                                    <div class="homemenu">
-                                        <a href="#"
-                                            class="menu-inside fw-semibold text-black text-capitalize d-block">
-                                            Beranda 04
-                                        </a>
-                                    </div>
-                                    <div class="homemenu">
-                                        <a href="#"
-                                            class="menu-inside fw-semibold text-black text-capitalize d-block">
-                                            Beranda 05
-                                        </a>
-                                    </div>
-                                    <div class="homemenu blar-comming">
-                                        <a href="#"
-                                            class="menu-inside fw-semibold text-black text-capitalize d-block">
-                                            Segera Hadir
-                                        </a>
-                                    </div>
+                            
                                 </div>
                             </li>
                         </ul>

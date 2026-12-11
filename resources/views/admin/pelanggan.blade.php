@@ -15,6 +15,7 @@
 								<h4 class="text-black fs-20 mb-0">Data Pelanggan</h4>
 							</div>
 							<div class="card-body">
+								<a href="{{ route('admin.pelanggan.create') }}" class="btn btn-primary mb-3">Tambah Pelanggan</a>
 								<div class="table-responsive">
 									<table class="table table-responsive-md">
 										<thead>

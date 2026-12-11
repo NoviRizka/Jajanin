@@ -35,10 +35,10 @@
                     @endif
                 </ul>
 				<div class="add-menu-sidebar">
-					<img src="images/food-serving.png" alt="/">
+					<img src="{{ asset('admin-assets/images/food-serving.png') }}" alt="Tambah menu">
 					<p class="mb-3">Kelola menu Anda melalui tombol di bawah ini</p>
 					<span class="fs-12 d-block mb-3">Atur menu restoran Anda dengan mudah</span>
-					<a href="javascript:void(0)" class="btn btn-secondary btn-rounded" data-bs-toggle="modal" data-bs-target="#addOrderModalside" >+Tambah Menu</a>
+					<a href="{{ route('admin.menu.create') }}" class="btn btn-secondary btn-rounded">+ Tambah Menu</a>
 				</div>
 				<div class="copyright">
 					<p><strong>Jajanin</strong> © 2026</p>

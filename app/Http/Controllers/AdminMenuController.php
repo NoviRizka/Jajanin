@@ -7,7 +7,7 @@ use App\Models\Kategori;
 use App\Models\Menu;
 use App\Models\Toko;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 
 class AdminMenuController extends Controller
 {
@@ -62,9 +62,13 @@ class AdminMenuController extends Controller
             }
         }
 
-        $gambar = $request->hasFile('gambar')
-            ? $request->file('gambar')->store('menu-upload', 'public')
-            : null;
+        $gambar = null;
+
+        if ($request->hasFile('gambar')) {
+            $file = $request->file('gambar');
+            $gambar = $file->hashName();
+            $file->move(public_path('menuimage'), $gambar);
+        }
 
         Menu::create([
             'kategori_id' => $data['kategori_id'],
@@ -133,10 +137,12 @@ class AdminMenuController extends Controller
         $gambar = $menu->gambar;
 
         if ($request->hasFile('gambar')) {
-            $gambar = $request->file('gambar')->store('menu-upload', 'public');
+            $file = $request->file('gambar');
+            $gambar = $file->hashName();
+            $file->move(public_path('menuimage'), $gambar);
 
-            if ($menu->gambar && Storage::disk('public')->exists($menu->gambar)) {
-                Storage::disk('public')->delete($menu->gambar);
+            if ($menu->gambar && File::exists(public_path('menuimage/' . $menu->gambar))) {
+                File::delete(public_path('menuimage/' . $menu->gambar));
             }
         }
 
@@ -168,8 +174,8 @@ class AdminMenuController extends Controller
 
         $menu->delete();
 
-        if ($gambar && Storage::disk('public')->exists($gambar)) {
-            Storage::disk('public')->delete($gambar);
+        if ($gambar && File::exists(public_path('menuimage/' . $gambar))) {
+            File::delete(public_path('menuimage/' . $gambar));
         }
 
         return redirect()->route('admin.menu.index')->with('success', 'Menu berhasil dihapus.');

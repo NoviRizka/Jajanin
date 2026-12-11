@@ -38,8 +38,8 @@ class Toko extends Model
             return null;
         }
 
-        if (file_exists(storage_path('app/public/' . $this->gambar))) {
-            return asset('storage/' . $this->gambar);
+        if (file_exists(public_path('tokoimage/' . $this->gambar))) {
+            return asset('tokoimage/' . $this->gambar);
         }
 
         $path = 'landing/assets/img/' . $this->gambar;

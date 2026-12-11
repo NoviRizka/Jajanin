@@ -2,8 +2,14 @@
 
 @section('title', 'Checkout | Jajanin')
 
-@section('content')
+@push('scripts')
+    <script
+        src="https://app.sandbox.midtrans.com/snap/snap.js"
+        data-client-key="{{ config('services.midtrans.client_key') }}"
+    ></script>
+@endpush
 
+@section('content')
 
     <!-- Hero section start -->
     <section class="breadcrumb-section position-relative fix bg-cover"
@@ -60,30 +66,34 @@
                     @if ($errors->any())
                         <div class="alert alert-danger">{{ $errors->first() }}</div>
                     @endif
-                    <form method="POST" action="{{ route('pesanan.checkout.store') }}" class="billing-form reservation-form p-0">
+                    <form id="checkout-form" method="POST" action="{{ route('pesanan.checkout.store') }}" class="billing-form reservation-form p-0">
                         @csrf
+                        <input type="hidden" name="items" id="midtrans-items">
+                        <input type="hidden" name="total" id="midtrans-total" value="{{ (int) $total }}">
+
                         <div class="row g-lg-4 g-3">
                             <div class="col-sm-12">
                                 <div class="form-group m-0">
-                                    <input type="text" name="alamat_kirim" value="{{ old('alamat_kirim', auth()->user()->alamat) }}" placeholder="Alamat pengiriman">
+                                    <input type="text" id="alamat_kirim" name="alamat_kirim" value="{{ old('alamat_kirim', auth()->user()->alamat) }}" placeholder="Alamat pengiriman">
                                 </div>
                                 @error('alamat_kirim') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
                             <div class="col-sm-12">
                                 <div class="form-group m-0">
-                                    <input type="text" name="no_hp" value="{{ old('no_hp', auth()->user()->no_hp) }}" placeholder="Nomor HP">
+                                    <input type="text" id="no_hp" name="no_hp" value="{{ old('no_hp', auth()->user()->no_hp) }}" placeholder="Nomor HP">
                                 </div>
                                 @error('no_hp') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
                             <div class="col-sm-12">
                                 <div class="form-group m-0">
-                                    <textarea name="catatan" rows="3" placeholder="Catatan (opsional)">{{ old('catatan') }}</textarea>
+                                    <textarea id="catatan" name="catatan" rows="3" placeholder="Catatan (opsional)">{{ old('catatan') }}</textarea>
                                 </div>
                                 @error('catatan') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
                             <div class="col-sm-12">
                                 <div class="form-group m-0">
-                                    <select name="metode_bayar" class="form-control">
+                                    <select id="metode_bayar" name="metode_bayar" class="form-control">
+                                        <option value="midtrans" @selected(old('metode_bayar', 'midtrans') === 'midtrans')>Bayar Online (Midtrans Snap)</option>
                                         <option value="cod" @selected(old('metode_bayar') === 'cod')>Bayar di Tempat (COD)</option>
                                         <option value="transfer" @selected(old('metode_bayar') === 'transfer')>Transfer Bank</option>
                                     </select>
@@ -91,7 +101,7 @@
                                 @error('metode_bayar') <small class="text-danger">{{ $message }}</small> @enderror
                             </div>
                             <div class="col-sm-12 mt-4">
-                                <button type="submit" class="theme-btn px-4 rounded-2">
+                                <button type="submit" id="checkout-submit-btn" class="theme-btn px-4 rounded-2">
                                     Buat Pesanan <i class="fa-solid fa-arrow-right"></i>
                                 </button>
                             </div>
@@ -140,5 +150,169 @@
             class="position-absolute bottom-0 pb-100 end-0 float-bob-y mt-4 z-n1 d-sm-block d-none">
     </section>
 
-
 @endsection
+
+@push('scripts')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('checkout-form');
+    const submitBtn = document.getElementById('checkout-submit-btn');
+    const metodeSelect = document.getElementById('metode_bayar');
+
+    @php
+        $formattedItems = collect($cartItems ?? [])->map(function ($item, $idx) {
+            $qty = max(1, (int) ($item['qty'] ?? 1));
+            $price = isset($item['menu']->harga)
+                ? (int) $item['menu']->harga
+                : (int) round(((int) ($item['subtotal'] ?? 0)) / $qty);
+
+            return [
+                'id' => (string) ($item['menu']->id ?? ('MENU-' . ($idx + 1))),
+                'price' => $price,
+                'quantity' => $qty,
+                'name' => (string) ($item['menu']->nama ?? 'Menu Jajanin'),
+            ];
+        })->values();
+
+        $extraCharge = (int) ($shipping ?? 0) + (int) ($tax ?? 0) - (int) ($discount ?? 0);
+        if ($extraCharge !== 0) {
+            $formattedItems->push([
+                'id' => $extraCharge > 0 ? 'FEE-ONGKIR-PAJAK' : 'DISKON',
+                'price' => $extraCharge,
+                'quantity' => 1,
+                'name' => $extraCharge > 0 ? 'Ongkir & Pajak' : 'Potongan Diskon',
+            ]);
+        }
+    @endphp
+
+    const midtransItems = @json($formattedItems);
+    const midtransTotal = {{ (int) ($total ?? 0) }};
+
+    document.getElementById('midtrans-items').value = JSON.stringify(midtransItems);
+    document.getElementById('midtrans-total').value = midtransTotal;
+
+    async function saveOrderBeforeSnap() {
+        const formData = new URLSearchParams({
+            _token: @json(csrf_token()),
+            alamat_kirim: document.getElementById('alamat_kirim').value.trim(),
+            no_hp: document.getElementById('no_hp').value.trim(),
+            catatan: document.getElementById('catatan').value.trim(),
+            metode_bayar: 'midtrans',
+        });
+
+        const response = await fetch(form.action, {
+            method: 'POST',
+            headers: {
+                'X-CSRF-TOKEN': @json(csrf_token()),
+                'Accept': 'application/json, text/html',
+                'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+            },
+            body: formData.toString(),
+        });
+
+        if (!response.ok) {
+            throw new Error('Gagal menyimpan pesanan ke database. Periksa alamat dan nomor HP.');
+        }
+    }
+
+    async function syncMidtransStatus(result) {
+        try {
+            const response = await fetch(@json(route('checkout.midtrans-status')), {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': @json(csrf_token()),
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    order_id: result.order_id ?? null,
+                    transaction_status: result.transaction_status ?? 'pending',
+                }),
+            });
+
+            const data = await response.json();
+            window.location.href = data.redirect_url || @json(route('pesanan.index'));
+        } catch (err) {
+            console.error('Gagal sinkronisasi status Midtrans:', err);
+            window.location.href = @json(route('pesanan.index'));
+        }
+    }
+
+    form.addEventListener('submit', async function (e) {
+        if (metodeSelect.value !== 'midtrans') {
+            return;
+        }
+
+        e.preventDefault();
+
+        const alamatInput = document.getElementById('alamat_kirim').value.trim();
+        const phoneInput = document.getElementById('no_hp').value.trim();
+
+        if (!alamatInput) {
+            alert('Alamat pengiriman wajib diisi.');
+            return;
+        }
+
+        if (!phoneInput) {
+            alert('Nomor HP wajib diisi untuk pembayaran Midtrans.');
+            return;
+        }
+
+        submitBtn.disabled = true;
+
+        try {
+            await saveOrderBeforeSnap();
+
+            const payload = new URLSearchParams({
+                name: @json(auth()->user()->name ?? auth()->user()->nama ?? 'Pelanggan Jajanin'),
+                email: @json(auth()->user()->email ?? 'pelanggan@example.com'),
+                phone: phoneInput,
+                total: String(midtransTotal),
+                items: JSON.stringify(midtransItems),
+            });
+
+            const response = await fetch(@json(route('checkout.snap-token')), {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': @json(csrf_token()),
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+                },
+                body: payload.toString(),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.token) {
+                throw new Error(data.message || 'Gagal mengambil Snap token dari server.');
+            }
+
+            window.snap.pay(data.token, {
+                onSuccess: async function (result) {
+                    console.log('Midtrans Success:', result);
+                    submitBtn.disabled = false;
+                    await syncMidtransStatus(result);
+                },
+                onPending: async function (result) {
+                    console.log('Midtrans Pending:', result);
+                    submitBtn.disabled = false;
+                    await syncMidtransStatus(result);
+                },
+                onError: function (result) {
+                    console.error('Midtrans Error:', result);
+                    alert('Pembayaran gagal diproses. Silakan coba lagi.');
+                    submitBtn.disabled = false;
+                },
+                onClose: function () {
+                    submitBtn.disabled = false;
+                },
+            });
+        } catch (err) {
+            console.error(err);
+            alert(err.message || 'Terjadi kesalahan saat memproses pembayaran.');
+            submitBtn.disabled = false;
+        }
+    });
+});
+</script>
+@endpush

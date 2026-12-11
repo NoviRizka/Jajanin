@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\DetailPesanan;
 use App\Models\Pesanan;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -35,7 +36,7 @@ class PesananController extends Controller
             'alamat_kirim' => ['required', 'string', 'max:255'],
             'no_hp'        => ['required', 'string', 'max:20'],
             'catatan'      => ['nullable', 'string', 'max:500'],
-            'metode_bayar' => ['required', 'in:cod,transfer'],
+            'metode_bayar' => ['required', 'in:cod,transfer,midtrans'],
         ]);
 
         $summary = KeranjangController::summary();
@@ -88,6 +89,54 @@ class PesananController extends Controller
         return redirect()->route('pesanan.show', $pesanan->id)->with('success', 'Pesanan berhasil dibuat.');
     }
 
+    public function updateMidtransStatus(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'pesanan_id'         => ['nullable', 'integer'],
+            'transaction_status' => ['required', 'string'],
+            'order_id'           => ['nullable', 'string'],
+        ]);
+
+        $pesanan = null;
+
+        if (!empty($validated['pesanan_id'])) {
+            $pesanan = Pesanan::where('user_id', auth()->id())
+                ->find($validated['pesanan_id']);
+        }
+
+        if (!$pesanan) {
+            $pesanan = Pesanan::where('user_id', auth()->id())
+                ->where('metode_bayar', 'midtrans')
+                ->latest('id')
+                ->first();
+        }
+
+        if (!$pesanan) {
+            return response()->json([
+                'message' => 'Data pesanan tidak ditemukan.',
+            ], 404);
+        }
+
+        $txStatus = $validated['transaction_status'];
+
+        if (in_array($txStatus, ['settlement', 'capture'], true)) {
+            $pesanan->status = 'dibayar';
+        } elseif ($txStatus === 'pending') {
+            $pesanan->status = 'menunggu';
+        } elseif (in_array($txStatus, ['deny', 'expire', 'cancel', 'failure'], true)) {
+            $pesanan->status = 'dibatalkan';
+        }
+
+        $pesanan->save();
+        session()->forget('cart');
+
+        return response()->json([
+            'message'      => 'Status pesanan diperbarui.',
+            'status'       => $pesanan->status,
+            'redirect_url' => route('pesanan.show', $pesanan->id),
+        ]);
+    }
+
     public function index()
     {
         $pesanans = Pesanan::with('toko')
@@ -105,24 +154,5 @@ class PesananController extends Controller
             ->findOrFail($id);
 
         return view('landing.pesananshow', compact('pesanan'));
-    }
-
-    public function uploadBukti(Request $request, string $id): RedirectResponse
-    {
-        $pesanan = Pesanan::where('user_id', auth()->id())->findOrFail($id);
-
-        if ($pesanan->status !== 'menunggu') {
-            return back()->with('error', 'Bukti pembayaran hanya dapat diunggah saat status menunggu.');
-        }
-
-        $request->validate([
-            'bukti_bayar' => ['required', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
-        ]);
-
-        $path = $request->file('bukti_bayar')->store('bukti-bayar', 'public');
-
-        $pesanan->update(['bukti_bayar' => $path]);
-
-        return back()->with('success', 'Bukti pembayaran berhasil diunggah.');
     }
 }
