@@ -73,8 +73,8 @@
                                     <tr class="border overflow-hidden rounded">
                                         <td class="p-3">
                                             <a href="#" class="d-flex align-items-center gap-3">
-                                                <img src="{{ $item['menu']->gambar_url }}" alt="Gambar Nasi Goreng Spesial"
-                                                    class="border rounded-2">
+                                                <img src="{{ $item['menu']->gambar_url }}" alt="{{ $item['menu']->nama }}"
+                                                    width="90" height="90" style="object-fit:cover" class="border rounded-2">
                                                 <h5 class="text-black max-w-180 fw-500">{{ $item['menu']->nama }}</h5>
                                             </a>
                                         </td>
