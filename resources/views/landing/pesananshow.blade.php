@@ -132,6 +132,10 @@
                                 <button type="button" id="bayar-sekarang-btn" class="theme-btn justify-content-center w-100 mt-2">
                                     Bayar Sekarang
                                 </button>
+                                <button type="button" id="cek-status-btn" class="theme-btn justify-content-center w-100 mt-2">
+                                    Cek Status Pembayaran
+                                </button>
+                                <div id="cek-status-message" class="fs-14 text-danger mt-1 d-none"></div>
                                 @endif
                             </div>
                         </div>
@@ -159,8 +163,10 @@
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     const payBtn = document.getElementById('bayar-sekarang-btn');
+    const checkBtn = document.getElementById('cek-status-btn');
+    const checkMessage = document.getElementById('cek-status-message');
 
-    if (!payBtn) {
+    if (!payBtn && !checkBtn) {
         return;
     }
 
@@ -168,7 +174,24 @@ document.addEventListener('DOMContentLoaded', function () {
     const csrfToken = @json(csrf_token());
     const detailUrl = @json(route('pesanan.show', $pesanan->id));
 
-    async function syncMidtransStatus() {
+    function showCheckMessage(message) {
+        if (!checkMessage) {
+            return;
+        }
+
+        checkMessage.textContent = message;
+        checkMessage.classList.remove('d-none');
+    }
+
+    async function syncMidtransStatus(triggerBtn) {
+        if (triggerBtn) {
+            triggerBtn.disabled = true;
+        }
+
+        if (checkMessage) {
+            checkMessage.classList.add('d-none');
+        }
+
         try {
             const response = await fetch(@json(route('checkout.midtrans-status')), {
                 method: 'POST',
@@ -183,11 +206,32 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Gagal memeriksa status pembayaran.');
+            }
+
             window.location.href = data.redirect_url || detailUrl;
         } catch (err) {
             console.error('Gagal sinkronisasi status Midtrans:', err);
-            window.location.href = detailUrl;
+
+            if (triggerBtn) {
+                showCheckMessage(err.message || 'Gagal memeriksa status pembayaran.');
+                triggerBtn.disabled = false;
+            } else {
+                window.location.href = detailUrl;
+            }
         }
+    }
+
+    if (checkBtn) {
+        checkBtn.addEventListener('click', function () {
+            syncMidtransStatus(checkBtn);
+        });
+    }
+
+    if (!payBtn) {
+        return;
     }
 
     payBtn.addEventListener('click', async function () {
