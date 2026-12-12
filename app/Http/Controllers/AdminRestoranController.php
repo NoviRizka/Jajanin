@@ -32,14 +32,22 @@ class AdminRestoranController extends Controller
             'jam_tutup'      => ['required', 'string', 'max:255'],
             'rating'         => ['nullable', 'numeric', 'min:0', 'max:5'],
             'estimasi_menit' => ['required', 'integer', 'min:0'],
-            'gambar'         => ['nullable', 'string', 'max:255'],
+            'gambar'         => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
             'deskripsi'      => ['nullable', 'string'],
             'name'           => ['required', 'string', 'max:100'],
             'email'          => ['required', 'email', 'max:150', 'unique:users,email'],
             'password'       => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
-        DB::transaction(function () use ($data) {
+        $gambar = null;
+
+        if ($request->hasFile('gambar')) {
+            $file = $request->file('gambar');
+            $gambar = $file->hashName();
+            $file->move(public_path('tokoimage'), $gambar);
+        }
+
+        DB::transaction(function () use ($data, $gambar) {
             $user = User::create([
                 'name'     => $data['name'],
                 'email'    => $data['email'],
@@ -50,7 +58,7 @@ class AdminRestoranController extends Controller
             $toko = Toko::create([
                 'nama'           => $data['nama'],
                 'alamat'         => $data['alamat'],
-                'gambar'         => $data['gambar'] ?? null,
+                'gambar'         => $gambar,
                 'jam_buka'       => $data['jam_buka'],
                 'jam_tutup'      => $data['jam_tutup'],
                 'rating'         => $data['rating'] ?? 0,
@@ -81,21 +89,34 @@ class AdminRestoranController extends Controller
             'jam_tutup'      => ['required', 'string', 'max:255'],
             'rating'         => ['nullable', 'numeric', 'min:0', 'max:5'],
             'estimasi_menit' => ['required', 'integer', 'min:0'],
-            'gambar'         => ['nullable', 'string', 'max:255'],
+            'gambar'         => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
             'deskripsi'      => ['nullable', 'string'],
         ]);
 
         $toko = Toko::findOrFail($id);
-        $toko->update([
+        $toko->fill([
             'nama'           => $data['nama'],
             'alamat'         => $data['alamat'],
             'jam_buka'       => $data['jam_buka'],
             'jam_tutup'      => $data['jam_tutup'],
             'rating'         => $data['rating'] ?? 0,
             'estimasi_menit' => $data['estimasi_menit'],
-            'gambar'         => $data['gambar'] ?? null,
             'deskripsi'      => $data['deskripsi'] ?? null,
         ]);
+
+        if ($request->hasFile('gambar')) {
+            $file = $request->file('gambar');
+            $nama = $file->hashName();
+            $file->move(public_path('tokoimage'), $nama);
+
+            if ($toko->gambar && File::exists(public_path('tokoimage/' . $toko->gambar))) {
+                File::delete(public_path('tokoimage/' . $toko->gambar));
+            }
+
+            $toko->gambar = $nama;
+        }
+
+        $toko->save();
 
         return redirect()->route('admin.restoran.index')->with('success', 'Restoran berhasil diperbarui.');
     }

@@ -5,7 +5,7 @@
 				@if ($errors->any())
 				<div class="alert alert-danger">{{ $errors->first() }}</div>
 				@endif
-				<form method="POST" action="{{ route('admin.restoran.store') }}">
+				<form method="POST" action="{{ route('admin.restoran.store') }}" enctype="multipart/form-data">
 					@csrf
 					<div class="row">
 						<div class="col-xl-6">
@@ -46,7 +46,7 @@
 									</div>
 									<div class="form-group mb-3">
 										<label class="form-label">Gambar</label>
-										<input type="text" name="gambar" class="form-control" value="{{ old('gambar') }}" placeholder="home-1/restaurant-thumb1.jpg">
+										<input type="file" name="gambar" class="form-control">
 										@error('gambar') <small class="text-danger">{{ $message }}</small> @enderror
 									</div>
 									<div class="form-group mb-3">

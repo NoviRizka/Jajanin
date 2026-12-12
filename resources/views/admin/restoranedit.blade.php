@@ -5,7 +5,7 @@
 				@if ($errors->any())
 				<div class="alert alert-danger">{{ $errors->first() }}</div>
 				@endif
-				<form method="POST" action="{{ route('admin.restoran.update', $toko->id) }}">
+				<form method="POST" action="{{ route('admin.restoran.update', $toko->id) }}" enctype="multipart/form-data">
 					@csrf
 					@method('PUT')
 					<div class="row">
@@ -47,7 +47,10 @@
 									</div>
 									<div class="form-group mb-3">
 										<label class="form-label">Gambar</label>
-										<input type="text" name="gambar" class="form-control" value="{{ old('gambar', $toko->gambar) }}" placeholder="home-1/restaurant-thumb1.jpg">
+										@if ($toko->gambar_url)
+										<img src="{{ $toko->gambar_url }}" alt="{{ $toko->nama }}" class="img-fluid mb-3">
+										@endif
+										<input type="file" name="gambar" class="form-control">
 										@error('gambar') <small class="text-danger">{{ $message }}</small> @enderror
 									</div>
 									<div class="form-group mb-3">

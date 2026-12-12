@@ -68,8 +68,6 @@
                     @endif
                     <form id="checkout-form" method="POST" action="{{ route('pesanan.checkout.store') }}" class="billing-form reservation-form p-0">
                         @csrf
-                        <input type="hidden" name="items" id="midtrans-items">
-                        <input type="hidden" name="total" id="midtrans-total" value="{{ (int) $total }}">
 
                         <div class="row g-lg-4 g-3">
                             <div class="col-sm-12">
@@ -95,7 +93,6 @@
                                     <select id="metode_bayar" name="metode_bayar" class="form-control">
                                         <option value="midtrans" @selected(old('metode_bayar', 'midtrans') === 'midtrans')>Bayar Online (Midtrans Snap)</option>
                                         <option value="cod" @selected(old('metode_bayar') === 'cod')>Bayar di Tempat (COD)</option>
-                                        <option value="transfer" @selected(old('metode_bayar') === 'transfer')>Transfer Bank</option>
                                     </select>
                                 </div>
                                 @error('metode_bayar') <small class="text-danger">{{ $message }}</small> @enderror
@@ -159,38 +156,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const submitBtn = document.getElementById('checkout-submit-btn');
     const metodeSelect = document.getElementById('metode_bayar');
 
-    @php
-        $formattedItems = collect($cartItems ?? [])->map(function ($item, $idx) {
-            $qty = max(1, (int) ($item['qty'] ?? 1));
-            $price = isset($item['menu']->harga)
-                ? (int) $item['menu']->harga
-                : (int) round(((int) ($item['subtotal'] ?? 0)) / $qty);
-
-            return [
-                'id' => (string) ($item['menu']->id ?? ('MENU-' . ($idx + 1))),
-                'price' => $price,
-                'quantity' => $qty,
-                'name' => (string) ($item['menu']->nama ?? 'Menu Jajanin'),
-            ];
-        })->values();
-
-        $extraCharge = (int) ($shipping ?? 0) + (int) ($tax ?? 0) - (int) ($discount ?? 0);
-        if ($extraCharge !== 0) {
-            $formattedItems->push([
-                'id' => $extraCharge > 0 ? 'FEE-ONGKIR-PAJAK' : 'DISKON',
-                'price' => $extraCharge,
-                'quantity' => 1,
-                'name' => $extraCharge > 0 ? 'Ongkir & Pajak' : 'Potongan Diskon',
-            ]);
-        }
-    @endphp
-
-    const midtransItems = @json($formattedItems);
-    const midtransTotal = {{ (int) ($total ?? 0) }};
-
-    document.getElementById('midtrans-items').value = JSON.stringify(midtransItems);
-    document.getElementById('midtrans-total').value = midtransTotal;
-
     async function saveOrderBeforeSnap() {
         const formData = new URLSearchParams({
             _token: @json(csrf_token()),
@@ -204,18 +169,22 @@ document.addEventListener('DOMContentLoaded', function () {
             method: 'POST',
             headers: {
                 'X-CSRF-TOKEN': @json(csrf_token()),
-                'Accept': 'application/json, text/html',
+                'Accept': 'application/json',
                 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
             },
             body: formData.toString(),
         });
 
-        if (!response.ok) {
-            throw new Error('Gagal menyimpan pesanan ke database. Periksa alamat dan nomor HP.');
+        const data = await response.json().catch(() => ({}));
+
+        if (!response.ok || !data.pesanan_id) {
+            throw new Error(data.message || 'Gagal menyimpan pesanan ke database. Periksa alamat dan nomor HP.');
         }
+
+        return data;
     }
 
-    async function syncMidtransStatus(result) {
+    async function syncMidtransStatus(pesananId) {
         try {
             const response = await fetch(@json(route('checkout.midtrans-status')), {
                 method: 'POST',
@@ -225,8 +194,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     'Content-Type': 'application/json',
                 },
                 body: JSON.stringify({
-                    order_id: result.order_id ?? null,
-                    transaction_status: result.transaction_status ?? 'pending',
+                    pesanan_id: pesananId,
                 }),
             });
 
@@ -261,14 +229,11 @@ document.addEventListener('DOMContentLoaded', function () {
         submitBtn.disabled = true;
 
         try {
-            await saveOrderBeforeSnap();
+            const savedOrder = await saveOrderBeforeSnap();
+            const pesananId = savedOrder.pesanan_id;
 
             const payload = new URLSearchParams({
-                name: @json(auth()->user()->name ?? auth()->user()->nama ?? 'Pelanggan Jajanin'),
-                email: @json(auth()->user()->email ?? 'pelanggan@example.com'),
-                phone: phoneInput,
-                total: String(midtransTotal),
-                items: JSON.stringify(midtransItems),
+                pesanan_id: String(pesananId),
             });
 
             const response = await fetch(@json(route('checkout.snap-token')), {
@@ -291,12 +256,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 onSuccess: async function (result) {
                     console.log('Midtrans Success:', result);
                     submitBtn.disabled = false;
-                    await syncMidtransStatus(result);
+                    await syncMidtransStatus(pesananId);
                 },
                 onPending: async function (result) {
                     console.log('Midtrans Pending:', result);
                     submitBtn.disabled = false;
-                    await syncMidtransStatus(result);
+                    await syncMidtransStatus(pesananId);
                 },
                 onError: function (result) {
                     console.error('Midtrans Error:', result);
@@ -305,6 +270,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 },
                 onClose: function () {
                     submitBtn.disabled = false;
+                    window.location.href = savedOrder.redirect_url || @json(route('pesanan.index'));
                 },
             });
         } catch (err) {

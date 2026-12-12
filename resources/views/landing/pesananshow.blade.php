@@ -2,6 +2,15 @@
 
 @section('title', 'Detail Pesanan | Jajanin')
 
+@if ($pesanan->metode_bayar === 'midtrans' && $pesanan->status === 'menunggu')
+    @push('scripts')
+        <script
+            src="https://app.sandbox.midtrans.com/snap/snap.js"
+            data-client-key="{{ config('services.midtrans.client_key') }}"
+        ></script>
+    @endpush
+@endif
+
 @section('content')
 
 
@@ -119,6 +128,11 @@
                                     <span class="fs-16 text-color">Total</span>
                                     <span class="fs-16 text-black fw-medium">Rp {{ number_format($pesanan->total, 0, ',', '.') }}</span>
                                 </div>
+                                @if ($pesanan->metode_bayar === 'midtrans' && $pesanan->status === 'menunggu')
+                                <button type="button" id="bayar-sekarang-btn" class="theme-btn justify-content-center w-100 mt-2">
+                                    Bayar Sekarang
+                                </button>
+                                @endif
                             </div>
                         </div>
                         <div class="shadow-cus coupon-group p-xl-4 p-3 rounded-3 bg-white">
@@ -139,3 +153,90 @@
 
 
 @endsection
+
+@push('scripts')
+@if ($pesanan->metode_bayar === 'midtrans' && $pesanan->status === 'menunggu')
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const payBtn = document.getElementById('bayar-sekarang-btn');
+
+    if (!payBtn) {
+        return;
+    }
+
+    const pesananId = {{ (int) $pesanan->id }};
+    const csrfToken = @json(csrf_token());
+    const detailUrl = @json(route('pesanan.show', $pesanan->id));
+
+    async function syncMidtransStatus() {
+        try {
+            const response = await fetch(@json(route('checkout.midtrans-status')), {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    pesanan_id: pesananId,
+                }),
+            });
+
+            const data = await response.json();
+            window.location.href = data.redirect_url || detailUrl;
+        } catch (err) {
+            console.error('Gagal sinkronisasi status Midtrans:', err);
+            window.location.href = detailUrl;
+        }
+    }
+
+    payBtn.addEventListener('click', async function () {
+        payBtn.disabled = true;
+
+        try {
+            const response = await fetch(@json(route('checkout.snap-token')), {
+                method: 'POST',
+                headers: {
+                    'X-CSRF-TOKEN': csrfToken,
+                    'Accept': 'application/json',
+                    'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8',
+                },
+                body: new URLSearchParams({
+                    pesanan_id: String(pesananId),
+                }).toString(),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok || !data.token) {
+                throw new Error(data.message || 'Gagal mengambil Snap token dari server.');
+            }
+
+            window.snap.pay(data.token, {
+                onSuccess: function (result) {
+                    console.log('Midtrans Success:', result);
+                    syncMidtransStatus();
+                },
+                onPending: function (result) {
+                    console.log('Midtrans Pending:', result);
+                    syncMidtransStatus();
+                },
+                onError: function (result) {
+                    console.error('Midtrans Error:', result);
+                    alert('Pembayaran gagal diproses. Silakan coba lagi.');
+                    payBtn.disabled = false;
+                },
+                onClose: function () {
+                    payBtn.disabled = false;
+                },
+            });
+        } catch (err) {
+            console.error(err);
+            alert(err.message || 'Terjadi kesalahan saat memproses pembayaran.');
+            payBtn.disabled = false;
+        }
+    });
+});
+</script>
+@endif
+@endpush

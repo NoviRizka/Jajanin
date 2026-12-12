@@ -8,7 +8,10 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
+use Midtrans\Config;
+use Throwable;
 
 class PesananController extends Controller
 {
@@ -30,13 +33,13 @@ class PesananController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request): RedirectResponse|JsonResponse
     {
         $data = $request->validate([
             'alamat_kirim' => ['required', 'string', 'max:255'],
             'no_hp'        => ['required', 'string', 'max:20'],
             'catatan'      => ['nullable', 'string', 'max:500'],
-            'metode_bayar' => ['required', 'in:cod,transfer,midtrans'],
+            'metode_bayar' => ['required', 'in:cod,midtrans'],
         ]);
 
         $summary = KeranjangController::summary();
@@ -86,49 +89,66 @@ class PesananController extends Controller
 
         session()->forget('cart');
 
+        if ($data['metode_bayar'] === 'midtrans' && $request->expectsJson()) {
+            return response()->json([
+                'pesanan_id'   => $pesanan->id,
+                'redirect_url' => route('pesanan.show', $pesanan->id),
+            ]);
+        }
+
         return redirect()->route('pesanan.show', $pesanan->id)->with('success', 'Pesanan berhasil dibuat.');
     }
 
     public function updateMidtransStatus(Request $request): JsonResponse
     {
         $validated = $request->validate([
-            'pesanan_id'         => ['nullable', 'integer'],
-            'transaction_status' => ['required', 'string'],
-            'order_id'           => ['nullable', 'string'],
+            'pesanan_id' => ['required', 'integer'],
         ]);
 
-        $pesanan = null;
+        $pesanan = Pesanan::where('user_id', auth()->id())
+            ->findOrFail($validated['pesanan_id']);
 
-        if (!empty($validated['pesanan_id'])) {
-            $pesanan = Pesanan::where('user_id', auth()->id())
-                ->find($validated['pesanan_id']);
-        }
-
-        if (!$pesanan) {
-            $pesanan = Pesanan::where('user_id', auth()->id())
-                ->where('metode_bayar', 'midtrans')
-                ->latest('id')
-                ->first();
-        }
-
-        if (!$pesanan) {
+        if ($pesanan->metode_bayar !== 'midtrans') {
             return response()->json([
-                'message' => 'Data pesanan tidak ditemukan.',
-            ], 404);
+                'message' => 'Pesanan ini bukan pembayaran Midtrans.',
+            ], 422);
         }
 
-        $txStatus = $validated['transaction_status'];
+        Config::$serverKey = config('services.midtrans.server_key');
+        Config::$isProduction = (bool) config('services.midtrans.is_production');
+        Config::$isSanitized = true;
+        Config::$is3ds = true;
 
-        if (in_array($txStatus, ['settlement', 'capture'], true)) {
-            $pesanan->status = 'dibayar';
-        } elseif ($txStatus === 'pending') {
-            $pesanan->status = 'menunggu';
-        } elseif (in_array($txStatus, ['deny', 'expire', 'cancel', 'failure'], true)) {
-            $pesanan->status = 'dibatalkan';
+        try {
+            $status = \Midtrans\Transaction::status($pesanan->kode_pesanan);
+        } catch (Throwable $e) {
+            $code = (int) $e->getCode();
+
+            if ($code === 404 || str_contains($e->getMessage(), '404')) {
+                return response()->json([
+                    'message'      => 'Transaksi belum tersedia, status pesanan tidak diubah.',
+                    'status'       => $pesanan->status,
+                    'redirect_url' => route('pesanan.show', $pesanan->id),
+                ]);
+            }
+
+            Log::error('Midtrans Status Error: ' . $e->getMessage());
+
+            return response()->json([
+                'message' => 'Gagal memeriksa status pembayaran.',
+            ], 422);
         }
 
-        $pesanan->save();
-        session()->forget('cart');
+        $txStatus = (string) ($status->transaction_status ?? '');
+        $fraudStatus = (string) ($status->fraud_status ?? '');
+
+        if ($pesanan->status === 'menunggu') {
+            if ($txStatus === 'settlement' || ($txStatus === 'capture' && $fraudStatus === 'accept')) {
+                $pesanan->tandaiDibayar();
+            } elseif (in_array($txStatus, ['deny', 'expire', 'cancel', 'failure'], true)) {
+                $pesanan->tolak();
+            }
+        }
 
         return response()->json([
             'message'      => 'Status pesanan diperbarui.',
