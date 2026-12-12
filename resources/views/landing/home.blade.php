@@ -34,6 +34,14 @@
                     class="hero-menu-wrap flex-wrap max-w-750 mx-auto d-flex justify-content-md-between justify-content-center gap-3 pt-3">
                     @php
                         $ikonKategori = [
+                            'Nasi' => 'landing/assets/img/home-1/menu-l6.png',
+                            'Ayam' => 'landing/assets/img/home-1/pp-categori7.png',
+                            'Mie & Bakso' => 'landing/assets/img/home-1/pp-categori6.png',
+                            'Kopi & Minuman' => 'landing/assets/img/home-4/choose-coffee.png',
+                            'Camilan' => 'landing/assets/img/home-1/pp-categori5.png',
+                            'Sate' => 'landing/assets/img/home-1/pp-categori1.png',
+                        ];
+                        $ikonFallback = [
                             'landing/assets/img/home-1/menu-l1.png',
                             'landing/assets/img/home-1/menu-l2.png',
                             'landing/assets/img/home-1/menu-l3.png',
@@ -47,7 +55,7 @@
                         data-wow-delay="0.5s">
                         <a href="#"
                             class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white">
-                            <img width="60" height="60" src="{{ asset($ikonKategori[$loop->index % count($ikonKategori)]) }}" alt="Ikon menu"
+                            <img width="60" height="60" src="{{ asset($ikonKategori[$kategori->nama] ?? $ikonFallback[$loop->index % count($ikonFallback)]) }}" alt="Ikon menu"
                                 class="rounded-3 icon">
                         </a>
                         <h6 class="text-white pt-1"><a href="#" class="text-white">{{ $kategori->nama }}</a></h6>

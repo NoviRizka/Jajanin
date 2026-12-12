@@ -1,58 +1,123 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Jajanin
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Jajanin adalah aplikasi marketplace kuliner berbasis Laravel untuk memesan makanan dari warung dan restoran lokal. Pelanggan dapat menjelajahi toko, memesan menu, dan membayar secara COD atau Midtrans, sementara admin dan pemilik restoran mengelola data melalui dashboard.
 
-## About Laravel
+## Fitur
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### Untuk Pelanggan
+- Beranda, daftar toko, dan halaman detail toko berisi menu.
+- Keranjang belanja yang disimpan di session: tambah, ubah jumlah, hapus item, dan kosongkan.
+- Checkout dengan alamat kirim, nomor HP, catatan, serta pilihan pembayaran COD atau Midtrans (Snap).
+- Riwayat dan detail pesanan.
+- Edit profil dan data kontak.
+- Registrasi, login (dibatasi 5 percobaan per menit), dan logout.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Untuk Admin
+- Dashboard ringkasan: jumlah menu, pendapatan dari pesanan selesai, jumlah pesanan, dan jumlah pelanggan.
+- Data pelanggan: daftar, tambah, serta aktif/nonaktifkan akun.
+- Data restoran: daftar, tambah, edit, dan hapus.
+- Kategori: daftar, tambah, edit, dan hapus.
+- Menu: daftar, tambah, edit, dan hapus.
+- Pesanan: daftar, detail, konfirmasi pembayaran, tolak, dan ubah status.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Untuk Restoran (Pemilik Toko)
+- Dashboard khusus untuk tokonya sendiri.
+- Kelola menu milik toko sendiri.
+- Lihat dan proses pesanan yang masuk ke tokonya.
+- Lihat dan perbarui profil restoran.
 
-## Learning Laravel
+Akses halaman diatur dengan middleware peran: halaman khusus admin memakai middleware `admin`, sedangkan halaman bersama admin dan restoran memakai `peran:admin,restoran`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Teknologi
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.3+ dengan Laravel 13.
+- MySQL untuk pengembangan; SQLite juga didukung.
+- Vite dan Tailwind CSS 4 untuk aset frontend (lihat `package.json`).
+- Midtrans PHP SDK untuk pembayaran online.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Akun Uji
 
-## Agentic Development
+Setelah menjalankan `php artisan migrate --seed`, `DatabaseSeeder` membuat akun berikut. Semua akun memakai password yang sama: `password`.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+| Nama | Peran | Email | Password |
+| --- | --- | --- | --- |
+| Admin Jajanin | Admin | admin@jajanin.com | password |
+| Pelanggan Contoh | Pelanggan | pelanggan@jajanin.com | password |
+| Bu Sari | Restoran | restoran1@jajanin.com | password |
+| Pak Dani | Restoran | restoran2@jajanin.com | password |
+| Pak Kumis | Restoran | restoran3@jajanin.com | password |
+| Mas Bayu | Restoran | restoran4@jajanin.com | password |
+| Abang Rudi | Restoran | restoran5@jajanin.com | password |
+| Cak Imam | Restoran | restoran6@jajanin.com | password |
+
+Seeder juga mengisi 6 kategori dan 6 toko; setiap toko memiliki pemilik dan 6 menu contoh.
+
+## Kelola Pelanggan oleh Admin
+
+Menu "Data Pelanggan" di sidebar admin hanya dapat diakses oleh akun berperan admin. Fitur yang tersedia:
+
+- Melihat daftar pelanggan dengan paginasi 10 data per halaman (`GET /admin/pelanggan`).
+- Menambah pelanggan baru melalui form (`GET /admin/pelanggan/create`) dan menyimpannya (`POST /admin/pelanggan`). Form meminta nama, email unik, no HP (opsional), alamat (opsional), serta password minimal 8 karakter beserta konfirmasinya; peran selalu disimpan sebagai `pelanggan`.
+- Mengaktifkan atau menonaktifkan akun pelanggan (`PATCH /admin/pelanggan/{id}/status`). Akun yang nonaktif tidak dapat login.
+- Belum tersedia fitur edit maupun hapus pelanggan.
+
+## Keterbatasan
+
+- Notifikasi pada ikon lonceng di header dashboard admin adalah contoh statis yang ditulis langsung di `resources/views/admin/layouts/header.blade.php`, bukan data dari database.
+- Keranjang belanja disimpan di session, belum tersimpan di database.
+- Pembayaran Midtrans memerlukan kredensial dari akun Midtrans yang diisi pada `.env`; tanpa kredensial tersebut, gunakan metode COD.
+- Belum ada fitur lupa kata sandi maupun verifikasi email.
+
+## Cara Menjalankan
+
+Prasyarat: PHP 8.3+, Composer, Node.js dan npm, serta database (MySQL atau SQLite).
+
+1. Pasang dependensi PHP:
+
+   ```bash
+   composer install
+   ```
+
+2. Salin `.env.example` menjadi `.env`, lalu buat application key:
+
+   ```bash
+   php artisan key:generate
+   ```
+
+3. Siapkan database:
+   - `.env.example` memakai `DB_CONNECTION=sqlite` sebagai default, sehingga SQLite bisa langsung dipakai; pastikan file `database/database.sqlite` tersedia (buat jika belum ada).
+   - Pengembangan proyek ini memakai MySQL dengan `DB_DATABASE=jajanin`; buat database tersebut terlebih dahulu.
+   - Keduanya valid, sesuaikan pilihan Anda di `.env`.
+
+4. Untuk mengaktifkan pembayaran Midtrans, isi variabel `MIDTRANS_SERVER_KEY` dan `MIDTRANS_CLIENT_KEY` di `.env` dengan kunci dari [dashboard.sandbox.midtrans.com](https://dashboard.sandbox.midtrans.com) (Settings -> Access Keys), dan biarkan `MIDTRANS_IS_PRODUCTION=false`. Setelah mengubah `.env`, jalankan:
+
+   ```bash
+   php artisan config:clear
+   ```
+
+5. Jalankan migrasi dan seeder:
+
+   ```bash
+   php artisan migrate --seed
+   ```
+
+6. Pasang dan jalankan aset frontend:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+7. Jalankan server aplikasi:
+
+   ```bash
+   php artisan serve
+   ```
+
+Alternatifnya, `composer run setup` menjalankan sebagian besar langkah di atas secara otomatis.
+
+## Pengujian
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test
 ```
-
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
