@@ -14,7 +14,7 @@ Jajanin adalah aplikasi marketplace kuliner berbasis Laravel untuk memesan makan
 
 ### Untuk Admin
 - Dashboard ringkasan: jumlah menu, pendapatan dari pesanan selesai, jumlah pesanan, dan jumlah pelanggan.
-- Data pelanggan: daftar, tambah, serta aktif/nonaktifkan akun.
+- Data pelanggan: daftar, tambah, edit, serta aktif/nonaktifkan akun.
 - Data restoran: daftar, tambah, edit, dan hapus.
 - Kategori: daftar, tambah, edit, dan hapus.
 - Menu: daftar, tambah, edit, dan hapus.
@@ -59,7 +59,8 @@ Menu "Data Pelanggan" di sidebar admin hanya dapat diakses oleh akun berperan ad
 - Melihat daftar pelanggan dengan paginasi 10 data per halaman (`GET /admin/pelanggan`).
 - Menambah pelanggan baru melalui form (`GET /admin/pelanggan/create`) dan menyimpannya (`POST /admin/pelanggan`). Form meminta nama, email unik, no HP (opsional), alamat (opsional), serta password minimal 8 karakter beserta konfirmasinya; peran selalu disimpan sebagai `pelanggan`.
 - Mengaktifkan atau menonaktifkan akun pelanggan (`PATCH /admin/pelanggan/{id}/status`). Akun yang nonaktif tidak dapat login.
-- Belum tersedia fitur edit maupun hapus pelanggan.
+- Mengedit data pelanggan melalui form (`GET /admin/pelanggan/{id}/edit`) dan menyimpannya (`PUT/PATCH /admin/pelanggan/{id}`). Nama wajib, email wajib dan unik (mengabaikan email pelanggan itu sendiri), no HP dan alamat opsional, serta password opsional (minimal 8 karakter beserta konfirmasinya, hanya diganti jika diisi); peran tidak dapat diubah dari form.
+- Belum tersedia fitur hapus pelanggan.
 
 ## Keterbatasan
 

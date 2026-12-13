@@ -39,6 +39,7 @@
 												<td>{{ $pelanggan->alamat ?? '-' }}</td>
 												<td>{{ $pelanggan->is_active ? 'Aktif' : 'Nonaktif' }}</td>
 												<td>
+													<a href="{{ route('admin.pelanggan.edit', $pelanggan->id) }}" class="btn btn-primary btn-sm">Edit</a>
 													<form method="POST" action="{{ route('admin.pelanggan.status', $pelanggan->id) }}" class="d-inline" onsubmit="return confirm('Ubah status pelanggan ini?')">
 														@csrf
 														@method('PATCH')

@@ -55,6 +55,8 @@ Route::get('/admin/pelanggan', [AdminPelangganController::class, 'index'])->midd
 Route::get('/admin/pelanggan/create', [AdminPelangganController::class, 'create'])->middleware(['auth', 'admin'])->name('admin.pelanggan.create');
 Route::post('/admin/pelanggan', [AdminPelangganController::class, 'store'])->middleware(['auth', 'admin'])->name('admin.pelanggan.store');
 Route::patch('/admin/pelanggan/{pelanggan}/status', [AdminPelangganController::class, 'status'])->middleware(['auth', 'admin'])->name('admin.pelanggan.status');
+Route::get('/admin/pelanggan/{pelanggan}/edit', [AdminPelangganController::class, 'edit'])->middleware(['auth', 'admin'])->name('admin.pelanggan.edit');
+Route::match(['put', 'patch'], '/admin/pelanggan/{pelanggan}', [AdminPelangganController::class, 'update'])->middleware(['auth', 'admin'])->name('admin.pelanggan.update');
 Route::get('/admin/restoran', [AdminRestoranController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.restoran.index');
 Route::get('/admin/restoran/create', [AdminRestoranController::class, 'create'])->middleware(['auth', 'admin'])->name('admin.restoran.create');
 Route::post('/admin/restoran', [AdminRestoranController::class, 'store'])->middleware(['auth', 'admin'])->name('admin.restoran.store');
