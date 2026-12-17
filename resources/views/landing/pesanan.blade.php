@@ -85,6 +85,11 @@
                                             <a href="{{ route('pesanan.show', $pesanan->id) }}" class="theme-btn py-2 px-3">
                                                 Detail
                                             </a>
+                                            @if ($pesanan->status !== 'dibatalkan')
+                                            <a href="{{ route('pesanan.show', $pesanan->id) }}?struk=1" class="theme-btn py-2 px-3">
+                                                Struk
+                                            </a>
+                                            @endif
                                         </td>
                                     </tr>
                                     @empty

@@ -54,26 +54,6 @@
 
     @include('landing.layouts.header')
 
-    @if (session('success') || session('error') || (isset($errors) && $errors->any()))
-    <div class="container mb-3">
-        @if (session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-        @endif
-        @if (session('error'))
-        <div class="alert alert-danger">{{ session('error') }}</div>
-        @endif
-        @if (isset($errors) && $errors->any())
-        <div class="alert alert-danger">
-            <ul>
-                @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-        @endif
-    </div>
-    @endif
-
     @yield('content')
 
     @include('landing.layouts.footer')
@@ -81,6 +61,8 @@
     @include('landing.layouts.script')
 
     @stack('scripts')
+
+    @include('landing.layouts.notifikasi')
 </body>
 
 </html>

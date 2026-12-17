@@ -27,4 +27,12 @@
     <link rel="stylesheet" href="{{ asset('landing/assets/css/expose.css') }}">
     <!--<< Main.css >>-->
     <link rel="stylesheet" href="{{ asset('landing/assets/css/main.css') }}">
+    <!--<< SweetAlert2.css (pop-up) >>-->
+    <link rel="stylesheet" href="{{ asset('admin-assets/vendor/sweetalert2/dist/sweetalert2.min.css') }}">
+    <style>
+        .swal2-container { z-index: 20000; }
+        .popup-jajanin { font-family: inherit; border-radius: 16px; }
+        .popup-jajanin .swal2-title { font-size: 1.4rem; color: #1f1f1f; }
+        .popup-jajanin .swal2-html-container { font-size: 1rem; }
+    </style>
 </head>

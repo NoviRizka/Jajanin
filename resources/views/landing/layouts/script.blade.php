@@ -20,3 +20,6 @@
     <script src="{{ asset('landing/assets/js/wow.min.js') }}"></script>
     <!--<< Main.js >>-->
     <script src="{{ asset('landing/assets/js/main.js') }}"></script>
+    <!--<< SweetAlert2 + helper pop-up Jajanin >>-->
+    <script src="{{ asset('admin-assets/vendor/sweetalert2/dist/sweetalert2.min.js') }}"></script>
+    <script src="{{ asset('js/popup.js') }}"></script>

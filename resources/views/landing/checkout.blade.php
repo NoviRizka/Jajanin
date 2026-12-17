@@ -60,12 +60,6 @@
                             Lengkapi alamat dan nomor HP untuk menyelesaikan pesanan Anda.
                         </p>
                     </div>
-                    @if (session('error'))
-                        <div class="alert alert-danger">{{ session('error') }}</div>
-                    @endif
-                    @if ($errors->any())
-                        <div class="alert alert-danger">{{ $errors->first() }}</div>
-                    @endif
                     <form id="checkout-form" method="POST" action="{{ route('pesanan.checkout.store') }}" class="billing-form reservation-form p-0">
                         @csrf
 
@@ -217,12 +211,12 @@ document.addEventListener('DOMContentLoaded', function () {
         const phoneInput = document.getElementById('no_hp').value.trim();
 
         if (!alamatInput) {
-            alert('Alamat pengiriman wajib diisi.');
+            popup.alert('Alamat pengiriman wajib diisi.', 'warning', 'Data Belum Lengkap');
             return;
         }
 
         if (!phoneInput) {
-            alert('Nomor HP wajib diisi untuk pembayaran Midtrans.');
+            popup.alert('Nomor HP wajib diisi untuk pembayaran Midtrans.', 'warning', 'Data Belum Lengkap');
             return;
         }
 
@@ -265,7 +259,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 },
                 onError: function (result) {
                     console.error('Midtrans Error:', result);
-                    alert('Pembayaran gagal diproses. Silakan coba lagi.');
+                    popup.alert('Pembayaran gagal diproses. Silakan coba lagi.', 'error', 'Pembayaran Gagal');
                     submitBtn.disabled = false;
                 },
                 onClose: function () {
@@ -275,7 +269,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         } catch (err) {
             console.error(err);
-            alert(err.message || 'Terjadi kesalahan saat memproses pembayaran.');
+            popup.alert(err.message || 'Terjadi kesalahan saat memproses pembayaran.', 'error', 'Pembayaran Gagal');
             submitBtn.disabled = false;
         }
     });

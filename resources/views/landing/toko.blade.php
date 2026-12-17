@@ -44,8 +44,16 @@
                     </h2>
                 </div>
             </div>
+            @if ($kategoriAktif)
+            <div class="d-flex flex-wrap align-items-center justify-content-center gap-3 mb-40">
+                <span class="fs-18 text-black">Menampilkan toko dengan menu <strong class="theme-clr">{{ $kategoriAktif->nama }}</strong></span>
+                <a href="{{ route('toko.index') }}" class="theme-btn py-2 px-3">
+                    <i class="fa-solid fa-xmark"></i> Tampilkan semua toko
+                </a>
+            </div>
+            @endif
             <div class="row g-4">
-                @foreach ($tokos as $toko)
+                @forelse ($tokos as $toko)
                 <div class="col-sm-6 col-lg-4 col-xl-3">
                     <div class="restaurant-card restaurant-card_text position-relative border card-scale h-100 rounded-12 wow fadeInUp"
                         data-wow-delay="0.3s">
@@ -55,7 +63,7 @@
                                 <div class="pt-lg-4 pt-3">
                                     <h6 class="fs-15 fw-500 text-white mb-xl-1 mb-0">Buka {{ $toko->jam_buka }} - {{ $toko->jam_tutup }}</h6>
                                     <h6 class="fs-15 text-white fw-bold mb-xl-3 mb-lg-2 mb-2">{{ $toko->menus_count }} menu tersedia</h6>
-                                    <a href="{{ route('toko.show', $toko) }}"
+                                    <a href="{{ route('toko.show', array_filter(['toko' => $toko, 'kategori' => $kategoriAktif?->id])) }}"
                                         class="theme-btn border bg-white rounded py-2 px-3 theme3-clr">
                                         <span class="theme3-clr">Lihat Menu</span>
                                     </a>
@@ -68,7 +76,7 @@
                         </div>
                         <div class="cont py-3 px-xxl-4 px-3">
                             <h6 class="mb-2">
-                                <a href="{{ route('toko.show', $toko) }}" class="text-black link-effect">{{ $toko->nama }}</a>
+                                <a href="{{ route('toko.show', array_filter(['toko' => $toko, 'kategori' => $kategoriAktif?->id])) }}" class="text-black link-effect">{{ $toko->nama }}</a>
                             </h6>
                             <div class="d-flex gap-2 align-items-center mb-1">
                                 <div class="d-flex align-items-center gap-1 fs-14 text-clr">
@@ -88,7 +96,20 @@
                         </div>
                     </div>
                 </div>
-                @endforeach
+                @empty
+                <div class="col-12 text-center py-5">
+                    <h5 class="text-black mb-3">
+                        @if ($kategoriAktif)
+                            Belum ada toko dengan menu {{ $kategoriAktif->nama }} yang tersedia.
+                        @else
+                            Belum ada toko yang tersedia.
+                        @endif
+                    </h5>
+                    @if ($kategoriAktif)
+                    <a href="{{ route('toko.index') }}" class="theme-btn py-2 px-3">Tampilkan semua toko</a>
+                    @endif
+                </div>
+                @endforelse
             </div>
             <div class="mt-40">
                 {{ $tokos->links() }}

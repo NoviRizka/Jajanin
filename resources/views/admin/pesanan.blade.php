@@ -39,6 +39,7 @@
 												<td>{{ $pesanan->status }}</td>
 												<td>
 													<a href="{{ route('admin.pesanan.show', $pesanan->id) }}" class="btn btn-primary btn-sm">Detail</a>
+													<a href="{{ route('admin.pesanan.show', $pesanan->id) }}?struk=1" class="btn btn-info btn-sm">Struk</a>
 												</td>
 											</tr>
 											@empty
