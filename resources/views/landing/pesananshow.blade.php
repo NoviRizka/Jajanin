@@ -137,6 +137,12 @@
                                 </button>
                                 <div id="cek-status-message" class="fs-14 text-danger mt-1 d-none"></div>
                                 @endif
+                                @if ($pesanan->status !== 'dibatalkan')
+                                <button type="button" id="btn-lihat-struk" class="theme-btn justify-content-center w-100 mt-2"
+                                    data-bs-toggle="modal" data-bs-target="#modalStruk">
+                                    Lihat Struk
+                                </button>
+                                @endif
                             </div>
                         </div>
                         <div class="shadow-cus coupon-group p-xl-4 p-3 rounded-3 bg-white">
@@ -155,6 +161,9 @@
             class="position-absolute bottom-0 pb-100 end-0 float-bob-y mt-4 z-n1 d-sm-block d-none">
     </section>
 
+    @if ($pesanan->status !== 'dibatalkan')
+        @include('partials.struk-modal', ['pesanan' => $pesanan, 'tema' => 'landing'])
+    @endif
 
 @endsection
 
@@ -267,7 +276,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 },
                 onError: function (result) {
                     console.error('Midtrans Error:', result);
-                    alert('Pembayaran gagal diproses. Silakan coba lagi.');
+                    popup.alert('Pembayaran gagal diproses. Silakan coba lagi.', 'error', 'Pembayaran Gagal');
                     payBtn.disabled = false;
                 },
                 onClose: function () {
@@ -276,7 +285,7 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         } catch (err) {
             console.error(err);
-            alert(err.message || 'Terjadi kesalahan saat memproses pembayaran.');
+            popup.alert(err.message || 'Terjadi kesalahan saat memproses pembayaran.', 'error', 'Pembayaran Gagal');
             payBtn.disabled = false;
         }
     });

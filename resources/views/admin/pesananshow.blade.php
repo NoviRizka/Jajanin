@@ -117,6 +117,7 @@
 									<button type="submit" class="btn btn-primary">Tandai Selesai</button>
 								</form>
 								@endif
+								<button type="button" id="btn-lihat-struk" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#modalStruk">Lihat Struk</button>
 								<a href="{{ route('admin.pesanan.index') }}" class="btn btn-secondary">Kembali</a>
 							</div>
 						</div>
@@ -124,4 +125,6 @@
 				</div>
             </div>
 </div>
+
+@include('partials.struk-modal', ['pesanan' => $pesanan, 'tema' => 'admin'])
 @endsection

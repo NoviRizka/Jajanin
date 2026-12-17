@@ -169,7 +169,7 @@ class PesananController extends Controller
 
     public function show(string $id)
     {
-        $pesanan = Pesanan::with(['toko', 'details.menu'])
+        $pesanan = Pesanan::with(['user', 'toko', 'details.menu'])
             ->where('user_id', auth()->id())
             ->findOrFail($id);
 

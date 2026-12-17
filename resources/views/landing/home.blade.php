@@ -53,12 +53,13 @@
                     @foreach ($kategoris as $kategori)
                     <div class="menu-component icon-effect d-flex flex-column gap-2 wow fadeInDown"
                         data-wow-delay="0.5s">
-                        <a href="#"
-                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white">
+                        <a href="{{ route('toko.index', ['kategori' => $kategori->id]) }}"
+                            class="card-split w-90px h-90px mx-auto rounded-circle d-center bg-white"
+                            title="Lihat toko dengan menu {{ $kategori->nama }}">
                             <img width="60" height="60" src="{{ asset($ikonKategori[$kategori->nama] ?? $ikonFallback[$loop->index % count($ikonFallback)]) }}" alt="Ikon menu"
                                 class="rounded-3 icon">
                         </a>
-                        <h6 class="text-white pt-1"><a href="#" class="text-white">{{ $kategori->nama }}</a></h6>
+                        <h6 class="text-white pt-1"><a href="{{ route('toko.index', ['kategori' => $kategori->id]) }}" class="text-white">{{ $kategori->nama }}</a></h6>
                     </div>
                     @endforeach
                 </div>
@@ -631,7 +632,7 @@
         if (input && btn) {
             btn.addEventListener('click', function () {
                 if (!navigator.geolocation) {
-                    alert('Lokasi tidak bisa diakses. Aktifkan izin lokasi di browser atau isi alamat manual.');
+                    popup.alert('Aktifkan izin lokasi di browser atau isi alamat secara manual.', 'warning', 'Lokasi Tidak Bisa Diakses');
                     return;
                 }
                 navigator.geolocation.getCurrentPosition(function (position) {
@@ -650,7 +651,7 @@
                             input.value = lat.toFixed(5) + ', ' + lon.toFixed(5);
                         });
                 }, function () {
-                    alert('Lokasi tidak bisa diakses. Aktifkan izin lokasi di browser atau isi alamat manual.');
+                    popup.alert('Aktifkan izin lokasi di browser atau isi alamat secara manual.', 'warning', 'Lokasi Tidak Bisa Diakses');
                 }, { enableHighAccuracy: true, timeout: 10000 });
             });
         }

@@ -84,6 +84,14 @@
                     <span class="w-32px section-badge1"></span>
                 </div>
             </div>
+            @if ($kategoriAktif)
+            <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+                <span class="fs-18 text-black">Kategori: <strong class="theme-clr">{{ $kategoriAktif->nama }}</strong></span>
+                <a href="{{ route('toko.show', $toko) }}" class="theme-btn py-2 px-3">
+                    <i class="fa-solid fa-xmark"></i> Tampilkan semua menu
+                </a>
+            </div>
+            @endif
             <div class="row g-4">
                 @forelse ($toko->menus as $menu)
                 <div class="col-sm-6 col-lg-4 col-xl-3">

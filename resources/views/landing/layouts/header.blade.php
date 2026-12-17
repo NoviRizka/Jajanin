@@ -12,25 +12,11 @@
         <div class="offcanvas-body">
             <div class="px-3">
                 <ul class="menu-style-offcanvas d-flex flex-column gap-3">
-                    <li class="has-toggle menu-thumb">
-                        <a href="javascript:void(0)"
-                            class="clickAble border-bottom rounded-1 py-2 pe-3 w-100 d-flex align-items-center justify-content-between">
+                    <li>
+                        <a href="{{ route('home') }}"
+                            class="border-bottom rounded-1 py-2 pe-3 w-100 d-flex align-items-center justify-content-between">
                             Beranda
-                            <i class="fas fa-angle-down"></i>
                         </a>
-                        <ul class="submenu has-homemenu">
-                            <li>
-                                <div class="homemenu-items px-4 pt-2 d-flex flex-column gap-1">
-                                    <div class="homemenu">
-                                        <a href="{{ route('home') }}"
-                                            class="menu-inside fw-semibold text-black text-capitalize d-block">
-                                            Beranda
-                                        </a>
-                                    </div>
-                            
-                                </div>
-                            </li>
-                        </ul>
                     </li>
                     <li class="has-toggle">
                         <a href="javascript:void(0)"
@@ -39,10 +25,8 @@
                             <i class="fas fa-angle-down"></i>
                         </a>
                         <ul class="submenu px-4 pt-2">
-                            <li><a href="#menu-populer">Menu Makanan</a></li>
-                            <li><a href="#menu-populer">Daftar Menu</a></li>
-                            <li><a href="#restoran-populer">Daftar Restoran</a></li>
-                            <li><a href="#menu-populer">Kategori Menu</a></li>
+                            <li><a href="{{ route('home') }}#menu-populer">Menu Populer</a></li>
+                            <li><a href="{{ route('home') }}#restoran-populer">Restoran Populer</a></li>
                         </ul>
                     </li>
                     <li class="has-toggle">
@@ -52,40 +36,25 @@
                             <i class="fas fa-angle-down"></i>
                         </a>
                         <ul class="submenu px-4 pt-2">
-                            <li><a href="{{ route('toko.index') }}">Toko</a></li>
-                            <li><a href="#">Detail Toko</a></li>
+                            <li><a href="{{ route('toko.index') }}">Semua Toko</a></li>
                             <li><a href="{{ route('keranjang.index') }}">Keranjang</a></li>
-                            <li><a href="#">Pembayaran</a></li>
-                            <li><a href="#">Lacak Pesanan</a></li>
+                            <li><a href="{{ route('pesanan.index') }}">Pesanan Saya</a></li>
                         </ul>
                     </li>
                     <li class="has-toggle">
                         <a href="javascript:void(0)"
                             class="clickAble border-bottom rounded-1 py-2 pe-3 w-100 d-flex align-items-center justify-content-between">
-                            Artikel
+                            Akun
                             <i class="fas fa-angle-down"></i>
                         </a>
                         <ul class="submenu px-4 pt-2">
-                            <li><a href="#">Artikel Standar</a></li>
-                            <li><a href="#">Detail Artikel</a></li>
-                        </ul>
-                    </li>
-                    <li class="has-toggle">
-                        <a href="javascript:void(0)"
-                            class="clickAble border-bottom rounded-1 py-2 pe-3 w-100 d-flex align-items-center justify-content-between">
-                            Halaman
-                            <i class="fas fa-angle-down"></i>
-                        </a>
-                        <ul class="submenu px-4 pt-2">
-                            <li><a href="#">Tentang Kami</a></li>
-                            <li><a href="#">Tanya Jawab</a></li>
-                            <li><a href="#">Tim</a></li>
-                            <li><a href="#">Detail Tim</a></li>
-                            <li><a href="#restoran-populer">Daftar Restoran</a></li>
-                            <li><a href="#">Detail Restoran 01</a></li>
-                            <li><a href="#">Detail Restoran 02</a></li>
-                            <li><a href="#">Kontak</a></li>
-                            <li><a href="#">404</a></li>
+                            @guest
+                            <li><a href="{{ route('login') }}">Masuk</a></li>
+                            <li><a href="{{ route('register') }}">Daftar</a></li>
+                            @else
+                            <li><a href="{{ route('profil.edit') }}">Profil Saya</a></li>
+                            <li><a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Keluar</a></li>
+                            @endguest
                         </ul>
                     </li>
                 </ul>
@@ -97,7 +66,7 @@
                                 <i class="fal fa-map-marker-alt"></i>
                             </div>
                             <div class="offcanvas__contact-text">
-                                <a target="_blank" href="#">Jl. Pandanaran No. 45, Semarang, Jawa Tengah 50134</a>
+                                <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query={{ urlencode('Jl. Pandanaran No. 45, Semarang, Jawa Tengah 50134') }}">Jl. Pandanaran No. 45, Semarang, Jawa Tengah 50134</a>
                             </div>
                         </li>
                         <li class="d-flex align-items-center">
@@ -116,7 +85,7 @@
                                 <i class="fal fa-clock"></i>
                             </div>
                             <div class="offcanvas__contact-text">
-                                <a target="_blank" href="#">Setiap hari, 08.00 - 22.00</a>
+                                <span>Setiap hari, 08.00 - 22.00</span>
                             </div>
                         </li>
                         <li class="d-flex align-items-center">
@@ -130,17 +99,11 @@
                         </li>
                     </ul>
                     <div class="header-button mt-4">
-                        <a href="#menu-populer"
+                        <a href="{{ route('home') }}#menu-populer"
                             class="theme-btn d-inline-flex text-white justify-content-center align-items-center gap-xxl-2 gap-2 fs-16 rounded-1 fw-500 black-clr overflow-hidden">
                             Mulai Sekarang
                             <i class="fa-solid fa-arrow-right"></i>
                         </a>
-                    </div>
-                    <div class="social-icon d-flex align-items-center">
-                        <a href="#"><i class="fab fa-facebook-f"></i></a>
-                        <a href="#"><i class="fab fa-twitter"></i></a>
-                        <a href="#"><i class="fab fa-youtube"></i></a>
-                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
                     </div>
                 </div>
             </div>

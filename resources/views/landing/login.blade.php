@@ -47,12 +47,6 @@
                                 Silakan masuk untuk melanjutkan pesanan Anda.
                             </p>
                         </div>
-                        @if (session('success'))
-                            <div class="alert alert-success">{{ session('success') }}</div>
-                        @endif
-                        @if ($errors->any())
-                            <div class="alert alert-danger">{{ $errors->first() }}</div>
-                        @endif
                         <form method="POST" action="{{ route('login.store') }}" class="billing-form reservation-form p-0">
                             @csrf
                             <div class="row g-lg-4 g-3">

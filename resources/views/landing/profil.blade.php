@@ -48,12 +48,6 @@
                                 Perbarui nama, alamat, dan nomor HP Anda.
                             </p>
                         </div>
-                        @if (session('success'))
-                            <div class="alert alert-success">{{ session('success') }}</div>
-                        @endif
-                        @if ($errors->any())
-                            <div class="alert alert-danger">{{ $errors->first() }}</div>
-                        @endif
                         <form method="POST" action="{{ route('profil.update') }}" class="billing-form reservation-form p-0">
                             @csrf
                             @method('PUT')
