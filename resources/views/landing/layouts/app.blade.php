@@ -62,7 +62,7 @@
 
     @stack('scripts')
 
-    @include('partials.notifikasi')
+    @include('landing.layouts.notifikasi')
 </body>
 
 </html>

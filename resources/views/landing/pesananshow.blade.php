@@ -162,7 +162,7 @@
     </section>
 
     @if ($pesanan->status !== 'dibatalkan')
-        @include('partials.struk-modal', ['pesanan' => $pesanan, 'tema' => 'landing'])
+        @include('landing.struk-modal', ['pesanan' => $pesanan, 'tema' => 'landing'])
     @endif
 
 @endsection

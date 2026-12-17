@@ -126,5 +126,5 @@
             </div>
 </div>
 
-@include('partials.struk-modal', ['pesanan' => $pesanan, 'tema' => 'admin'])
+@include('admin.struk-modal', ['pesanan' => $pesanan, 'tema' => 'admin'])
 @endsection

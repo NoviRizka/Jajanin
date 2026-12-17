@@ -1,8 +1,3 @@
-{{--
-    Modal struk / bukti pesanan, dipakai di halaman detail pesanan (pelanggan dan admin).
-    Pemakaian: @include('partials.struk-modal', ['pesanan' => $pesanan, 'tema' => 'landing' | 'admin'])
-    Tombol pembuka: data-bs-toggle="modal" data-bs-target="#modalStruk" (id tombol: btn-lihat-struk)
---}}
 @php
     $rincian = $pesanan->rincianBiaya();
     [$labelBayar, $lunas] = $pesanan->statusPembayaran();
